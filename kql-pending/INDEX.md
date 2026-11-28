@@ -3,20 +3,25 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-11-27 16:49 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-11-28 15:40 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+
+## [#6687](https://github.com/SigmaHQ/sigma/pull/6687) chore: fix typos in two rule texts
+
+| Rule | Change | Level |
+|---|---|---|
+| [Network Connection Initiated From Users\Public Folder](pr-6687/rules-threat-hunting/windows/network_connection/net_connection_win_susp_initaited_public_folder.kql) | update to existing rule | medium |
+
+## [#6686](https://github.com/SigmaHQ/sigma/pull/6686) fix: Potential System DLL Sideloading From Non System Locations - miutils.dl typo in Arsenal Image Mounter filter
+
+| Rule | Change | Level |
+|---|---|---|
+| [Potential System DLL Sideloading From Non System Locations](pr-6686/rules/windows/image_load/image_load_side_load_from_non_system_location.kql) | update to existing rule | high |
 
 ## [#6674](https://github.com/SigmaHQ/sigma/pull/6674) new: Potential Proxy Execution Via Change.EXE
 
 | Rule | Change | Level |
 |---|---|---|
 | [Potential Proxy Execution Via Change.EXE](pr-6674/rules/windows/process_creation/proc_creation_win_change_proxy_execution.kql) | new rule | high |
-
-## [#6673](https://github.com/SigmaHQ/sigma/pull/6673) Add logsource definition for the CommandLine requirement in two Exchange file_event rules
-
-| Rule | Change | Level |
-|---|---|---|
-| [Suspicious ASPX File Drop by Exchange](pr-6673/rules/windows/file/file_event/file_event_win_exchange_webshell_drop.kql) | update to existing rule | high |
-| [Suspicious File Drop by Exchange](pr-6673/rules/windows/file/file_event/file_event_win_exchange_webshell_drop_suspicious.kql) | update to existing rule | medium |
 
 ## [#6669](https://github.com/SigmaHQ/sigma/pull/6669) fix: catastrophic backtracking in three Invoke-Obfuscation VAR+ Launcher rules
 
@@ -1331,40 +1336,4 @@ Rebuilt 2026-11-27 16:49 UTC from 300 open pull requests. When a pull request is
 | [UAC Bypass Tool Spawning Shell - Odbcad32/Eudcedit](pr-6094/rules/windows/process_creation/proc_creation_win_uac_bypass_odbcad32_eudcedit.kql) | new rule | high |
 | [WMI Test Tool Execution - Wbemtest.EXE](pr-6094/rules/windows/process_creation/proc_creation_win_wbemtest_execution.kql) | new rule | medium |
 | [Kernel Driver Service Registered From Suspicious Path](pr-6094/rules/windows/registry/registry_set/registry_set_kernel_driver_service_suspicious_path.kql) | new rule | high |
-
-## [#6092](https://github.com/SigmaHQ/sigma/pull/6092) Add ADS abuse and signed-binary LOLBIN detection rules
-
-| Rule | Change | Level |
-|---|---|---|
-| [Esentutl Write To Alternate Data Stream](pr-6092/rules/windows/process_creation/proc_creation_win_lolbin_esentutl_ads.kql) | new rule | high |
-| [Expand Write To Alternate Data Stream](pr-6092/rules/windows/process_creation/proc_creation_win_lolbin_expand_ads.kql) | new rule | high |
-| [Forfiles Command Execution From Alternate Data Stream](pr-6092/rules/windows/process_creation/proc_creation_win_lolbin_forfiles_ads.kql) | new rule | high |
-| [Makecab Compression Into Alternate Data Stream](pr-6092/rules/windows/process_creation/proc_creation_win_lolbin_makecab_ads.kql) | new rule | high |
-| [Remote File Download Via Signed Microsoft LOLBin](pr-6092/rules/windows/process_creation/proc_creation_win_lolbin_ms_signed_remote_download.kql) | new rule | high |
-| [Tar Archive Into Alternate Data Stream](pr-6092/rules/windows/process_creation/proc_creation_win_lolbin_tar_ads.kql) | new rule | high |
-| [Application Whitelisting Bypass Via Microsoft.Workflow.Compiler.EXE](pr-6092/rules/windows/process_creation/proc_creation_win_lolbin_workflow_compiler.kql) | new rule | high |
-| [Proxy Execution Via Mscopilot.EXE GPU-Launcher](pr-6092/rules/windows/process_creation/proc_creation_win_mscopilot_gpu_launcher_proxy_exec.kql) | new rule | high |
-| [Application Whitelisting Bypass Via Syssetup.DLL](pr-6092/rules/windows/process_creation/proc_creation_win_rundll32_syssetup_installaction.kql) | new rule | high |
-| [Alternate Data Stream Manipulation Via Streams.EXE](pr-6092/rules/windows/process_creation/proc_creation_win_streams_ads_manipulation.kql) | new rule | medium |
-| [Potential AWL Bypass Via Vstest.Console.EXE](pr-6092/rules/windows/process_creation/proc_creation_win_vstest_console_awl_bypass.kql) | new rule | medium |
-
-## [#6091](https://github.com/SigmaHQ/sigma/pull/6091) Enrich ATT&CK tags (T1654/T1652) and dedupe bcdedit safeboot logic
-
-| Rule | Change | Level |
-|---|---|---|
-| [EventLog Query Requests By Builtin Utilities](pr-6091/rules-threat-hunting/windows/process_creation/proc_creation_win_susp_event_log_query.kql) | update to existing rule | medium |
-| [Potential Ransomware or Unauthorized MBR Tampering Via Bcdedit.EXE](pr-6091/rules/windows/process_creation/proc_creation_win_bcdedit_susp_execution.kql) | update to existing rule | medium |
-| [Potential Recon Activity Using DriverQuery.EXE](pr-6091/rules/windows/process_creation/proc_creation_win_driverquery_recon.kql) | update to existing rule | high |
-
-## [#6089](https://github.com/SigmaHQ/sigma/pull/6089) rules/windows: add Dev Tunnel hosting or creation process_creation rule
-
-| Rule | Change | Level |
-|---|---|---|
-| [Dev Tunnel Hosting Or Creation Execution](pr-6089/rules/windows/process_creation/proc_creation_win_devtunnel_host_execution.kql) | new rule | medium |
-
-## [#6083](https://github.com/SigmaHQ/sigma/pull/6083) new: Dindoor Backdoor Malware rule
-
-| Rule | Change | Level |
-|---|---|---|
-| [DinDoor Backdoor Deno Remote JavaScript Execution From PowerShell](pr-6083/rules-emerging-threats/2026/Malware/DinDoor-Backdoor/proc_creation_win_malware_dindoor_deno_remote_js.kql) | new rule | medium |
 
