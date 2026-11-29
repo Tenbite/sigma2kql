@@ -1,0 +1,33 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6691 new: Potential Kerberos Credential Cache File Access Or Theft
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6691
+// Pull request author: vladisl0th
+// Change: new rule
+// Title: Potential Kerberos Credential Cache File Access Or Theft
+// Sigma ID: c30e3c1f-5b74-4b1e-aeaa-b03512ba1e9e
+// Status: experimental | Level: medium
+// Author: vladisl0th
+// Date: 2026-11-29 | Modified: -
+// ATT&CK: credential-access, T1558.005
+// Description: Detects access to, or copying of, Kerberos credential cache (ccache) files on Linux, as well as
+//   redirection of Kerberos tooling via the KRB5CCNAME environment variable. MIT Kerberos and SSSD
+//   store a user's active tickets in a FILE-type ccache, by default "/tmp/krb5cc_<uid>" (or
+//   "krb5.ccache"). An adversary who can read these files can copy them and reuse the still-valid
+//   tickets to impersonate the user without their password (Pass-the-Ticket).
+// False positives:
+//   - Legitimate Kerberos administration and troubleshooting by administrators or users (e.g. backing up or inspecting their own ticket cache).
+//   - SSSD, PAM and automated ticket-renewal tooling that reads or relocates ccache files.
+//   - Backup and archiving jobs that include the "/tmp" directory.
+// References:
+//   - https://web.mit.edu/kerberos/krb5-latest/doc/basic/ccache_def.html
+//   - https://www.tarlogic.com/blog/how-to-attack-kerberos/
+//   - https://cloud.google.com/blog/topics/threat-intelligence/kerberos-tickets-on-linux-red-teams
+//   - https://web.mit.edu/kerberos/krb5-latest/doc/user/user_config/kerberos.html
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/2e01bd99e89d2f90caac108ca3be9134be9f2fef/rules/linux/process_creation/proc_creation_lnx_kerberos_ccache_file_access.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where ((FolderPath endswith "/base64" or FolderPath endswith "/cat" or FolderPath endswith "/cp" or FolderPath endswith "/dd" or FolderPath endswith "/head" or FolderPath endswith "/install" or FolderPath endswith "/less" or FolderPath endswith "/more" or FolderPath endswith "/od" or FolderPath endswith "/rsync" or FolderPath endswith "/scp" or FolderPath endswith "/strings" or FolderPath endswith "/tail" or FolderPath endswith "/tar" or FolderPath endswith "/xxd") and (ProcessCommandLine contains "krb5cc_" or ProcessCommandLine contains "krb5.ccache" or ProcessCommandLine contains "/tmp/krb5")) or ProcessCommandLine contains "KRB5CCNAME"

@@ -3,7 +3,26 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-11-28 15:40 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-11-29 15:40 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+
+## [#6691](https://github.com/SigmaHQ/sigma/pull/6691) new: Potential Kerberos Credential Cache File Access Or Theft
+
+| Rule | Change | Level |
+|---|---|---|
+| [Potential Kerberos Credential Cache File Access Or Theft](pr-6691/rules/linux/process_creation/proc_creation_lnx_kerberos_ccache_file_access.kql) | new rule | medium |
+
+## [#6689](https://github.com/SigmaHQ/sigma/pull/6689) Add Librarian Ghouls curl staging and C:\Intel file staging rules (experimental, with regression tests)
+
+| Rule | Change | Level |
+|---|---|---|
+| [Librarian Ghouls - Tool Staging Under C:\Intel and rezet.cmd Creation](pr-6689/rules/windows/file/file_event/file_event_win_librarian_ghouls_intel_staging.kql) | new rule | medium |
+| [Librarian Ghouls - Curl Downloading Campaign Tools (driver.exe / blat.exe)](pr-6689/rules/windows/process_creation/proc_creation_win_librarian_ghouls_curl_tool_download.kql) | new rule | medium |
+
+## [#6688](https://github.com/SigmaHQ/sigma/pull/6688) Add SquidDoor renamed-cdb detection rule (experimental, with regression tests)
+
+| Rule | Change | Level |
+|---|---|---|
+| [SquidDoor - Renamed CDB (fontdrvhost.exe) Executing config.ini Script](pr-6688/rules/windows/process_creation/proc_creation_win_squidoor_cdb_script_execution.kql) | new rule | medium |
 
 ## [#6687](https://github.com/SigmaHQ/sigma/pull/6687) chore: fix typos in two rule texts
 
@@ -1303,37 +1322,4 @@ Rebuilt 2026-11-28 15:40 UTC from 300 open pull requests. When a pull request is
 | Rule | Change | Level |
 |---|---|---|
 | [Indirect Command Execution Via Scp.EXE](pr-6104/rules/windows/process_creation/proc_creation_win_scp_proxy_command_execution.kql) | new rule | medium |
-
-## [#6103](https://github.com/SigmaHQ/sigma/pull/6103) Add rule: arbitrary command execution via git config override
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potential Arbitrary Command Execution Via Git Config Override](pr-6103/rules/windows/process_creation/proc_creation_win_git_config_command_execution.kql) | new rule | medium |
-
-## [#6099](https://github.com/SigmaHQ/sigma/pull/6099) Add detection for PnPUtil driver and device removal activity
-
-| Rule | Change | Level |
-|---|---|---|
-| [Suspicious Driver or Device Removal via PnPUtil](pr-6099/rules/windows/process_creation/proc_creation_win_pnputil_driver_device_removal.kql) | new rule | medium |
-
-## [#6095](https://github.com/SigmaHQ/sigma/pull/6095) Add cross-platform discovery/collection rules
-
-| Rule | Change | Level |
-|---|---|---|
-| [Safe Mode Boot Configuration Via Bcdedit.EXE](pr-6095/rules/windows/process_creation/proc_creation_win_bcdedit_safeboot_config.kql) | new rule | high |
-| [Data Collection From Removable Media Via PowerShell](pr-6095/rules/windows/process_creation/proc_creation_win_data_from_removable_media.kql) | new rule | medium |
-
-## [#6094](https://github.com/SigmaHQ/sigma/pull/6094) Add Sysinternals tooling and driver/UAC detection rules
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potential DLL Sideloading Via AccCheckConsole.EXE](pr-6094/rules/windows/image_load/image_load_lolbin_acccheckconsole_dll.kql) | new rule | medium |
-| [Volume Image Creation Via Disk2vhd](pr-6094/rules/windows/process_creation/proc_creation_win_disk2vhd_volume_image.kql) | new rule | medium |
-| [Potential NTDS.DIT Dump Via Dsdbutil.EXE](pr-6094/rules/windows/process_creation/proc_creation_win_dsdbutil_ntds_dump.kql) | new rule | high |
-| [Network Capture Via Nmcap.EXE](pr-6094/rules/windows/process_creation/proc_creation_win_nmcap_network_capture.kql) | new rule | medium |
-| [Security Software Termination Via PsKill](pr-6094/rules/windows/process_creation/proc_creation_win_pskill_security_process_termination.kql) | new rule | high |
-| [Timestomping Via Known Utilities](pr-6094/rules/windows/process_creation/proc_creation_win_timestomp_tools.kql) | new rule | high |
-| [UAC Bypass Tool Spawning Shell - Odbcad32/Eudcedit](pr-6094/rules/windows/process_creation/proc_creation_win_uac_bypass_odbcad32_eudcedit.kql) | new rule | high |
-| [WMI Test Tool Execution - Wbemtest.EXE](pr-6094/rules/windows/process_creation/proc_creation_win_wbemtest_execution.kql) | new rule | medium |
-| [Kernel Driver Service Registered From Suspicious Path](pr-6094/rules/windows/registry/registry_set/registry_set_kernel_driver_service_suspicious_path.kql) | new rule | high |
 

@@ -1,15 +1,15 @@
 # Pending rules run
 
-- Run: 2026-11-28 15:40 UTC
+- Run: 2026-11-29 15:40 UTC
 - Open pull requests checked: 300 (drafts skipped: 4)
-- Pull requests with converted rules: 170
+- Pull requests with converted rules: 169
 
 | Result | Rule files |
 |---|---|
-| Converted and valid | 482 |
+| Converted and valid | 473 |
 | Failed validation | 5 |
-| Failed conversion | 309 |
-| Skipped (filters) | 62 |
+| Failed conversion | 306 |
+| Skipped (filters) | 58 |
 
 ## Not converted
 
@@ -324,6 +324,3 @@
 - #6115 `rules/application/github/audit/github_source_ip_disclosure_disabled_in_audit_logs.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6110 `rules/network/zeek/zeek_http_netsupport_manager_cleartext_c2.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6106 `rules/web/proxy_generic/proxy_base64_encoded_url.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6099 `rules/windows/powershell/powershell_script/posh_ps_create_volume_shadow_copy.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6095 `rules/cloud/aws/aws_cloudtrail_s3_anonymous_object_access.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6094 `rules/windows/driver_load/driver_load_win_notmyfault_myfault_driver.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
