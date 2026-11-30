@@ -1,18 +1,20 @@
 # Pending rules run
 
-- Run: 2026-11-29 15:40 UTC
+- Run: 2026-11-30 19:24 UTC
 - Open pull requests checked: 300 (drafts skipped: 4)
-- Pull requests with converted rules: 169
+- Pull requests with converted rules: 170
 
 | Result | Rule files |
 |---|---|
-| Converted and valid | 473 |
+| Converted and valid | 471 |
 | Failed validation | 5 |
-| Failed conversion | 306 |
+| Failed conversion | 307 |
 | Skipped (filters) | 58 |
 
 ## Not converted
 
+- #6693 `rules-emerging-threats/2026/Exploits/CVE-2026-73570/lnx_syslog_exploit_cve_2026_73570_zimbra_smtp_rcpt_injection.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6692 `rules/cloud/aws/cloudtrail/aws_cloudtrail_guardduty_s3_malware_protection_plan_deleted.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6684 `rules/application/kubernetes/audit/kubernetes_audit_sidecar_injection.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6683 `rules-emerging-threats/2023/Exploits/CVE-2023-23397/win_security_exploit_cve_2023_23397_outlook_remote_file_query.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: AccessList
 - #6683 `rules/windows/builtin/security/win_security_windows_defender_exclusions_write_access.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: AccessList. Invalid SigmaDetectionItem field name encountered: AccessList
@@ -323,4 +325,3 @@
 - #6115 `rules/application/github/audit/github_repo_or_org_transferred.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6115 `rules/application/github/audit/github_source_ip_disclosure_disabled_in_audit_logs.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6110 `rules/network/zeek/zeek_http_netsupport_manager_cleartext_c2.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6106 `rules/web/proxy_generic/proxy_base64_encoded_url.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:

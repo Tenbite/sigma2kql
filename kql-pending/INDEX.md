@@ -3,7 +3,26 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-11-29 15:40 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-11-30 19:24 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+
+## [#6696](https://github.com/SigmaHQ/sigma/pull/6696) Fix '-Encoding' filter evasion in proc_creation_win_powershell_encode
+
+| Rule | Change | Level |
+|---|---|---|
+| [Suspicious Execution of Powershell with Base64](pr-6696/rules/windows/process_creation/proc_creation_win_powershell_encode.kql) | update to existing rule | medium |
+
+## [#6695](https://github.com/SigmaHQ/sigma/pull/6695) fix: add surrounding empty spaces
+
+| Rule | Change | Level |
+|---|---|---|
+| [HackTool - Koadic Execution](pr-6695/rules/windows/process_creation/proc_creation_win_hktl_koadic.kql) | update to existing rule | high |
+
+## [#6693](https://github.com/SigmaHQ/sigma/pull/6693) new: zimbra CVE-2026-73570 exploit rules
+
+| Rule | Change | Level |
+|---|---|---|
+| [Zimbra CVE-2026-73570 Swatchdog SNMP Service Field Command Injection](pr-6693/rules-emerging-threats/2026/Exploits/CVE-2026-73570/proc_creation_lnx_exploit_cve_2026_73570_zimbra_swatchdog_command_injection.kql) | new rule | critical |
+| [Zimbra CVE-2026-73570 Payload Execution via Swatchdog Shell](pr-6693/rules-emerging-threats/2026/Exploits/CVE-2026-73570/proc_creation_lnx_exploit_cve_2026_73570_zimbra_swatchdog_non_snmptrap_child.kql) | new rule | high |
 
 ## [#6691](https://github.com/SigmaHQ/sigma/pull/6691) new: Potential Kerberos Credential Cache File Access Or Theft
 
@@ -433,7 +452,7 @@ Rebuilt 2026-11-29 15:40 UTC from 300 open pull requests. When a pull request is
 | [Suspicious Child Process Of PIX Engine Host](pr-6530/rules/windows/process_creation/proc_creation_win_pix_enginehost_susp_child_process.kql) | new rule | medium |
 | [Suspicious Child Process Of UE-V AppLauncher](pr-6530/rules/windows/process_creation/proc_creation_win_uev_applauncher_susp_child_process.kql) | new rule | medium |
 
-## [#6529](https://github.com/SigmaHQ/sigma/pull/6529) feat(rules): detect recursive world-writable chmod on system directories
+## [#6529](https://github.com/SigmaHQ/sigma/pull/6529) new: Chmod Recursive World-Writable Mode on System Directories
 
 | Rule | Change | Level |
 |---|---|---|
@@ -1306,20 +1325,4 @@ Rebuilt 2026-11-29 15:40 UTC from 300 open pull requests. When a pull request is
 | Rule | Change | Level |
 |---|---|---|
 | [Potential NTLM Authentication Coercion Tool Execution](pr-6111/rules/windows/process_creation/proc_creation_win_hktl_ntlm_coercion_tools.kql) | new rule | high |
-
-## [#6107](https://github.com/SigmaHQ/sigma/pull/6107) fix: net user rules coverage and deprecate redundant rule
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potential Binary Or Script Dropper Via PowerShell](pr-6107/rules/windows/file/file_event/file_event_win_powershell_drop_binary_or_script.kql) | update to existing rule | medium |
-| [Suspicious Manipulation Of Default Accounts Via Net.EXE](pr-6107/rules/windows/process_creation/proc_creation_win_net_user_default_accounts_manipulation.kql) | update to existing rule | high |
-| [User Account Configured With Never Expire Option Via Net.EXE](pr-6107/rules/windows/process_creation/proc_creation_win_net_user_never_expire.kql) | new rule | high |
-| [Local And Domain Account Discovery Via Net.EXE](pr-6107/rules/windows/process_creation/proc_creation_win_net_user_recon.kql) | new rule | medium |
-| [Reg Add Suspicious Paths](pr-6107/rules/windows/process_creation/proc_creation_win_reg_susp_paths.kql) | update to existing rule | high |
-
-## [#6104](https://github.com/SigmaHQ/sigma/pull/6104) Add rule: indirect command execution via scp.exe
-
-| Rule | Change | Level |
-|---|---|---|
-| [Indirect Command Execution Via Scp.EXE](pr-6104/rules/windows/process_creation/proc_creation_win_scp_proxy_command_execution.kql) | new rule | medium |
 

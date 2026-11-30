@@ -1,0 +1,26 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6696 Fix '-Encoding' filter evasion in proc_creation_win_powershell_encode
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6696
+// Pull request author: emrecoskunz
+// Change: update to existing rule
+// Title: Suspicious Execution of Powershell with Base64
+// Sigma ID: fb843269-508c-4b76-8b8d-88679db22ce7
+// Status: test | Level: medium
+// Author: frack113
+// Date: 2022-01-02 | Modified: 2026-11-30
+// ATT&CK: execution, T1059.001
+// Description: Commandline to launch powershell with a base64 payload
+// False positives:
+//   - Unknown
+// References:
+//   - https://github.com/redcanaryco/atomic-red-team/blob/f339e7da7d05f6057fdfcdd3742bfcf365fee2a9/atomics/T1059.001/T1059.001.md#atomic-test-20---powershell-invoke-known-malicious-cmdlets
+//   - https://unit42.paloaltonetworks.com/unit42-pulling-back-the-curtains-on-encodedcommand-powershell-attacks/
+//   - https://mikefrobbins.com/2017/06/15/simple-obfuscation-with-powershell-using-base64-encoding/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/16e039d796f44f141ba2cbb8cc9d15d7900c70f9/rules/windows/process_creation/proc_creation_win_powershell_encode.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where ((FolderPath endswith "\\powershell.exe" or FolderPath endswith "\\pwsh.exe") and (ProcessCommandLine contains " -e " or ProcessCommandLine contains " -en " or ProcessCommandLine contains " -enc " or ProcessCommandLine contains " -enco " or ProcessCommandLine contains " -encod " or ProcessCommandLine contains " -encode " or ProcessCommandLine contains " -encoded " or ProcessCommandLine contains " -encodedc " or ProcessCommandLine contains " -encodedco " or ProcessCommandLine contains " -encodedcom " or ProcessCommandLine contains " -encodedcomm " or ProcessCommandLine contains " -encodedcomma " or ProcessCommandLine contains " -encodedcomman " or ProcessCommandLine contains " -encodedcommand " or ProcessCommandLine contains " -ec ")) and (not((InitiatingProcessFolderPath contains "C:\\Packages\\Plugins\\Microsoft.GuestConfiguration.ConfigurationforWindows\\" or InitiatingProcessFolderPath contains "\\gc_worker.exe")))

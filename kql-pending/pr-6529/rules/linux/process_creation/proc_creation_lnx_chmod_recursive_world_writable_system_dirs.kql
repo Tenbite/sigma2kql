@@ -1,5 +1,5 @@
 // PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
-// Pull request: #6529 feat(rules): detect recursive world-writable chmod on system directories
+// Pull request: #6529 new: Chmod Recursive World-Writable Mode on System Directories
 // Pull request URL: https://github.com/SigmaHQ/sigma/pull/6529
 // Pull request author: PHM-Audit
 // Change: new rule
