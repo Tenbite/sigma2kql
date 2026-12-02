@@ -1,0 +1,32 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6707 PowerShell 7 ScriptBlockLogging Downgraded By Invalid Registry Value
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6707
+// Pull request author: MadMonks369
+// Change: new rule
+// Title: PowerShell 7 ScriptBlockLogging Downgraded By Invalid Registry Value
+// Sigma ID: 8c8775f4-dc92-4519-b85a-c4c80a97149c
+// Status: experimental | Level: high
+// Author: MadMonks369
+// Date: 2026-11-29 | Modified: -
+// ATT&CK: persistence, defense-impairment, T1685.001, T1112
+// Description: Detects when PowerShell 7 ScriptBlockLogging policy is weakened (to suspicious-only
+//   scriptblocks) by setting EnableScriptBlockLogging's value to anything other than DWord 1 or
+//   DWord 0. PowerShell 7 considers this policy undefined (null) in this scope when the property is
+//   set to any other value like String '1' or DWord 2 and moves on to next scope. A String 'DWORD
+//   (0x00000001)' looks identical to a real DWORD 1 in this telemetry and is not detected.
+// False positives:
+//   - The value could be set to '1' (String type) following the example in about_logging_windows page.
+// References:
+//   - https://github.com/PowerShell/PowerShell/blob/5fe72b3dfa98de0512497e1f4e4d8aaba99ecd59/src/System.Management.Automation/engine/Utils.cs#L884-L897
+//   - https://github.com/PowerShell/PowerShell/blob/5fe72b3dfa98de0512497e1f4e4d8aaba99ecd59/src/System.Management.Automation/engine/Utils.cs#L977-L978
+//   - https://github.com/PowerShell/PowerShell/blob/5fe72b3dfa98de0512497e1f4e4d8aaba99ecd59/src/System.Management.Automation/engine/runtime/CompiledScriptBlock.cs#L1429-L1439
+//   - https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_logging_windows
+//   - https://devblogs.microsoft.com/powershell/powershell-the-blue-team/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/d8b95b9b7147bb11afd4aa085c4b50793b1324cd/rules/windows/registry/registry_set/registry_set_powershellcore_scriptblocklogging_degraded.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceRegistryEvents
+| where RegistryKey endswith "\\Software\\Policies\\Microsoft\\PowerShellCore\\ScriptBlockLogging\\EnableScriptBlockLogging" and (not((RegistryValueData in~ ("DWORD (0x00000000)", "DWORD (0x00000001)"))))

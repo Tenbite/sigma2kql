@@ -176,6 +176,25 @@
   "_BilledSize": "real",
   "_IsBillable": "string"
  },
+ "AADRiskyUsers": {
+  "CorrelationId": "string",
+  "Id": "string",
+  "IsDeleted": "bool",
+  "IsProcessing": "bool",
+  "OperationName": "string",
+  "RiskDetail": "string",
+  "RiskLastUpdatedDateTime": "datetime",
+  "RiskLevel": "string",
+  "RiskState": "string",
+  "SourceSystem": "string",
+  "TenantId": "string",
+  "TimeGenerated": "datetime",
+  "Type": "string",
+  "UserDisplayName": "string",
+  "UserPrincipalName": "string",
+  "_BilledSize": "real",
+  "_IsBillable": "string"
+ },
  "AADServicePrincipalSignInLogs": {
   "AADTenantId": "string",
   "Agent": "string",

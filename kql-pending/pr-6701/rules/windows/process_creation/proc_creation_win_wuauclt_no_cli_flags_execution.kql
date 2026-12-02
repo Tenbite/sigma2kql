@@ -1,0 +1,25 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6701 Fix detection gaps in startswith/endswith rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6701
+// Pull request author: thomaspatzke
+// Change: update to existing rule
+// Title: Suspicious Windows Update Agent Empty Cmdline
+// Sigma ID: 52d097e2-063e-4c9c-8fbb-855c8948d135
+// Status: test | Level: high
+// Author: Florian Roth (Nextron Systems)
+// Date: 2022-02-26 | Modified: 2026-12-01
+// ATT&CK: stealth, T1036
+// Description: Detects suspicious Windows Update Agent activity in which a wuauclt.exe process command line
+//   doesn't contain any command line flags
+// False positives:
+//   - Unknown
+// References:
+//   - https://redcanary.com/blog/blackbyte-ransomware/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/87c7cbef895285808ad13f055cd6bd6ef60ae55f/rules/windows/process_creation/proc_creation_win_wuauclt_no_cli_flags_execution.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "\\Wuauclt.exe" or ProcessVersionInfoOriginalFileName =~ "Wuauclt.exe") and (ProcessCommandLine endswith "Wuauclt" or ProcessCommandLine endswith "Wuauclt\"" or ProcessCommandLine endswith "Wuauclt " or ProcessCommandLine endswith "Wuauclt\" " or ProcessCommandLine endswith "Wuauclt.exe" or ProcessCommandLine endswith "Wuauclt.exe\"" or ProcessCommandLine endswith "Wuauclt.exe " or ProcessCommandLine endswith "Wuauclt.exe\" ")

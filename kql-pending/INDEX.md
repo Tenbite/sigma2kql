@@ -3,7 +3,43 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-11-30 19:24 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-12-02 02:48 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+
+## [#6707](https://github.com/SigmaHQ/sigma/pull/6707) PowerShell 7 ScriptBlockLogging Downgraded By Invalid Registry Value
+
+| Rule | Change | Level |
+|---|---|---|
+| [PowerShell 7 ScriptBlockLogging Downgraded By Invalid Registry Value](pr-6707/rules/windows/registry/registry_set/registry_set_powershellcore_scriptblocklogging_degraded.kql) | new rule | high |
+
+## [#6701](https://github.com/SigmaHQ/sigma/pull/6701) Fix detection gaps in startswith/endswith rules
+
+| Rule | Change | Level |
+|---|---|---|
+| [Linux Base64 Encoded Pipe to Shell](pr-6701/rules/linux/process_creation/proc_creation_lnx_base64_execution.kql) | update to existing rule | medium |
+| [Linux Shell Pipe to Shell](pr-6701/rules/linux/process_creation/proc_creation_lnx_susp_pipe_shell.kql) | update to existing rule | medium |
+| [Potential Suspicious Change To Sensitive/Critical Files](pr-6701/rules/linux/process_creation/proc_creation_lnx_susp_sensitive_file_access.kql) | update to existing rule | medium |
+| [Potential Binary Or Script Dropper Via PowerShell](pr-6701/rules/windows/file/file_event/file_event_win_powershell_drop_binary_or_script.kql) | update to existing rule | medium |
+| [Control Panel Items](pr-6701/rules/windows/process_creation/proc_creation_win_control_panel_item.kql) | update to existing rule | high |
+| [Suspicious File Download From File Sharing Domain Via Curl.EXE](pr-6701/rules/windows/process_creation/proc_creation_win_curl_download_susp_file_sharing_domains.kql) | update to existing rule | high |
+| [CobaltStrike Load by Rundll32](pr-6701/rules/windows/process_creation/proc_creation_win_hktl_cobaltstrike_load_by_rundll32.kql) | update to existing rule | high |
+| [Potential Process Injection Via Msra.EXE](pr-6701/rules/windows/process_creation/proc_creation_win_msra_process_injection.kql) | update to existing rule | high |
+| [Suspicious Mstsc.EXE Execution With Local RDP File](pr-6701/rules/windows/process_creation/proc_creation_win_mstsc_run_local_rdp_file_susp_location.kql) | update to existing rule | high |
+| [Exports Critical Registry Keys To a File](pr-6701/rules/windows/process_creation/proc_creation_win_regedit_export_critical_keys.kql) | update to existing rule | high |
+| [Regsvr32 DLL Execution With Suspicious File Extension](pr-6701/rules/windows/process_creation/proc_creation_win_regsvr32_susp_extensions.kql) | update to existing rule | high |
+| [Bad Opsec Defaults Sacrificial Processes With Improper Arguments](pr-6701/rules/windows/process_creation/proc_creation_win_susp_bad_opsec_sacrificial_processes.kql) | update to existing rule | high |
+| [Suspect Svchost Activity](pr-6701/rules/windows/process_creation/proc_creation_win_svchost_execution_with_no_cli_flags.kql) | update to existing rule | high |
+| [Suspicious Windows Update Agent Empty Cmdline](pr-6701/rules/windows/process_creation/proc_creation_win_wuauclt_no_cli_flags_execution.kql) | update to existing rule | high |
+| [RunMRU Registry Key Deletion - Registry](pr-6701/rules/windows/registry/registry_delete/registry_delete_runmru.kql) | update to existing rule | high |
+| [UAC Bypass Via Wsreset](pr-6701/rules/windows/registry/registry_event/registry_event_bypass_via_wsreset.kql) | update to existing rule | high |
+| [UAC Bypass via Event Viewer](pr-6701/rules/windows/registry/registry_set/registry_set_uac_bypass_eventvwr.kql) | update to existing rule | high |
+
+## [#6699](https://github.com/SigmaHQ/sigma/pull/6699) Fix/coverage rule gaps
+
+| Rule | Change | Level |
+|---|---|---|
+| [Audit Policy Tampering Via Auditpol](pr-6699/rules/windows/process_creation/proc_creation_win_auditpol_susp_execution.kql) | update to existing rule | high |
+| [Potentially Suspicious NTFS Symlink Behavior Modification](pr-6699/rules/windows/process_creation/proc_creation_win_fsutil_symlinkevaluation.kql) | update to existing rule | medium |
+| [Disable Windows IIS HTTP Logging](pr-6699/rules/windows/process_creation/proc_creation_win_iis_appcmd_http_logging.kql) | update to existing rule | high |
 
 ## [#6696](https://github.com/SigmaHQ/sigma/pull/6696) Fix '-Encoding' filter evasion in proc_creation_win_powershell_encode
 
@@ -1306,23 +1342,4 @@ Rebuilt 2026-11-30 19:24 UTC from 300 open pull requests. When a pull request is
 |---|---|---|
 | [Hidden Local User Account Creation Attempt Via Net.EXE](pr-6129/rules/windows/process_creation/proc_creation_win_net_user_hidden_creation.kql) | new rule | high |
 | [Creation of a Local Hidden User Account by Registry](pr-6129/rules/windows/registry/registry_event/registry_event_add_local_hidden_user.kql) | update to existing rule | high |
-
-## [#6122](https://github.com/SigmaHQ/sigma/pull/6122) update: Regsvr32 detection rules tuning and expansion
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potential Regsvr32 Commandline Flag Anomaly](pr-6122/rules/windows/process_creation/proc_creation_win_regsvr32_flags_anomaly.kql) | update to existing rule | medium |
-| [Potentially Suspicious Regsvr32 Remote IPv4 Pattern](pr-6122/rules/windows/process_creation/proc_creation_win_regsvr32_remote_ip_pattern.kql) | new rule | high |
-| [Potentially Suspicious Regsvr32 Remote Pattern](pr-6122/rules/windows/process_creation/proc_creation_win_regsvr32_remote_pattern.kql) | new rule | medium |
-| [Suspicious Regsvr32 Execution From Remote Share](pr-6122/rules/windows/process_creation/proc_creation_win_regsvr32_remote_share.kql) | update to existing rule | high |
-| [Potentially Suspicious Child Process Of Regsvr32](pr-6122/rules/windows/process_creation/proc_creation_win_regsvr32_susp_child_process.kql) | update to existing rule | high |
-| [Regsvr32 DLL Execution With Suspicious File Extension](pr-6122/rules/windows/process_creation/proc_creation_win_regsvr32_susp_extensions.kql) | update to existing rule | high |
-| [Regsvr32 DLL Execution With Uncommon Extension](pr-6122/rules/windows/process_creation/proc_creation_win_regsvr32_uncommon_extension.kql) | update to existing rule | medium |
-| [Rundll32 Execution With Uncommon DLL Extension](pr-6122/rules/windows/process_creation/proc_creation_win_rundll32_uncommon_dll_extension.kql) | update to existing rule | medium |
-
-## [#6111](https://github.com/SigmaHQ/sigma/pull/6111) Add rule: potential NTLM authentication coercion tool execution
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potential NTLM Authentication Coercion Tool Execution](pr-6111/rules/windows/process_creation/proc_creation_win_hktl_ntlm_coercion_tools.kql) | new rule | high |
 
