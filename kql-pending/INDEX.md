@@ -3,7 +3,7 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-12-02 02:48 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-12-03 07:35 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
 
 ## [#6707](https://github.com/SigmaHQ/sigma/pull/6707) PowerShell 7 ScriptBlockLogging Downgraded By Invalid Registry Value
 
@@ -27,11 +27,11 @@ Rebuilt 2026-12-02 02:48 UTC from 300 open pull requests. When a pull request is
 | [Exports Critical Registry Keys To a File](pr-6701/rules/windows/process_creation/proc_creation_win_regedit_export_critical_keys.kql) | update to existing rule | high |
 | [Regsvr32 DLL Execution With Suspicious File Extension](pr-6701/rules/windows/process_creation/proc_creation_win_regsvr32_susp_extensions.kql) | update to existing rule | high |
 | [Bad Opsec Defaults Sacrificial Processes With Improper Arguments](pr-6701/rules/windows/process_creation/proc_creation_win_susp_bad_opsec_sacrificial_processes.kql) | update to existing rule | high |
-| [Suspect Svchost Activity](pr-6701/rules/windows/process_creation/proc_creation_win_svchost_execution_with_no_cli_flags.kql) | update to existing rule | high |
+| [Svchost Execution Without CLI Flags](pr-6701/rules/windows/process_creation/proc_creation_win_svchost_execution_with_no_cli_flags.kql) | update to existing rule | high |
 | [Suspicious Windows Update Agent Empty Cmdline](pr-6701/rules/windows/process_creation/proc_creation_win_wuauclt_no_cli_flags_execution.kql) | update to existing rule | high |
 | [RunMRU Registry Key Deletion - Registry](pr-6701/rules/windows/registry/registry_delete/registry_delete_runmru.kql) | update to existing rule | high |
-| [UAC Bypass Via Wsreset](pr-6701/rules/windows/registry/registry_event/registry_event_bypass_via_wsreset.kql) | update to existing rule | high |
-| [UAC Bypass via Event Viewer](pr-6701/rules/windows/registry/registry_set/registry_set_uac_bypass_eventvwr.kql) | update to existing rule | high |
+| [Bypass UAC Using Event Viewer](pr-6701/rules/windows/registry/registry_set/registry_set_bypass_uac_using_eventviewer.kql) | update to existing rule | high |
+| [UAC Bypass Via Wsreset](pr-6701/rules/windows/registry/registry_set/registry_set_bypass_via_wsreset.kql) | new rule | high |
 
 ## [#6699](https://github.com/SigmaHQ/sigma/pull/6699) Fix/coverage rule gaps
 
@@ -114,15 +114,6 @@ Rebuilt 2026-12-02 02:48 UTC from 300 open pull requests. When a pull request is
 | Rule | Change | Level |
 |---|---|---|
 | [Inno Setup Uninstaller Created In Windows Root Folder](pr-6666/rules/windows/file/file_event/file_event_win_susp_inno_setup_uninstaller_windows_root.kql) | new rule | medium |
-
-## [#6660](https://github.com/SigmaHQ/sigma/pull/6660) new: FluxEngine banker rules (registry keys, Run key, attrib.exe hollowing host, Cloudflare API dead drop, stage download)
-
-| Rule | Change | Level |
-|---|---|---|
-| [FluxEngine Banker Attrib.EXE Spawned By Renamed AutoIt Host](pr-6660/rules-emerging-threats/2026/Malware/FluxEngine/proc_creation_win_malware_fluxengine_attrib_from_autoit.kql) | new rule | high |
-| [FluxEngine Banker Registry Key Write](pr-6660/rules-emerging-threats/2026/Malware/FluxEngine/registry_set_malware_fluxengine_desktop_key.kql) | new rule | high |
-| [FluxEngine Banker Fake HWiNFO32 Sensor Value Write](pr-6660/rules-emerging-threats/2026/Malware/FluxEngine/registry_set_malware_fluxengine_hwinfo_bsource_cache.kql) | new rule | high |
-| [Potential FluxEngine Banker Run Key Persistence](pr-6660/rules-emerging-threats/2026/Malware/FluxEngine/registry_set_malware_fluxengine_run_key_root_folder.kql) | new rule | medium |
 
 ## [#6659](https://github.com/SigmaHQ/sigma/pull/6659) new: Transparent Tribe (APT36) PcDirvs loader, public core HTA and Crimson RAT runner
 
@@ -249,19 +240,6 @@ Rebuilt 2026-12-02 02:48 UTC from 300 open pull requests. When a pull request is
 |---|---|---|
 | [Remote Access Tool - ScreenConnect Client Spawns Script Host](pr-6615/rules/windows/process_creation/proc_creation_win_remote_access_tools_screenconnect_susp_child_script_host.kql) | new rule | high |
 | [Run Key Set To Launch VBScript Via Script Host](pr-6615/rules/windows/registry/registry_set/registry_set_persistence_run_key_vbscript.kql) | new rule | medium |
-
-## [#6614](https://github.com/SigmaHQ/sigma/pull/6614) new: MioLab macOS stealer rules (agent process, persistence files, C2 domains, C2 proxy URIs)
-
-| Rule | Change | Level |
-|---|---|---|
-| [Suspicious MioLab LaunchAgent Or Staging File Creation](pr-6614/rules-emerging-threats/2026/Malware/MioLab/file_event_macos_malware_miolab_persistence_indicators.kql) | new rule | high |
-| [Suspicious MioLab Agent Process Activity](pr-6614/rules-emerging-threats/2026/Malware/MioLab/proc_creation_macos_malware_miolab_agent_activity.kql) | new rule | high |
-
-## [#6613](https://github.com/SigmaHQ/sigma/pull/6613) new: RevStealer rules (C2 domain, gate URI, Telegraph and Polygon dead drops, renamed OneDrive host)
-
-| Rule | Change | Level |
-|---|---|---|
-| [Renamed OneDrive Client Execution](pr-6613/rules/windows/process_creation/proc_creation_win_renamed_onedrive.kql) | new rule | medium |
 
 ## [#6611](https://github.com/SigmaHQ/sigma/pull/6611) fix: escaped wildcards in two rules that can never match
 

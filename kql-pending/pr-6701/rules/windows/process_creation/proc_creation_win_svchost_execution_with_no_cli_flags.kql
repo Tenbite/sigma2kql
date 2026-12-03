@@ -3,25 +3,25 @@
 // Pull request URL: https://github.com/SigmaHQ/sigma/pull/6701
 // Pull request author: thomaspatzke
 // Change: update to existing rule
-// Title: Suspect Svchost Activity
+// Title: Svchost Execution Without CLI Flags
 // Sigma ID: 16c37b52-b141-42a5-a3ea-bbe098444397
 // Status: test | Level: high
 // Author: David Burkett, @signalblur
 // Date: 2019-12-28 | Modified: 2026-12-01
 // ATT&CK: privilege-escalation, stealth, T1055
-// Description: It is extremely abnormal for svchost.exe to spawn without any CLI arguments and is normally
-//   observed when a malicious process spawns the process and injects code into the process memory
-//   space.
+// Description: Detects svchost.exe execution where the CommandLine contains no flags after the executable name.
+//   Legitimate svchost instances always include service group flags (e.g. "-k NetworkService"), so a
+//   CommandLine ending at the executable path is abnormal and may indicate a malicious process
+//   spawning svchost for code injection or other malicious activity.
 // False positives:
-//   - Microsoft Defender Antivirus (MsMpEng.exe) starting svchost.exe without arguments
-//   - Rpcnet.exe / rpcnetp.exe which is a lojack style software. https://www.blackhat.com/docs/us-14/materials/us-14-Kamlyuk-Kamluk-Computrace-Backdoor-Revisited.pdf
+//   - Unknown
 // References:
 //   - https://web.archive.org/web/20180718061628/https://securitybytes.io/blue-team-fundamentals-part-two-windows-processes-759fe15965e2
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/87c7cbef895285808ad13f055cd6bd6ef60ae55f/rules/windows/process_creation/proc_creation_win_svchost_execution_with_no_cli_flags.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/684c34c50fa775a4c1ac55d070b770372234021f/rules/windows/process_creation/proc_creation_win_svchost_execution_with_no_cli_flags.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)
 // Machine-generated and not tested against real telemetry. Verify before use as a detection.
 
 DeviceProcessEvents
-| where ((ProcessCommandLine endswith "svchost.exe" or ProcessCommandLine endswith "svchost.exe\"" or ProcessCommandLine endswith "svchost.exe " or ProcessCommandLine endswith "svchost.exe\" ") and FolderPath endswith "\\svchost.exe") and (not(((InitiatingProcessFolderPath endswith "\\rpcnet.exe" or InitiatingProcessFolderPath endswith "\\rpcnetp.exe") or isnull(ProcessCommandLine))))
+| where ((ProcessCommandLine endswith "svchost.exe" or ProcessCommandLine endswith "svchost.exe " or ProcessCommandLine endswith "svchost.exe\"" or ProcessCommandLine endswith "svchost.exe\" ") and FolderPath endswith "\\svchost.exe") and (not((((InitiatingProcessFolderPath startswith "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\" or InitiatingProcessFolderPath startswith "C:\\Program Files\\Windows Defender\\" or InitiatingProcessFolderPath startswith "C:\\Program Files (x86)\\Windows Defender\\") and InitiatingProcessFolderPath endswith "\\MsMpEng.exe") or ((InitiatingProcessFolderPath startswith "C:\\Windows\\System32\\" or InitiatingProcessFolderPath startswith "C:\\Windows\\SysWOW64\\") and (InitiatingProcessFolderPath endswith "\\rpcnet.exe" or InitiatingProcessFolderPath endswith "\\rpcnetp.exe")))))

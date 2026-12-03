@@ -1,14 +1,14 @@
 # Pending rules run
 
-- Run: 2026-12-02 02:48 UTC
+- Run: 2026-12-03 07:35 UTC
 - Open pull requests checked: 300 (drafts skipped: 4)
-- Pull requests with converted rules: 171
+- Pull requests with converted rules: 168
 
 | Result | Rule files |
 |---|---|
-| Converted and valid | 483 |
+| Converted and valid | 476 |
 | Failed validation | 5 |
-| Failed conversion | 301 |
+| Failed conversion | 296 |
 | Skipped (filters) | 62 |
 
 ## Not converted
@@ -29,8 +29,6 @@
 - #6669 `rules/windows/powershell/powershell_module/posh_pm_invoke_obfuscation_var.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6669 `rules/windows/powershell/powershell_script/posh_ps_invoke_obfuscation_var.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6661 `rules/cloud/azure/signin_logs/azure_account_lockout_correct_password.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6660 `rules-emerging-threats/2026/Malware/FluxEngine/proxy_malware_fluxengine_cloudflare_api_dead_drop.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6660 `rules-emerging-threats/2026/Malware/FluxEngine/proxy_malware_fluxengine_stage_url_msie8_ua.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6656 `rules-emerging-threats/2025/Exploits/CVE-2025-29927/web_exploit_cve_2025_29927_nextjs_middleware_bypass.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6655 `rules/cloud/aws/cloudtrail/aws_cloudtrail_cloudshell_file_transfer.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6652 `rules/cloud/aws/cloudtrail/aws_cloudtrail_agentcore_gateway_or_target_modified.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
@@ -51,12 +49,6 @@
 - #6618 `rules/cloud/m365/audit/microsoft365_mailitemsaccessed_via_legacy_protocol.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6616 `rules/windows/builtin/security/win_security_invoke_obfuscation_via_use_clip_services_security.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6616 `rules/windows/builtin/system/service_control_manager/win_system_invoke_obfuscation_via_use_clip_services.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6614 `rules-emerging-threats/2026/Malware/MioLab/net_dns_miolab_stealer_c2_domains.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6614 `rules-emerging-threats/2026/Malware/MioLab/proxy_malware_miolab_c2_communication.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6613 `rules-emerging-threats/2026/Malware/RevStealer/dns_query_win_malware_revstealer_c2_domain.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6613 `rules-emerging-threats/2026/Malware/RevStealer/dns_query_win_malware_revstealer_polygon_rpc_non_browser.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6613 `rules-emerging-threats/2026/Malware/RevStealer/proxy_malware_revstealer_c2_gate_uri.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6613 `rules-emerging-threats/2026/Malware/RevStealer/proxy_malware_revstealer_telegraph_dead_drop.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6607 `rules/cloud/azure/audit_logs/azure_pim_global_admin_permanent_assignment.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6607 `rules/cloud/azure/audit_logs/azure_priviledged_role_assignment_add.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6603 `rules/cloud/azure/activity_logs/azure_granting_permission_detection.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
@@ -319,3 +311,6 @@
 - #6146 `rules/cloud/azure/audit_logs/azure_change_to_authentication_method.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6145 `rules/network/firewall/net_firewall_snmp_config_access_attempt.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6142 `rules/cloud/azure/audit_logs/azure_service_principal_credential_added.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6127 `rules/linux/builtin/sshd/lnx_sshd_penalty_caused_crash.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6126 `rules/cloud/azure/signin_logs/azure_app_authentication_transfer.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6124 `rules/windows/process_creation/proc_creation_win_hktl_printspoofer.yml`: InvalidHashAlgorithmError: No valid hash algo found in Hashes field. Please use one of the following: MD5, SHA1, SHA256 (while applying processing pipeline on rule None)
