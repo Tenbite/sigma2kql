@@ -3,13 +3,13 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-12-03 07:35 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-12-04 15:00 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
 
-## [#6707](https://github.com/SigmaHQ/sigma/pull/6707) PowerShell 7 ScriptBlockLogging Downgraded By Invalid Registry Value
+## [#6707](https://github.com/SigmaHQ/sigma/pull/6707) PowerShell Logging Policy Weakened Via Invalid Registry Value Or Redirect
 
 | Rule | Change | Level |
 |---|---|---|
-| [PowerShell 7 ScriptBlockLogging Downgraded By Invalid Registry Value](pr-6707/rules/windows/registry/registry_set/registry_set_powershellcore_scriptblocklogging_degraded.kql) | new rule | high |
+| [PowerShell Logging Policy Weakened Via Invalid Registry Value Or Redirect](pr-6707/rules/windows/registry/registry_set/registry_set_powershell_logging_policy_weakened.kql) | new rule | high |
 
 ## [#6701](https://github.com/SigmaHQ/sigma/pull/6701) Fix detection gaps in startswith/endswith rules
 
