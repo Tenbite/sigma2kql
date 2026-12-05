@@ -24,7 +24,7 @@
 //   - https://informationsecuritybuzz.com/the-real-danger-behind-a-simple-windows-shortcut/
 //   - https://redcanary.com/blog/threat-intelligence/intelligence-insights-may-2025/
 //   - https://www.virustotal.com/gui/file/f9710b0ba4de5fa0e7ec27da462d4d2fc6838eba83a19f23f6617a466bbad457
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/ebd26c2d9cd57dc9489faa1f1346577be9947747/rules/windows/process_creation/proc_creation_win_powershell_comobject_msi.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/5330caf11f679f9ff28e2aaa42e951c295534a9f/rules/windows/process_creation/proc_creation_win_powershell_comobject_msi.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)

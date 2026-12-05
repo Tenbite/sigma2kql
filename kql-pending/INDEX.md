@@ -3,7 +3,7 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-12-04 15:00 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-12-05 15:44 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
 
 ## [#6707](https://github.com/SigmaHQ/sigma/pull/6707) PowerShell Logging Policy Weakened Via Invalid Registry Value Or Redirect
 
@@ -496,12 +496,6 @@ Rebuilt 2026-12-04 15:00 UTC from 300 open pull requests. When a pull request is
 | Rule | Change | Level |
 |---|---|---|
 | [Systemd Generator Created](pr-6519/rules/linux/file_event/file_event_lnx_persistence_systemd_generator_created.kql) | new rule | medium |
-
-## [#6512](https://github.com/SigmaHQ/sigma/pull/6512) feat: add rule for .NET add-in pipeline host execution (AddInProcess/AddInUtil LOLBins)
-
-| Rule | Change | Level |
-|---|---|---|
-| [DotNet Add-In Pipeline Host Execution](pr-6512/rules/windows/process_creation/proc_creation_win_lolbin_addinpipeline.kql) | new rule | medium |
 
 ## [#6508](https://github.com/SigmaHQ/sigma/pull/6508) Add Windows rules for T1547.012 Print Processors persistence
 

@@ -1,14 +1,14 @@
 # Pending rules run
 
-- Run: 2026-12-04 15:00 UTC
+- Run: 2026-12-05 15:44 UTC
 - Open pull requests checked: 300 (drafts skipped: 4)
-- Pull requests with converted rules: 168
+- Pull requests with converted rules: 167
 
 | Result | Rule files |
 |---|---|
-| Converted and valid | 476 |
+| Converted and valid | 475 |
 | Failed validation | 5 |
-| Failed conversion | 295 |
+| Failed conversion | 296 |
 | Skipped (filters) | 62 |
 
 ## Not converted
@@ -313,3 +313,4 @@
 - #6142 `rules/cloud/azure/audit_logs/azure_service_principal_credential_added.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6127 `rules/linux/builtin/sshd/lnx_sshd_penalty_caused_crash.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6126 `rules/cloud/azure/signin_logs/azure_app_authentication_transfer.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6124 `rules/windows/process_creation/proc_creation_win_hktl_printspoofer.yml`: InvalidHashAlgorithmError: No valid hash algo found in Hashes field. Please use one of the following: MD5, SHA1, SHA256 (while applying processing pipeline on rule None)
