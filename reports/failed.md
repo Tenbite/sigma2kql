@@ -14,8 +14,8 @@ Fix the most common ones first by adding a field mapping to `pipelines/custom.ym
 | No table for log source `aws/cloudtrail` | 29 |
 | No table for log source `windows/ps_module` | 28 |
 | No table for log source `windows/process_access` | 25 |
-| No table for log source `linux/auditd` | 24 |
 | InvalidHashAlgorithmError: No valid hash algo found in Hashes field. Please use one of the following: MD5, SHA1, SHA256  | 24 |
+| No table for log source `linux/auditd` | 23 |
 | No table for log source `windows/application` | 21 |
 | No table for log source `okta/okta` | 20 |
 | No table for log source `azure/riskdetection` | 19 |
@@ -627,7 +627,6 @@ Fix the most common ones first by adding a field mapping to `pipelines/custom.ym
 - `rules/linux/auditd/execve/lnx_auditd_susp_cmds.yml` — SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - `rules/linux/auditd/execve/lnx_auditd_susp_histfile_operations.yml` — SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - `rules/linux/auditd/lnx_auditd_keylogging_with_pam_d.yml` — SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- `rules/linux/auditd/lnx_auditd_susp_c2_commands.yml` — SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - `rules/linux/auditd/path/lnx_auditd_auditing_config_change.yml` — SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - `rules/linux/auditd/path/lnx_auditd_bpfdoor_file_accessed.yml` — SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - `rules/linux/auditd/path/lnx_auditd_ld_so_preload_mod.yml` — SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:

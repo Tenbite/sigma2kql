@@ -22,9 +22,9 @@
 // References:
 //   - https://www.zscaler.com/blogs/cybersecurity-best-practices/process-masquerading
 //   - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules/windows/defense_evasion_masquerading_as_svchost.toml
-//   - https://trendmicro.com/vinfo/us/threat-encyclopedia/malware/worm_sohanad.yso
+//   - https://www.trendmicro.com/vinfo/us/threat-encyclopedia/malware/worm_sohanad.yso
 //   - https://www.kaspersky.com/resource-center/threats/dealing-with-svchost-exe-virus-sneak-attack
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/acee5fac39892c7deb4eb8306ea5764ac22f1fee/rules/windows/process_creation/proc_creation_win_susp_svchost_lookalike_name.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/de48c6f52c3b2acec537dd5ae3b4776c4f414d51/rules/windows/process_creation/proc_creation_win_susp_svchost_lookalike_name.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)

@@ -18,7 +18,7 @@
 // References:
 //   - https://deceptiq.com/blog/ntuser-man-registry-persistence
 //   - https://learn.microsoft.com/en-us/windows-server/storage/folder-redirection/deploy-roaming-user-profiles
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/761f24ae2d4456a47936bec5b63984577fe9324f/rules/windows/file/file_event/file_event_win_ntuser_man_profile_creation.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/96a435fb5097e0b6e7fc373a29d899ca9bb6eb3c/rules/windows/file/file_event/file_event_win_ntuser_man_profile_creation.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)

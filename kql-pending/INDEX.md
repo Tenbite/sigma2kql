@@ -3,7 +3,7 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-12-05 15:44 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-12-06 15:47 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
 
 ## [#6707](https://github.com/SigmaHQ/sigma/pull/6707) PowerShell Logging Policy Weakened Via Invalid Registry Value Or Redirect
 
@@ -1299,19 +1299,4 @@ Rebuilt 2026-12-05 15:44 UTC from 300 open pull requests. When a pull request is
 | Rule | Change | Level |
 |---|---|---|
 | [Potential .NET Startup Hook Persistence](pr-6134/rules/windows/registry/registry_set/registry_set_dotnet_startup_hooks.kql) | new rule | medium |
-
-## [#6130](https://github.com/SigmaHQ/sigma/pull/6130) new: Node.js Package Manager Supply-Chain Execution Hunts (Windows/Linux/macOS)
-
-| Rule | Change | Level |
-|---|---|---|
-| [Node.js Package Manager Spawning Download Or Reverse Shell - Linux](pr-6130/rules-threat-hunting/linux/process_creation/proc_creation_lnx_nodejs_pkg_manager_susp_child.kql) | new rule | medium |
-| [Node.js Package Manager Spawning Download Or Reverse Shell - macOS](pr-6130/rules-threat-hunting/macos/process_creation/proc_creation_macos_nodejs_pkg_manager_susp_child.kql) | new rule | medium |
-| [LOLBIN Or Encoded PowerShell Spawned By Node.js Package Manager](pr-6130/rules-threat-hunting/windows/process_creation/proc_creation_win_nodejs_pkg_manager_lolbin_execution.kql) | new rule | medium |
-
-## [#6129](https://github.com/SigmaHQ/sigma/pull/6129) Add process creation rule for hidden local user account creation via net.exe
-
-| Rule | Change | Level |
-|---|---|---|
-| [Hidden Local User Account Creation Attempt Via Net.EXE](pr-6129/rules/windows/process_creation/proc_creation_win_net_user_hidden_creation.kql) | new rule | high |
-| [Creation of a Local Hidden User Account by Registry](pr-6129/rules/windows/registry/registry_event/registry_event_add_local_hidden_user.kql) | update to existing rule | high |
 

@@ -23,7 +23,7 @@
 // References:
 //   - https://www.synacktiv.com/en/publications/ntlm-reflection-is-dead-long-live-ntlm-reflection-an-in-depth-analysis-of-cve-2025
 //   - https://googleprojectzero.blogspot.com/2021/10/using-kerberos-for-authentication-relay.html
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/5330caf11f679f9ff28e2aaa42e951c295534a9f/rules/windows/process_creation/proc_creation_win_kerberos_coercion_via_dns_spn_spoofing.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/a6a882d4998ca3e280dfd98ebdb0f10af7ec16be/rules/windows/process_creation/proc_creation_win_kerberos_coercion_via_dns_spn_spoofing.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)

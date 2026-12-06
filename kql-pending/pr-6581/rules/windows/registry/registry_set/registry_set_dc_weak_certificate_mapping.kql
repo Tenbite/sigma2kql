@@ -22,9 +22,9 @@
 //   - https://research.ifcr.dk/certipy-4-0-esc9-esc10-bloodhound-gui-new-authentication-and-request-methods-and-more-7237d88061f7
 //   - https://github.com/ly4k/Certipy/wiki/06-%E2%80%90-Privilege-Escalation
 //   - https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16
-//   - https://hackingarticles.in/adcs-esc10-weak-certificate-mapping/
+//   - https://www.hackingarticles.in/adcs-esc10-weak-certificate-mapping/
 //   - https://specterops.io/blog/2022/11/09/certificates-and-pwnage-and-patches-oh-my/
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/d03b118baaf8d84e652b4c801461d18cb04dd232/rules/windows/registry/registry_set/registry_set_dc_weak_certificate_mapping.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/1e1a3d7c010f75970846a1400c6b61045f8a8158/rules/windows/registry/registry_set/registry_set_dc_weak_certificate_mapping.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)

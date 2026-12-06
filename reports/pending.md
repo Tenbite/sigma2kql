@@ -1,18 +1,24 @@
 # Pending rules run
 
-- Run: 2026-12-05 15:44 UTC
+- Run: 2026-12-06 15:47 UTC
 - Open pull requests checked: 300 (drafts skipped: 4)
-- Pull requests with converted rules: 167
+- Pull requests with converted rules: 165
 
 | Result | Rule files |
 |---|---|
-| Converted and valid | 475 |
+| Converted and valid | 470 |
 | Failed validation | 5 |
-| Failed conversion | 296 |
-| Skipped (filters) | 62 |
+| Failed conversion | 299 |
+| Skipped (filters) | 60 |
 
 ## Not converted
 
+- #6719 `rules/linux/auditd/lnx_auditd_audit_rules_removed.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6718 `rules/linux/auditd/path/lnx_auditd_pam_config_modification.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6717 `rules/linux/auditd/syscall/lnx_auditd_memfd_create_susp_process.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6716 `rules/linux/auditd/syscall/lnx_auditd_bpf_prog_load_susp_location.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6715 `rules/linux/auditd/syscall/lnx_auditd_ptrace_cross_process_activity.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6713 `rules/network/firewall/net_firewall_ics_port_allowed_from_public_ip.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6706 `rules/windows/builtin/security/win_security_metasploit_or_impacket_smb_psexec_service_install.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6701 `rules/windows/powershell/powershell_script/posh_ps_remotefxvgpudisablement_abuse.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6699 `rules/linux/auditd/path/lnx_auditd_ld_so_preload_mod.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
@@ -311,6 +317,3 @@
 - #6146 `rules/cloud/azure/audit_logs/azure_change_to_authentication_method.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6145 `rules/network/firewall/net_firewall_snmp_config_access_attempt.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6142 `rules/cloud/azure/audit_logs/azure_service_principal_credential_added.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6127 `rules/linux/builtin/sshd/lnx_sshd_penalty_caused_crash.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6126 `rules/cloud/azure/signin_logs/azure_app_authentication_transfer.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6124 `rules/windows/process_creation/proc_creation_win_hktl_printspoofer.yml`: InvalidHashAlgorithmError: No valid hash algo found in Hashes field. Please use one of the following: MD5, SHA1, SHA256 (while applying processing pipeline on rule None)

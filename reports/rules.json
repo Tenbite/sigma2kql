@@ -8838,9 +8838,9 @@
  },
  "rules/linux/auditd/lnx_auditd_susp_c2_commands.yml": {
   "logsource": "linux/auditd",
-  "reason": "SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:",
-  "result": "failed",
-  "title": "Suspicious C2 Activities"
+  "reason": "filtered (status=test, level=informational)",
+  "result": "skipped",
+  "title": ""
  },
  "rules/linux/auditd/lnx_auditd_system_info_discovery.yml": {
   "logsource": "linux/auditd",
