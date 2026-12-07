@@ -1,0 +1,30 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6721 new: Contagious Interview OtterCandy wallet module rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6721
+// Pull request author: n4uu
+// Change: new rule
+// Title: Contagious Interview Wallet Module Headless Browser Bridge - MacOS
+// Sigma ID: 96fe8a27-349a-4d36-890c-3da75afdfde5
+// Status: experimental | Level: high
+// Author: n4uu
+// Date: 2026-12-05 | Modified: -
+// ATT&CK: collection, T1005, credential-access, T1555.003
+// Tags: detection.emerging-threats
+// Description: Detects the headless Chrome or Brave instance the OtterCandy wallet module of the DPRK
+//   "Contagious Interview" campaign starts on macOS to read and write the real browser profile
+//   without triggering privacy prompts for node. It launches 'open -g -n -a "Google Chrome" --args
+//   --user-data-dir=/tmp/mmc-cdp-chrome-<ms> --remote-debugging-port=19221 --headless=new --allow-
+//   file-access-from-files' (Brave on port 19222), then has a page fetch() file:// URLs in the
+//   profile and writes the patched files back through Page.setDownloadBehavior.
+// False positives:
+//   - Unlikely
+// References:
+//   - https://n4uu.github.io/2026/ottercandy-polygon-address-book/#macos-let-the-browser-do-it
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/04ed8b16aa646ed189d28dafe24727bcfa798762/rules-emerging-threats/2026/TA/Contagious-Interview/proc_creation_macos_mal_contagious_interview_mmc_cdp_bridge.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where ProcessCommandLine contains "--user-data-dir=/tmp/mmc-cdp-" and ProcessCommandLine contains "--remote-debugging-port="

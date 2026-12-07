@@ -1,0 +1,29 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6721 new: Contagious Interview OtterCandy wallet module rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6721
+// Pull request author: n4uu
+// Change: new rule
+// Title: Contagious Interview Wallet Module Browser Relaunch By Node.js
+// Sigma ID: 8ad16e41-d882-404d-b3d0-2fb396f3d1be
+// Status: experimental | Level: high
+// Author: n4uu
+// Date: 2026-12-05 | Modified: -
+// ATT&CK: persistence, T1176.001, execution, T1059.007
+// Tags: detection.emerging-threats
+// Description: Detects node.exe starting Chrome or Brave with "--restore-last-session" and "--hide-crash-
+//   restore-bubble". The OtterCandy wallet module of the DPRK "Contagious Interview" campaign kills
+//   the browser, patches a wallet extension in the profile's service worker cache so that it posts
+//   the unlock password, marks the profile as cleanly closed in its Preferences file and starts the
+//   browser again this way, so the user sees the tabs come back without a crash prompt.
+// False positives:
+//   - Node.js tooling that restarts the user's own browser profile after modifying it
+// References:
+//   - https://n4uu.github.io/2026/ottercandy-polygon-address-book/#the-wallet-module
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/04ed8b16aa646ed189d28dafe24727bcfa798762/rules-emerging-threats/2026/TA/Contagious-Interview/proc_creation_win_mal_contagious_interview_mmc_browser_relaunch.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where InitiatingProcessFolderPath endswith "\\node.exe" and (FolderPath endswith "\\brave.exe" or FolderPath endswith "\\chrome.exe") and (ProcessCommandLine contains "--restore-last-session" and ProcessCommandLine contains "--hide-crash-restore-bubble")

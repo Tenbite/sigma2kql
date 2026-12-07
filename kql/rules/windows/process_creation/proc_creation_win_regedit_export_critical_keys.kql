@@ -2,7 +2,7 @@
 // Sigma ID: 82880171-b475-4201-b811-e9c826cd5eaa
 // Status: test | Level: high
 // Author: Oddvar Moe, Sander Wiebing, oscd.community
-// Date: 2020-10-12 | Modified: 2024-03-13
+// Date: 2020-10-12 | Modified: 2026-12-01
 // ATT&CK: exfiltration, discovery, T1012
 // Description: Detects the export of a crital Registry key to a file.
 // False positives:
@@ -10,11 +10,11 @@
 // References:
 //   - https://lolbas-project.github.io/lolbas/Binaries/Regedit/
 //   - https://gist.github.com/api0cradle/cdd2d0d0ec9abb686f0e89306e277b8f
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/635f1c3ae68b35600caa2868b03edf44345e2ffb/rules/windows/process_creation/proc_creation_win_regedit_export_critical_keys.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/76e3698604b4a183c12c8f358bd106b099cc4fda/rules/windows/process_creation/proc_creation_win_regedit_export_critical_keys.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language 12.4.1, live Defender schema)
 // Machine-generated and not tested against real telemetry. Verify before use as a detection.
 
 DeviceProcessEvents
-| where (FolderPath endswith "\\regedit.exe" or ProcessVersionInfoOriginalFileName =~ "REGEDIT.EXE") and (ProcessCommandLine contains " -E " or ProcessCommandLine contains " /E " or ProcessCommandLine contains " –E " or ProcessCommandLine contains " —E " or ProcessCommandLine contains " ―E ") and (ProcessCommandLine contains "hklm" or ProcessCommandLine contains "hkey_local_machine") and (ProcessCommandLine endswith "\\system" or ProcessCommandLine endswith "\\sam" or ProcessCommandLine endswith "\\security")
+| where (FolderPath endswith "\\regedit.exe" or ProcessVersionInfoOriginalFileName =~ "REGEDIT.EXE") and (ProcessCommandLine contains " -E " or ProcessCommandLine contains " /E " or ProcessCommandLine contains " –E " or ProcessCommandLine contains " —E " or ProcessCommandLine contains " ―E ") and (ProcessCommandLine contains "hklm" or ProcessCommandLine contains "hkey_local_machine") and (ProcessCommandLine endswith "\\sam" or ProcessCommandLine endswith "\\sam " or ProcessCommandLine endswith "\\sam\"" or ProcessCommandLine endswith "\\sam\" " or ProcessCommandLine endswith "\\security" or ProcessCommandLine endswith "\\security " or ProcessCommandLine endswith "\\security\"" or ProcessCommandLine endswith "\\security\" " or ProcessCommandLine endswith "\\system" or ProcessCommandLine endswith "\\system " or ProcessCommandLine endswith "\\system\"" or ProcessCommandLine endswith "\\system\" ")

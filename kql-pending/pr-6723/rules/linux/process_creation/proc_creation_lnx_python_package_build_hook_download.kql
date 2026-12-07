@@ -1,0 +1,30 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6723 new: Curl or Wget Spawned by a Python Package Build Hook - Linux
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6723
+// Pull request author: manu-j3400
+// Change: new rule
+// Title: Curl or Wget Spawned by a Python Package Build Hook - Linux
+// Sigma ID: 00d80102-b51e-4f03-803c-054fff25f0b9
+// Status: experimental | Level: medium
+// Author: Manu Jawahar
+// Date: 2026-12-07 | Modified: -
+// ATT&CK: initial-access, T1195.002, command-and-control, T1105
+// Description: Detects curl or wget started by a Python process that is running a package's build hooks during
+//   installation. pip, build, poetry and uv run setup.py and the PEP 517 hooks
+//   (get_requires_for_build_wheel, prepare_metadata_for_build_wheel, build_wheel) in a child Python
+//   process, and a malicious package can use that step to download its second stage before any of
+//   its code is imported. Legitimate packages rarely shell out to curl or wget while building.
+// False positives:
+//   - Packages that download prebuilt binaries or data with curl or wget while building, which should be reviewed and allowlisted by package name
+// References:
+//   - https://peps.python.org/pep-0517/
+//   - https://pip.pypa.io/en/stable/reference/build-system/
+//   - https://github.com/redcanaryco/atomic-red-team/pull/3518
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/477e287d2350675d4d5ccc713c18ed70d58bcc7d/rules/linux/process_creation/proc_creation_lnx_python_package_build_hook_download.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where InitiatingProcessFolderPath contains "/python" and (InitiatingProcessCommandLine contains "build_wheel" or InitiatingProcessCommandLine contains "build_editable" or InitiatingProcessCommandLine contains "build_sdist" or InitiatingProcessCommandLine contains "setup.py") and (FolderPath endswith "/curl" or FolderPath endswith "/wget")

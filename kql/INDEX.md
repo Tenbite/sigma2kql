@@ -1,13 +1,13 @@
 # Sigma rules in KQL (microsoft_xdr)
 
-1910 rules converted from SigmaHQ commit [`89d7fbec8e`](https://github.com/SigmaHQ/sigma/commit/89d7fbec8e1702391a9ac36a685b9afacecd22f3). Last run: 2026-12-06 15:44 UTC.
+1909 rules converted from SigmaHQ commit [`76e3698604`](https://github.com/SigmaHQ/sigma/commit/76e3698604b4a183c12c8f358bd106b099cc4fda). Last run: 2026-12-07 19:44 UTC.
 
 Rules are licensed under the Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License. Each file keeps the original author and Sigma ID.
 
 > [!WARNING]
 > These queries are machine-generated and have not been tested against real telemetry. Validation confirms they are valid KQL, not that they detect what the Sigma rule describes. Run them as hunts and tune them before using any as a detection.
 
-## rules (1629)
+## rules (1628)
 
 | Rule | Level | ATT&CK | Table |
 |---|---|---|---|
@@ -1274,7 +1274,7 @@ Rules are licensed under the Detection Rule License (DRL) 1.1 - https://github.c
 | [Usage Of Web Request Commands And Cmdlets](rules/windows/process_creation/proc_creation_win_susp_web_request_cmd_and_cmdlets.kql) | medium | execution, T1059.001 | DeviceProcessEvents |
 | [WhoAmI as Parameter](rules/windows/process_creation/proc_creation_win_susp_whoami_as_param.kql) | high | discovery, T1033 | DeviceProcessEvents |
 | [Execution via WorkFolders.exe](rules/windows/process_creation/proc_creation_win_susp_workfolders.kql) | high | stealth, T1218 | DeviceProcessEvents |
-| [Suspect Svchost Activity](rules/windows/process_creation/proc_creation_win_svchost_execution_with_no_cli_flags.kql) | high | privilege-escalation, stealth, T1055 | DeviceProcessEvents |
+| [Svchost Execution Without CLI Flags](rules/windows/process_creation/proc_creation_win_svchost_execution_with_no_cli_flags.kql) | high | privilege-escalation, stealth, T1055 | DeviceProcessEvents |
 | [Suspicious Process Masquerading As SvcHost.EXE](rules/windows/process_creation/proc_creation_win_svchost_masqueraded_execution.kql) | high | stealth, T1036.005 | DeviceProcessEvents |
 | [Terminal Service Process Spawn](rules/windows/process_creation/proc_creation_win_svchost_termserv_proc_spawn.kql) | high | initial-access, T1190, lateral-movement, T1210 | DeviceProcessEvents |
 | [Uncommon Svchost Parent Process](rules/windows/process_creation/proc_creation_win_svchost_uncommon_parent_process.kql) | medium | stealth, T1036.005 | DeviceProcessEvents |
@@ -1435,7 +1435,6 @@ Rules are licensed under the Detection Rule License (DRL) 1.1 - https://github.c
 | [Removal Of Index Value to Hide Schedule Task - Registry](rules/windows/registry/registry_delete/registry_delete_schtasks_hide_task_via_index_value_removal.kql) | medium | defense-impairment, T1685 | DeviceRegistryEvents |
 | [Removal Of SD Value to Hide Schedule Task - Registry](rules/windows/registry/registry_delete/registry_delete_schtasks_hide_task_via_sd_value_removal.kql) | medium | defense-impairment, T1685 | DeviceRegistryEvents |
 | [Creation of a Local Hidden User Account by Registry](rules/windows/registry/registry_event/registry_event_add_local_hidden_user.kql) | high | persistence, T1136.001 | DeviceRegistryEvents |
-| [UAC Bypass Via Wsreset](rules/windows/registry/registry_event/registry_event_bypass_via_wsreset.kql) | high | privilege-escalation, T1548.002 | DeviceRegistryEvents |
 | [CMSTP App Paths Registry Key Modification](rules/windows/registry/registry_event/registry_event_cmstp_execution_by_registry.kql) | high | execution, stealth, T1218.003, G0069 | DeviceRegistryEvents |
 | [Wdigest CredGuard Registry Modification](rules/windows/registry/registry_event/registry_event_disable_wdigest_credential_guard.kql) | high | persistence, defense-impairment, T1112 | DeviceRegistryEvents |
 | [Esentutl Volume Shadow Copy Service Keys](rules/windows/registry/registry_event/registry_event_esentutl_volume_shadow_copy_service_keys.kql) | high | credential-access, T1003.002 | DeviceRegistryEvents |
@@ -1485,6 +1484,7 @@ Rules are licensed under the Detection Rule License (DRL) 1.1 - https://github.c
 | [Bypass UAC Using DelegateExecute](rules/windows/registry/registry_set/registry_set_bypass_uac_using_delegateexecute.kql) | high | privilege-escalation, T1548.002 | DeviceRegistryEvents |
 | [Bypass UAC Using Event Viewer](rules/windows/registry/registry_set/registry_set_bypass_uac_using_eventviewer.kql) | high | privilege-escalation, persistence, T1547.010 | DeviceRegistryEvents |
 | [Bypass UAC Using SilentCleanup Task](rules/windows/registry/registry_set/registry_set_bypass_uac_using_silentcleanup_task.kql) | high | privilege-escalation, T1548.002 | DeviceRegistryEvents |
+| [UAC Bypass Via Wsreset](rules/windows/registry/registry_set/registry_set_bypass_via_wsreset.kql) | high | privilege-escalation, T1548.002 | DeviceRegistryEvents |
 | [Default RDP Port Changed to Non Standard Port](rules/windows/registry/registry_set/registry_set_change_rdp_port.kql) | high | privilege-escalation, persistence, T1547.010 | DeviceRegistryEvents |
 | [IE Change Domain Zone](rules/windows/registry/registry_set/registry_set_change_security_zones.kql) | medium | persistence, T1137 | DeviceRegistryEvents |
 | [Sysmon Driver Altitude Change](rules/windows/registry/registry_set/registry_set_change_sysmon_driver_altitude.kql) | high | defense-impairment, T1685 | DeviceRegistryEvents |
@@ -1626,7 +1626,6 @@ Rules are licensed under the Detection Rule License (DRL) 1.1 - https://github.c
 | [Old TLS1.0/TLS1.1 Protocol Version Enabled](rules/windows/registry/registry_set/registry_set_tls_protocol_old_version_enabled.kql) | medium | stealth | DeviceRegistryEvents |
 | [COM Hijacking via TreatAs](rules/windows/registry/registry_set/registry_set_treatas_persistence.kql) | medium | privilege-escalation, persistence, T1546.015 | DeviceRegistryEvents |
 | [Potential Signing Bypass Via Windows Developer Features - Registry](rules/windows/registry/registry_set/registry_set_turn_on_dev_features.kql) | high | stealth | DeviceRegistryEvents |
-| [UAC Bypass via Event Viewer](rules/windows/registry/registry_set/registry_set_uac_bypass_eventvwr.kql) | high | privilege-escalation, T1548.002 | DeviceRegistryEvents |
 | [UAC Bypass via Sdclt](rules/windows/registry/registry_set/registry_set_uac_bypass_sdclt.kql) | high | privilege-escalation, T1548.002 | DeviceRegistryEvents |
 | [UAC Bypass Abusing Winsat Path Parsing - Registry](rules/windows/registry/registry_set/registry_set_uac_bypass_winsat.kql) | high | privilege-escalation, T1548.002 | DeviceRegistryEvents |
 | [UAC Bypass Using Windows Media Player - Registry](rules/windows/registry/registry_set/registry_set_uac_bypass_wmp.kql) | high | privilege-escalation, T1548.002 | DeviceRegistryEvents |

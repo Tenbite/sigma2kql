@@ -22,8 +22,8 @@
 //   - https://github.com/redcanaryco/atomic-red-team/blob/388942adbd9641f4dfdcf079d7efe9a75ec0ac43/atomics/T1567.004/T1567.004.md
 //   - https://www.intel471.com/blog/how-discord-is-abused-for-cybercrime
 //   - https://www.pentestpartners.com/security-blog/discord-as-a-c2-and-the-cached-evidence-left-behind/
-//   - https://socprime.com/active-threats/pastebin-powershell-steals-telegram-sessions/
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/6bcb6882237688e0e45b0f8263b33ff71f2edf33/rules/windows/process_creation/proc_creation_win_susp_chat_webhook_exfiltration.yml
+//   - https://flare.io/learn/resources/blog/telegram-session-stealerpastebin-hosted-powershell-script-targets-desktop-web-sessions
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/1b52c63f2d9c9edc8e908ee337ad5471b00f5715/rules/windows/process_creation/proc_creation_win_susp_chat_webhook_exfiltration.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)

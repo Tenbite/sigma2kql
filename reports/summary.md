@@ -1,14 +1,14 @@
 # sigma2kql run summary
 
 - Target: `microsoft_xdr`
-- SigmaHQ commit: `89d7fbec8e1702391a9ac36a685b9afacecd22f3`
-- Last run: 2026-12-06 15:44 UTC (incremental)
+- SigmaHQ commit: `76e3698604b4a183c12c8f358bd106b099cc4fda`
+- Last run: 2026-12-07 19:44 UTC (incremental)
 - Tools: pySigma 1.5.1, pySigma-backend-kusto 1.0.1, kusto-language 12.4.1
 - Validation schema: downloaded from https://xdrinternals.com/FullSchema-latest.json (215 tables) (see schema_drift.md)
 
 | Result | Rules |
 |---|---|
-| Converted and valid | 1910 |
+| Converted and valid | 1909 |
 | Failed validation | 14 |
 | Failed conversion | 1170 |
 | Skipped | 685 |

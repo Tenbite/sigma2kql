@@ -35333,7 +35333,7 @@
   "result": "converted",
   "status": "test",
   "table": "DeviceProcessEvents",
-  "title": "Suspect Svchost Activity",
+  "title": "Svchost Execution Without CLI Flags",
   "validation": "passed",
   "wildcard_rewrites": 0
  },
@@ -38052,21 +38052,6 @@
   "validation": "passed",
   "wildcard_rewrites": 1
  },
- "rules/windows/registry/registry_event/registry_event_bypass_via_wsreset.yml": {
-  "attack": [
-   "privilege-escalation",
-   "T1548.002"
-  ],
-  "id": "6ea3bf32-9680-422d-9f50-e90716b12a66",
-  "kql": "kql/rules/windows/registry/registry_event/registry_event_bypass_via_wsreset.kql",
-  "level": "high",
-  "result": "converted",
-  "status": "test",
-  "table": "DeviceRegistryEvents",
-  "title": "UAC Bypass Via Wsreset",
-  "validation": "passed",
-  "wildcard_rewrites": 0
- },
  "rules/windows/registry/registry_event/registry_event_cmstp_execution_by_registry.yml": {
   "attack": [
    "execution",
@@ -38892,6 +38877,21 @@
   "status": "test",
   "table": "DeviceRegistryEvents",
   "title": "Bypass UAC Using SilentCleanup Task",
+  "validation": "passed",
+  "wildcard_rewrites": 0
+ },
+ "rules/windows/registry/registry_set/registry_set_bypass_via_wsreset.yml": {
+  "attack": [
+   "privilege-escalation",
+   "T1548.002"
+  ],
+  "id": "6ea3bf32-9680-422d-9f50-e90716b12a66",
+  "kql": "kql/rules/windows/registry/registry_set/registry_set_bypass_via_wsreset.kql",
+  "level": "high",
+  "result": "converted",
+  "status": "test",
+  "table": "DeviceRegistryEvents",
+  "title": "UAC Bypass Via Wsreset",
   "validation": "passed",
   "wildcard_rewrites": 0
  },
@@ -41220,21 +41220,6 @@
   "title": "Potential Signing Bypass Via Windows Developer Features - Registry",
   "validation": "passed",
   "wildcard_rewrites": 1
- },
- "rules/windows/registry/registry_set/registry_set_uac_bypass_eventvwr.yml": {
-  "attack": [
-   "privilege-escalation",
-   "T1548.002"
-  ],
-  "id": "7c81fec3-1c1d-43b0-996a-46753041b1b6",
-  "kql": "kql/rules/windows/registry/registry_set/registry_set_uac_bypass_eventvwr.kql",
-  "level": "high",
-  "result": "converted",
-  "status": "test",
-  "table": "DeviceRegistryEvents",
-  "title": "UAC Bypass via Event Viewer",
-  "validation": "passed",
-  "wildcard_rewrites": 0
  },
  "rules/windows/registry/registry_set/registry_set_uac_bypass_sdclt.yml": {
   "attack": [

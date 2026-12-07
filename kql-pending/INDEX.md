@@ -3,35 +3,28 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-12-06 15:47 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-12-07 19:47 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+
+## [#6723](https://github.com/SigmaHQ/sigma/pull/6723) new: Curl or Wget Spawned by a Python Package Build Hook - Linux
+
+| Rule | Change | Level |
+|---|---|---|
+| [Curl or Wget Spawned by a Python Package Build Hook - Linux](pr-6723/rules/linux/process_creation/proc_creation_lnx_python_package_build_hook_download.kql) | new rule | medium |
+
+## [#6721](https://github.com/SigmaHQ/sigma/pull/6721) new: Contagious Interview OtterCandy wallet module rules
+
+| Rule | Change | Level |
+|---|---|---|
+| [Contagious Interview Wallet Module Backup Files In Browser Profile - MacOS](pr-6721/rules-emerging-threats/2026/TA/Contagious-Interview/file_event_macos_mal_contagious_interview_mmc_wallet_patch_backup.kql) | new rule | high |
+| [Contagious Interview Wallet Module Backup Files In Browser Profile - Windows](pr-6721/rules-emerging-threats/2026/TA/Contagious-Interview/file_event_win_mal_contagious_interview_mmc_wallet_patch_backup.kql) | new rule | high |
+| [Contagious Interview Wallet Module Headless Browser Bridge - MacOS](pr-6721/rules-emerging-threats/2026/TA/Contagious-Interview/proc_creation_macos_mal_contagious_interview_mmc_cdp_bridge.kql) | new rule | high |
+| [Contagious Interview Wallet Module Browser Relaunch By Node.js](pr-6721/rules-emerging-threats/2026/TA/Contagious-Interview/proc_creation_win_mal_contagious_interview_mmc_browser_relaunch.kql) | new rule | high |
 
 ## [#6707](https://github.com/SigmaHQ/sigma/pull/6707) PowerShell Logging Policy Weakened Via Invalid Registry Value Or Redirect
 
 | Rule | Change | Level |
 |---|---|---|
 | [PowerShell Logging Policy Weakened Via Invalid Registry Value Or Redirect](pr-6707/rules/windows/registry/registry_set/registry_set_powershell_logging_policy_weakened.kql) | new rule | high |
-
-## [#6701](https://github.com/SigmaHQ/sigma/pull/6701) Fix detection gaps in startswith/endswith rules
-
-| Rule | Change | Level |
-|---|---|---|
-| [Linux Base64 Encoded Pipe to Shell](pr-6701/rules/linux/process_creation/proc_creation_lnx_base64_execution.kql) | update to existing rule | medium |
-| [Linux Shell Pipe to Shell](pr-6701/rules/linux/process_creation/proc_creation_lnx_susp_pipe_shell.kql) | update to existing rule | medium |
-| [Potential Suspicious Change To Sensitive/Critical Files](pr-6701/rules/linux/process_creation/proc_creation_lnx_susp_sensitive_file_access.kql) | update to existing rule | medium |
-| [Potential Binary Or Script Dropper Via PowerShell](pr-6701/rules/windows/file/file_event/file_event_win_powershell_drop_binary_or_script.kql) | update to existing rule | medium |
-| [Control Panel Items](pr-6701/rules/windows/process_creation/proc_creation_win_control_panel_item.kql) | update to existing rule | high |
-| [Suspicious File Download From File Sharing Domain Via Curl.EXE](pr-6701/rules/windows/process_creation/proc_creation_win_curl_download_susp_file_sharing_domains.kql) | update to existing rule | high |
-| [CobaltStrike Load by Rundll32](pr-6701/rules/windows/process_creation/proc_creation_win_hktl_cobaltstrike_load_by_rundll32.kql) | update to existing rule | high |
-| [Potential Process Injection Via Msra.EXE](pr-6701/rules/windows/process_creation/proc_creation_win_msra_process_injection.kql) | update to existing rule | high |
-| [Suspicious Mstsc.EXE Execution With Local RDP File](pr-6701/rules/windows/process_creation/proc_creation_win_mstsc_run_local_rdp_file_susp_location.kql) | update to existing rule | high |
-| [Exports Critical Registry Keys To a File](pr-6701/rules/windows/process_creation/proc_creation_win_regedit_export_critical_keys.kql) | update to existing rule | high |
-| [Regsvr32 DLL Execution With Suspicious File Extension](pr-6701/rules/windows/process_creation/proc_creation_win_regsvr32_susp_extensions.kql) | update to existing rule | high |
-| [Bad Opsec Defaults Sacrificial Processes With Improper Arguments](pr-6701/rules/windows/process_creation/proc_creation_win_susp_bad_opsec_sacrificial_processes.kql) | update to existing rule | high |
-| [Svchost Execution Without CLI Flags](pr-6701/rules/windows/process_creation/proc_creation_win_svchost_execution_with_no_cli_flags.kql) | update to existing rule | high |
-| [Suspicious Windows Update Agent Empty Cmdline](pr-6701/rules/windows/process_creation/proc_creation_win_wuauclt_no_cli_flags_execution.kql) | update to existing rule | high |
-| [RunMRU Registry Key Deletion - Registry](pr-6701/rules/windows/registry/registry_delete/registry_delete_runmru.kql) | update to existing rule | high |
-| [Bypass UAC Using Event Viewer](pr-6701/rules/windows/registry/registry_set/registry_set_bypass_uac_using_eventviewer.kql) | update to existing rule | high |
-| [UAC Bypass Via Wsreset](pr-6701/rules/windows/registry/registry_set/registry_set_bypass_via_wsreset.kql) | new rule | high |
 
 ## [#6699](https://github.com/SigmaHQ/sigma/pull/6699) Fix/coverage rule gaps
 
@@ -1287,16 +1280,4 @@ Rebuilt 2026-12-06 15:47 UTC from 300 open pull requests. When a pull request is
 | Rule | Change | Level |
 |---|---|---|
 | [Suspicious Proxy Execution Via SetupUGC](pr-6152/rules/windows/process_creation/proc_creation_win_setupugc_proxy_execution.kql) | new rule | high |
-
-## [#6143](https://github.com/SigmaHQ/sigma/pull/6143) new: WSL COM Proxy-Stub Loaded by Non-WSL Process
-
-| Rule | Change | Level |
-|---|---|---|
-| [WSL COM Proxy-Stub Loaded by Non-WSL Process](pr-6143/rules/windows/image_load/image_load_wsl_com_proxystub_non_wsl.kql) | new rule | high |
-
-## [#6134](https://github.com/SigmaHQ/sigma/pull/6134) Add .NET startup hook persistence detection
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potential .NET Startup Hook Persistence](pr-6134/rules/windows/registry/registry_set/registry_set_dotnet_startup_hooks.kql) | new rule | medium |
 

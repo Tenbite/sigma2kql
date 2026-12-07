@@ -17,7 +17,7 @@
 //   - https://unit42.paloaltonetworks.com/unit42-sofacy-groups-parallel-attacks/
 //   - https://github.com/offsecginger/koadic/blob/457f9a3ff394c989cdb4c599ab90eb34fb2c762c/data/stager/js/stdlib.js#L955
 //   - https://blog.f-secure.com/hunting-for-koadic-a-com-based-rootkit/
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/55f709a6eee885793dbeb73d35de38b071146231/rules/windows/process_creation/proc_creation_win_hktl_koadic.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/83b2c3a23751560f8920a30bf957288b745143c2/rules/windows/process_creation/proc_creation_win_hktl_koadic.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)
