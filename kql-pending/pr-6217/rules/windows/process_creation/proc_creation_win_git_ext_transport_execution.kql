@@ -23,7 +23,7 @@
 //   - https://security.snyk.io/vuln/SNYK-PYTHON-GITPYTHON-3113858
 //   - https://security.snyk.io/vuln/SNYK-JS-SIMPLEGIT-3112221
 //   - https://www.vulncheck.com/advisories/hermes-webui-rce-via-git-configuration-injection
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/85cbe7a3a85bb45db8cd099a9469530cb4dbe1df/rules/windows/process_creation/proc_creation_win_git_ext_transport_execution.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b8fd2188f412b76c1280a208aa7b5f617e8f3071/rules/windows/process_creation/proc_creation_win_git_ext_transport_execution.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)

@@ -1,23 +1,22 @@
 # Pending rules run
 
-- Run: 2026-12-07 19:47 UTC
+- Run: 2026-12-08 18:39 UTC
 - Open pull requests checked: 300 (drafts skipped: 4)
 - Pull requests with converted rules: 164
 
 | Result | Rule files |
 |---|---|
-| Converted and valid | 456 |
+| Converted and valid | 458 |
 | Failed validation | 5 |
-| Failed conversion | 300 |
-| Skipped (filters) | 60 |
+| Failed conversion | 302 |
+| Skipped (filters) | 59 |
 
 ## Not converted
 
-- #6729 `rules/web/webserver_generic/web_sql_injection_in_access_logs.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6727 `rules-emerging-threats/2023/Exploits/CVE-2023-34362-MOVEit-Transfer-Exploit/file_event_win_exploit_cve_2023_34362_moveit_transfer.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: CreationUtcTime
-- #6726 `rules/network/zeek/zeek_susp_kerberos_rc4.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6732 `rules/application/kubernetes/audit/kubernetes_audit_anonymous_impersonation.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6732 `rules/application/kubernetes/audit/kubernetes_audit_anonymous_privileged_write.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6730 `rules-emerging-threats/2026/Exploits/CVE-2026-118148/win_security_smsa_hostserviceaccount_link_hijack.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: ObjectServer
 - #6725 `rules/network/zeek/zeek_smb_converted_win_transferring_files_with_credential_data.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6724 `rules/network/zeek/zeek_dce_rpc_mitre_bzar_execution.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6719 `rules/linux/auditd/lnx_auditd_audit_rules_removed.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6718 `rules/linux/auditd/path/lnx_auditd_pam_config_modification.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6717 `rules/linux/auditd/syscall/lnx_auditd_memfd_create_susp_process.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
@@ -31,8 +30,8 @@
 - #6693 `rules-emerging-threats/2026/Exploits/CVE-2026-73570/lnx_syslog_exploit_cve_2026_73570_zimbra_smtp_rcpt_injection.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6692 `rules/cloud/aws/cloudtrail/aws_cloudtrail_guardduty_s3_malware_protection_plan_deleted.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6684 `rules/application/kubernetes/audit/kubernetes_audit_sidecar_injection.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6683 `rules-emerging-threats/2023/Exploits/CVE-2023-23397/win_security_exploit_cve_2023_23397_outlook_remote_file_query.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: AccessList
-- #6683 `rules/windows/builtin/security/win_security_windows_defender_exclusions_write_access.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: AccessList. Invalid SigmaDetectionItem field name encountered: AccessList
+- #6683 `rules-emerging-threats/2023/Exploits/CVE-2023-23397/win_security_exploit_cve_2023_23397_outlook_remote_file_query.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: AccessList. Invalid SigmaDetectionItem field name encountered: ObjectServer
+- #6683 `rules/windows/builtin/security/win_security_windows_defender_exclusions_write_access.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: AccessList. Invalid SigmaDetectionItem field name encountered: AccessList. Invalid SigmaDetectionItem field name encountered: ObjectServer
 - #6672 `rules/cloud/aws/cloudtrail/aws_cloudtrail_eks_admin_access_policy_associated.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6671 `rules/cloud/aws/cloudtrail/aws_cloudtrail_s3_object_encrypted_with_sse_c.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6670 `rules/cloud/m365/audit/microsoft365_exchange_add_mailboxpermission.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
@@ -91,7 +90,7 @@
 - #6578 `rules/windows/builtin/security/win_security_invoke_obfuscation_clip_services_security.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6578 `rules/windows/builtin/security/win_security_invoke_obfuscation_stdin_services_security.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6578 `rules/windows/builtin/security/win_security_kerberos_asrep_roasting.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6578 `rules/windows/builtin/security/win_security_kerberos_coercion_via_dns_object.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: ObjectClass. Invalid SigmaDetectionItem field name encountered: AccessList. Invalid SigmaDetectionItem field name encountered: AccessList
+- #6578 `rules/windows/builtin/security/win_security_kerberos_coercion_via_dns_object.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: ObjectClass. Invalid SigmaDetectionItem field name encountered: AccessList. Invalid SigmaDetectionItem field name encountered: AccessList. Invalid SigmaDetectionItem field name encountered: ObjectServer
 - #6578 `rules/windows/builtin/security/win_security_not_allowed_rdp_access.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6578 `rules/windows/builtin/security/win_security_pcap_drivers.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6578 `rules/windows/builtin/system/service_control_manager/win_system_invoke_obfuscation_clip_services.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
@@ -123,7 +122,7 @@
 - #6557 `rules/windows/process_access/apc_injection_queueuserapc__ntqueueapcthread.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6548 `rules/network/net_mikrotik_mikrotrick_ssh_exploitation.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6547 `rules/cloud/azure/audit_logs/azure_ad_application_created.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6544 `rules/windows/builtin/security/win_security_ad_replication_machine_account.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: Properties. Invalid SigmaDetectionItem field name encountered: ObjectClass. Invalid SigmaDetectionItem field name encountered: AccessList. Invalid SigmaDetectionItem field name encountered: AccessList
+- #6544 `rules/windows/builtin/security/win_security_ad_replication_machine_account.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: Properties. Invalid SigmaDetectionItem field name encountered: ObjectClass. Invalid SigmaDetectionItem field name encountered: AccessList. Invalid SigmaDetectionItem field name encountered: AccessList. Invalid SigmaDetectio
 - #6544 `rules/windows/builtin/security/win_security_ad_replication_non_machine_account.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: Properties. Invalid SigmaDetectionItem field name encountered: Properties. Invalid SigmaDetectionItem field name encountered: ObjectClass. Invalid SigmaDetectionItem field name encountered: AccessList. Invalid SigmaDetectio
 - #6541 `rules/cloud/aws/cloudtrail/aws_cloudtrail_ssm_malicious_usage.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6539 `rules/identity/okta/okta_identity_provider_lifecycle_changed.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
@@ -318,3 +317,6 @@
 - #6179 `rules-threat-hunting/web/webserver_generic/web_iis_sharepoint_susp_useragent.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6179 `rules/web/webserver_generic/web_iis_sharepoint_susp_useragent_successful_connection.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6149 `rules/network/dns/net_dns_mal_dnscat2_tunneling.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6146 `rules/cloud/azure/audit_logs/azure_change_to_authentication_method.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6145 `rules/network/firewall/net_firewall_snmp_config_access_attempt.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6142 `rules/cloud/azure/audit_logs/azure_service_principal_credential_added.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:

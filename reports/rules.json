@@ -11826,7 +11826,7 @@
   "logsource": "zeek/dce_rpc",
   "reason": "SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:",
   "result": "failed",
-  "title": "MITRE BZAR Indicators for Execution"
+  "title": "Potentially Suspicious DCE-RPC Calls Indicating Remote Execution"
  },
  "rules/network/zeek/zeek_dce_rpc_mitre_bzar_persistence.yml": {
   "logsource": "zeek/dce_rpc",

@@ -92,7 +92,6 @@ Fix the most common ones first by adding a field mapping to `pipelines/custom.ym
 | No table for log source `fortios/sslvpnd` | 1 |
 | No table for log source `cisco/syslog` | 1 |
 | No table for log source `windows/smbclient-connectivity` | 1 |
-| Unmapped field `CreationUtcTime` | 1 |
 | No table for log source `paloalto/appliance/globalprotect` | 1 |
 | Unmapped field `TargetLogonId` | 1 |
 | Unmapped field `DestinationIsIpv6` | 1 |
@@ -112,7 +111,6 @@ Fix the most common ones first by adding a field mapping to `pipelines/custom.ym
 | No table for log source `linux/vsftpd` | 1 |
 | No table for log source `zeek/x509` | 1 |
 | No table for log source `zeek/rdp` | 1 |
-| No table for log source `zeek/kerberos` | 1 |
 | No table for log source `nginx` | 1 |
 | No table for log source `windows/applocker` | 1 |
 | No table for log source `windows/appxpackaging-om` | 1 |
@@ -148,6 +146,8 @@ Fix the most common ones first by adding a field mapping to `pipelines/custom.ym
 | No table for log source `windows/sysmon` | 1 |
 | No table for log source `windows/sysmon_error` | 1 |
 | No table for log source `windows/sysmon_status` | 1 |
+| Unmapped field `CreationUtcTime` | 1 |
+| No table for log source `zeek/kerberos` | 1 |
 
 ## By rule
 

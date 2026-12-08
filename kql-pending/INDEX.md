@@ -3,7 +3,7 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-12-07 19:47 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-12-08 18:39 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
 
 ## [#6723](https://github.com/SigmaHQ/sigma/pull/6723) new: Curl or Wget Spawned by a Python Package Build Hook - Linux
 
@@ -40,12 +40,6 @@ Rebuilt 2026-12-07 19:47 UTC from 300 open pull requests. When a pull request is
 |---|---|---|
 | [Suspicious Execution of Powershell with Base64](pr-6696/rules/windows/process_creation/proc_creation_win_powershell_encode.kql) | update to existing rule | medium |
 
-## [#6695](https://github.com/SigmaHQ/sigma/pull/6695) fix: add surrounding empty spaces
-
-| Rule | Change | Level |
-|---|---|---|
-| [HackTool - Koadic Execution](pr-6695/rules/windows/process_creation/proc_creation_win_hktl_koadic.kql) | update to existing rule | high |
-
 ## [#6693](https://github.com/SigmaHQ/sigma/pull/6693) new: zimbra CVE-2026-73570 exploit rules
 
 | Rule | Change | Level |
@@ -59,13 +53,6 @@ Rebuilt 2026-12-07 19:47 UTC from 300 open pull requests. When a pull request is
 |---|---|---|
 | [Potential Kerberos Credential Cache File Access Or Theft](pr-6691/rules/linux/process_creation/proc_creation_lnx_kerberos_ccache_file_access.kql) | new rule | medium |
 
-## [#6689](https://github.com/SigmaHQ/sigma/pull/6689) Add Librarian Ghouls curl staging and C:\Intel file staging rules (experimental, with regression tests)
-
-| Rule | Change | Level |
-|---|---|---|
-| [Librarian Ghouls - Tool Staging Under C:\Intel and rezet.cmd Creation](pr-6689/rules/windows/file/file_event/file_event_win_librarian_ghouls_intel_staging.kql) | new rule | medium |
-| [Librarian Ghouls - Curl Downloading Campaign Tools (driver.exe / blat.exe)](pr-6689/rules/windows/process_creation/proc_creation_win_librarian_ghouls_curl_tool_download.kql) | new rule | medium |
-
 ## [#6688](https://github.com/SigmaHQ/sigma/pull/6688) Add SquidDoor renamed-cdb detection rule (experimental, with regression tests)
 
 | Rule | Change | Level |
@@ -77,12 +64,6 @@ Rebuilt 2026-12-07 19:47 UTC from 300 open pull requests. When a pull request is
 | Rule | Change | Level |
 |---|---|---|
 | [Network Connection Initiated From Users\Public Folder](pr-6687/rules-threat-hunting/windows/network_connection/net_connection_win_susp_initaited_public_folder.kql) | update to existing rule | medium |
-
-## [#6686](https://github.com/SigmaHQ/sigma/pull/6686) fix: Potential System DLL Sideloading From Non System Locations - miutils.dl typo in Arsenal Image Mounter filter
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potential System DLL Sideloading From Non System Locations](pr-6686/rules/windows/image_load/image_load_side_load_from_non_system_location.kql) | update to existing rule | high |
 
 ## [#6674](https://github.com/SigmaHQ/sigma/pull/6674) new: Potential Proxy Execution Via Change.EXE
 
@@ -214,12 +195,6 @@ Rebuilt 2026-12-07 19:47 UTC from 300 open pull requests. When a pull request is
 |---|---|---|
 | [Suspicious Autorun Registry Modified via WMI](pr-6620/rules/windows/process_creation/proc_creation_win_autorun_registry_modified_via_wmic.kql) | update to existing rule | high |
 | [New RUN Key Pointing to Suspicious Folder](pr-6620/rules/windows/registry/registry_set/registry_set_susp_run_key_img_folder.kql) | update to existing rule | high |
-
-## [#6619](https://github.com/SigmaHQ/sigma/pull/6619) Add `windash` to "Schtasks Creation Or Modification With SYSTEM Privileges"
-
-| Rule | Change | Level |
-|---|---|---|
-| [Schtasks Creation Or Modification With SYSTEM Privileges](pr-6619/rules/windows/process_creation/proc_creation_win_schtasks_system.kql) | update to existing rule | high |
 
 ## [#6617](https://github.com/SigmaHQ/sigma/pull/6617) fix: UAC Bypass via Sdclt - also match the user classes hive written as <SID>_Classes
 
@@ -1280,4 +1255,31 @@ Rebuilt 2026-12-07 19:47 UTC from 300 open pull requests. When a pull request is
 | Rule | Change | Level |
 |---|---|---|
 | [Suspicious Proxy Execution Via SetupUGC](pr-6152/rules/windows/process_creation/proc_creation_win_setupugc_proxy_execution.kql) | new rule | high |
+
+## [#6143](https://github.com/SigmaHQ/sigma/pull/6143) new: WSL COM Proxy-Stub Loaded by Non-WSL Process
+
+| Rule | Change | Level |
+|---|---|---|
+| [WSL COM Proxy-Stub Loaded by Non-WSL Process](pr-6143/rules/windows/image_load/image_load_wsl_com_proxystub_non_wsl.kql) | new rule | high |
+
+## [#6134](https://github.com/SigmaHQ/sigma/pull/6134) Add .NET startup hook persistence detection
+
+| Rule | Change | Level |
+|---|---|---|
+| [Potential .NET Startup Hook Persistence](pr-6134/rules/windows/registry/registry_set/registry_set_dotnet_startup_hooks.kql) | new rule | medium |
+
+## [#6130](https://github.com/SigmaHQ/sigma/pull/6130) new: Node.js Package Manager Supply-Chain Execution Hunts (Windows/Linux/macOS)
+
+| Rule | Change | Level |
+|---|---|---|
+| [Node.js Package Manager Spawning Download Or Reverse Shell - Linux](pr-6130/rules-threat-hunting/linux/process_creation/proc_creation_lnx_nodejs_pkg_manager_susp_child.kql) | new rule | medium |
+| [Node.js Package Manager Spawning Download Or Reverse Shell - macOS](pr-6130/rules-threat-hunting/macos/process_creation/proc_creation_macos_nodejs_pkg_manager_susp_child.kql) | new rule | medium |
+| [LOLBIN Or Encoded PowerShell Spawned By Node.js Package Manager](pr-6130/rules-threat-hunting/windows/process_creation/proc_creation_win_nodejs_pkg_manager_lolbin_execution.kql) | new rule | medium |
+
+## [#6129](https://github.com/SigmaHQ/sigma/pull/6129) Add process creation rule for hidden local user account creation via net.exe
+
+| Rule | Change | Level |
+|---|---|---|
+| [Hidden Local User Account Creation Attempt Via Net.EXE](pr-6129/rules/windows/process_creation/proc_creation_win_net_user_hidden_creation.kql) | new rule | high |
+| [Creation of a Local Hidden User Account by Registry](pr-6129/rules/windows/registry/registry_event/registry_event_add_local_hidden_user.kql) | update to existing rule | high |
 
