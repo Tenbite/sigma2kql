@@ -23,7 +23,7 @@
 //   - https://git-scm.com/docs/git-config
 //   - https://git-scm.com/docs/git-clone
 //   - https://git-scm.com/docs/git-push
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/525309ab68cce53dd9b31a4b81cd80862b6058f6/rules/windows/process_creation/proc_creation_win_git_pack_proxy_program_override.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/8973894e8c051a07dec0b332ffee7310de3ccbfc/rules/windows/process_creation/proc_creation_win_git_pack_proxy_program_override.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)
