@@ -44,7 +44,7 @@ The backend left a Sigma `*` wildcard inside a `contains`/`endswith`/`==` compar
 | CurrentVersion Autorun Keys Modification | medium | 10 | [registry_set_asep_reg_keys_modification_currentversion.kql](../kql/rules/windows/registry/registry_set/registry_set_asep_reg_keys_modification_currentversion.kql) |
 | CurrentVersion NT Autorun Keys Modification | medium | 4 | [registry_set_asep_reg_keys_modification_currentversion_nt.kql](../kql/rules/windows/registry/registry_set/registry_set_asep_reg_keys_modification_currentversion_nt.kql) |
 | Office Autorun Keys Modification | medium | 18 | [registry_set_asep_reg_keys_modification_office.kql](../kql/rules/windows/registry/registry_set/registry_set_asep_reg_keys_modification_office.kql) |
-| Wow6432Node CurrentVersion Autorun Keys Modification | medium | 8 | [registry_set_asep_reg_keys_modification_wow6432node.kql](../kql/rules/windows/registry/registry_set/registry_set_asep_reg_keys_modification_wow6432node.kql) |
+| Wow6432Node CurrentVersion Autorun Keys Modification | medium | 7 | [registry_set_asep_reg_keys_modification_wow6432node.kql](../kql/rules/windows/registry/registry_set/registry_set_asep_reg_keys_modification_wow6432node.kql) |
 | New BgInfo.EXE Custom VBScript Registry Configuration | medium | 1 | [registry_set_bginfo_custom_vbscript.kql](../kql/rules/windows/registry/registry_set/registry_set_bginfo_custom_vbscript.kql) |
 | New BgInfo.EXE Custom WMI Query Registry Configuration | medium | 1 | [registry_set_bginfo_custom_wmi_query.kql](../kql/rules/windows/registry/registry_set/registry_set_bginfo_custom_wmi_query.kql) |
 | IE Change Domain Zone | medium | 1 | [registry_set_change_security_zones.kql](../kql/rules/windows/registry/registry_set/registry_set_change_security_zones.kql) |

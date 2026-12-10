@@ -5,12 +5,12 @@
   "invalid": 14,
   "skipped": 685
  },
- "fingerprint": "82a2015fe8711a81cb218401c7a2a92156a50168ffdf279b1d606201687f06c8",
- "last_mode": "incremental",
- "last_run": "2026-12-08 18:36 UTC",
+ "fingerprint": "f4d31c497dca243b22c20ff5ed21c22726673b882e5b5e88c96e9a73976f5514",
+ "last_mode": "full",
+ "last_run": "2026-12-10 22:54 UTC",
  "schema_fail_streak": 0,
- "schema_source": "downloaded from https://xdrinternals.com/FullSchema-latest.json (215 tables)",
- "sigma_sha": "06c6890432a01ba6112b448642308ac0e52696d9",
+ "schema_source": "downloaded from https://xdrinternals.com/FullSchema-latest.json (217 tables)",
+ "sigma_sha": "97a340da810a1dc0a0f937caf462c912a9923528",
  "target": "microsoft_xdr",
  "versions": {
   "kusto-language": "12.4.1",

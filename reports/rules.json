@@ -38752,7 +38752,7 @@
   "table": "DeviceRegistryEvents",
   "title": "Wow6432Node CurrentVersion Autorun Keys Modification",
   "validation": "passed",
-  "wildcard_rewrites": 8
+  "wildcard_rewrites": 7
  },
  "rules/windows/registry/registry_set/registry_set_asep_reg_keys_modification_wow6432node_classes.yml": {
   "attack": [

@@ -3,7 +3,26 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-12-09 21:12 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-12-10 22:57 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+
+## [#6750](https://github.com/SigmaHQ/sigma/pull/6750) New: ASP.NET Machine Key Discovery From IIS Worker Process
+
+| Rule | Change | Level |
+|---|---|---|
+| [ASP.NET Machine Key Discovery From IIS Worker Process](pr-6750/rules-emerging-threats/2026/Exploits/CVE-2026-142748/proc_creation_win_iis_machine_key_discovery.kql) | new rule | high |
+
+## [#6749](https://github.com/SigmaHQ/sigma/pull/6749) Add Windows detection rules for credential access and lateral movement
+
+| Rule | Change | Level |
+|---|---|---|
+| [LSA Secrets Registry Key Access](pr-6749/rules/windows/builtin/security/win_security_lsa_secrets_registry_access.kql) | new rule | high |
+| [NTDS.dit Database Accessed Locally](pr-6749/rules/windows/builtin/security/win_security_ntds_dit_local_access.kql) | new rule | high |
+
+## [#6748](https://github.com/SigmaHQ/sigma/pull/6748) new: NemesIIS CVE-2026-142748 exploitation indicators
+
+| Rule | Change | Level |
+|---|---|---|
+| [Potential NemesIIS CVE-2026-142748 Exploitation Indicators](pr-6748/rules-emerging-threats/2026/Exploits/CVE-2026-142748/proc_creation_win_exploit_cve_2026_142748_nemesiis_indicators.kql) | new rule | high |
 
 ## [#6746](https://github.com/SigmaHQ/sigma/pull/6746) fix: Potentially Suspicious Child Process Of VsCode - Invoke-Expressions typo never matches
 
@@ -384,12 +403,6 @@ Rebuilt 2026-12-09 21:12 UTC from 300 open pull requests. When a pull request is
 |---|---|---|
 | [Contagious Interview TCP Backdoor Lock File Creation](pr-6568/rules-emerging-threats/2026/TA/Contagious-Interview/file_event_win_mal_contagious_interview_tcp_backdoor_lock_file.kql) | new rule | high |
 | [Contagious Interview TCP Backdoor Detached Command Execution](pr-6568/rules-emerging-threats/2026/TA/Contagious-Interview/proc_creation_win_mal_contagious_interview_tcp_backdoor_exec.kql) | new rule | medium |
-
-## [#6566](https://github.com/SigmaHQ/sigma/pull/6566) fix: office installation false positives
-
-| Rule | Change | Level |
-|---|---|---|
-| [Wow6432Node CurrentVersion Autorun Keys Modification](pr-6566/rules/windows/registry/registry_set/registry_set_asep_reg_keys_modification_wow6432node.kql) | update to existing rule | medium |
 
 ## [#6564](https://github.com/SigmaHQ/sigma/pull/6564) New rules for AI coding agent CLI abuse (Claude Code, Codex CLI)
 
@@ -1248,22 +1261,4 @@ Rebuilt 2026-12-09 21:12 UTC from 300 open pull requests. When a pull request is
 | [Potential Fileless Execution Via Windows Sandbox CLI Inline LogonCommand](pr-6168/rules/windows/process_creation/proc_creation_win_wsb_inline_logoncommand.kql) | new rule | medium |
 | [Arbitrary Command Execution Using Windows Sandbox CLI](pr-6168/rules/windows/process_creation/proc_creation_win_wsb_lolbin_execution.kql) | new rule | medium |
 | [Runtime Read-Write Host-Folder Sharing Via Windows Sandbox CLI](pr-6168/rules/windows/process_creation/proc_creation_win_wsb_share_allow_write.kql) | new rule | medium |
-
-## [#6166](https://github.com/SigmaHQ/sigma/pull/6166) feat: Add PUA - TruffleHog Execution macOS rule
-
-| Rule | Change | Level |
-|---|---|---|
-| [PUA - TruffleHog Execution - macOS](pr-6166/rules/macos/process_creation/proc_creation_macos_pua_trufflehog.kql) | new rule | medium |
-
-## [#6165](https://github.com/SigmaHQ/sigma/pull/6165) feat: Add Python One-Liners with Base64 Decoding macOS rule
-
-| Rule | Change | Level |
-|---|---|---|
-| [Python One-Liners with Base64 Decoding - macOS](pr-6165/rules/macos/process_creation/proc_creation_macos_python_base64_encoded_execution.kql) | new rule | high |
-
-## [#6163](https://github.com/SigmaHQ/sigma/pull/6163) New Agent Skills Installation Attempt Via Node - Linux
-
-| Rule | Change | Level |
-|---|---|---|
-| [New Agent Skills Installation Attempt Via Node - Linux](pr-6163/rules/linux/process_creation/proc_creation_lnx_node_new_agent_skills_installed.kql) | new rule | medium |
 

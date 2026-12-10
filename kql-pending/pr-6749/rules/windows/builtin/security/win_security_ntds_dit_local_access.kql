@@ -1,0 +1,31 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6749 Add Windows detection rules for credential access and lateral movement
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6749
+// Pull request author: shichen521
+// Change: new rule
+// Title: NTDS.dit Database Accessed Locally
+// Sigma ID: f3c42c0d-41be-4ae9-8889-76652de95465
+// Status: experimental | Level: high
+// Author: wonzt
+// Date: 2026-12-10 | Modified: -
+// ATT&CK: credential-access, T1003.003
+// Description: Detects a process opening or reading the Active Directory database file (Windows\NTDS\ntds.dit)
+//   on a domain controller outside the process that hosts the ESE engine. Attackers copy the file
+//   locally after creating a volume shadow copy or after using ntdsutil IFM, then exfiltrate it for
+//   offline credential extraction this event is the local collection step and is not covered by the
+//   existing rule for ntds.dit transfers over network shares.
+// False positives:
+//   - Domain controller backup and disaster-recovery software reading ntds.dit
+//   - Authorized Active Directory health-check or migration tooling run by administrators
+// References:
+//   - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4663
+//   - https://www.ired.team/offensive-security/credential-access-and-credential-dumping/ntds.dit-enumeration
+//   - https://stealthbits.com/blog/extracting-password-hashes-from-the-ntds-dit-file/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b6148472b3e584e2ef650db71d2768d1183fe368/rules/windows/builtin/security/win_security_ntds_dit_local_access.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceRegistryEvents
+| where RegistryKey endswith "\\ntds.dit" and (not(InitiatingProcessFolderPath endswith "\\lsass.exe"))
