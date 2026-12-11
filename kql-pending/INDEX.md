@@ -3,7 +3,7 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-12-10 22:57 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-12-11 23:41 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
 
 ## [#6750](https://github.com/SigmaHQ/sigma/pull/6750) New: ASP.NET Machine Key Discovery From IIS Worker Process
 
@@ -24,29 +24,11 @@ Rebuilt 2026-12-10 22:57 UTC from 300 open pull requests. When a pull request is
 |---|---|---|
 | [Potential NemesIIS CVE-2026-142748 Exploitation Indicators](pr-6748/rules-emerging-threats/2026/Exploits/CVE-2026-142748/proc_creation_win_exploit_cve_2026_142748_nemesiis_indicators.kql) | new rule | high |
 
-## [#6746](https://github.com/SigmaHQ/sigma/pull/6746) fix: Potentially Suspicious Child Process Of VsCode - Invoke-Expressions typo never matches
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potentially Suspicious Child Process Of VsCode](pr-6746/rules/windows/process_creation/proc_creation_win_vscode_child_processes_anomalies.kql) | update to existing rule | medium |
-
-## [#6745](https://github.com/SigmaHQ/sigma/pull/6745) fix: HackTool - Covenant PowerShell Launcher - MemorySteam typo never matches the launcher code
-
-| Rule | Change | Level |
-|---|---|---|
-| [HackTool - Covenant PowerShell Launcher](pr-6745/rules/windows/process_creation/proc_creation_win_hktl_covenant.kql) | update to existing rule | high |
-
 ## [#6744](https://github.com/SigmaHQ/sigma/pull/6744) new: NemesIIS (CVE-2026-142748) detection rules for IIS
 
 | Rule | Change | Level |
 |---|---|---|
 | [VBC.EXE Spawned by IIS Worker Process](pr-6744/rules-emerging-threats/2026/Exploits/CVE-2026-142748/proc_creation_win_exploit_cve_2026_142748_w3wp_spawn_vbc.kql) | new rule | medium |
-
-## [#6737](https://github.com/SigmaHQ/sigma/pull/6737) fix: Potential CommandLine Path Traversal Via Cmd.EXE - ParentCommandLine exact match never matches
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potential CommandLine Path Traversal Via Cmd.EXE](pr-6737/rules/windows/process_creation/proc_creation_win_cmd_path_traversal.kql) | update to existing rule | high |
 
 ## [#6735](https://github.com/SigmaHQ/sigma/pull/6735) new: Potential ClickFix Payload Fetch Via Curl Piped To Cmd
 
@@ -388,7 +370,6 @@ Rebuilt 2026-12-10 22:57 UTC from 300 open pull requests. When a pull request is
 | Rule | Change | Level |
 |---|---|---|
 | [Apache Spark Shell Command Injection - ProcessCreation](pr-6577/rules-emerging-threats/2022/Exploits/CVE-2022-33891/proc_creation_lnx_exploit_cve_2022_33891_spark_shell_command_injection.kql) | update to existing rule | high |
-| [Suspicious Regsvr32 Execution From Remote Share](pr-6577/rules/windows/process_creation/proc_creation_win_regsvr32_remote_share.kql) | update to existing rule | high |
 | [Removal of Potential COM Hijacking Registry Keys](pr-6577/rules/windows/registry/registry_delete/registry_delete_removal_com_hijacking_registry_key.kql) | update to existing rule | medium |
 
 ## [#6574](https://github.com/SigmaHQ/sigma/pull/6574) chore: add regression test for Suspicious Eventlog Clearing or Configuration Change Activity
@@ -813,6 +794,12 @@ Rebuilt 2026-12-10 22:57 UTC from 300 open pull requests. When a pull request is
 |---|---|---|
 | [Rundll32 Execution With Module In User-Writable Staging Directory](pr-6319/rules-threat-hunting/windows/process_creation/proc_creation_win_rundll32_susp_module_staging_dir.kql) | new rule | medium |
 | [Rundll32 Export Call Against Document Or Data File Extension](pr-6319/rules/windows/process_creation/proc_creation_win_rundll32_doc_or_data_extension.kql) | new rule | high |
+
+## [#6317](https://github.com/SigmaHQ/sigma/pull/6317) new: Potential Local Credential Testing via dscl -authonly
+
+| Rule | Change | Level |
+|---|---|---|
+| [Local Credential Validation Via Dscl Authonly By Non-Root User](pr-6317/rules/macos/process_creation/proc_creation_macos_dscl_authonly.kql) | new rule | medium |
 
 ## [#6316](https://github.com/SigmaHQ/sigma/pull/6316) Add detection rule for containerd systemd hijacking. Tag The Gentlemen.
 
@@ -1261,4 +1248,35 @@ Rebuilt 2026-12-10 22:57 UTC from 300 open pull requests. When a pull request is
 | [Potential Fileless Execution Via Windows Sandbox CLI Inline LogonCommand](pr-6168/rules/windows/process_creation/proc_creation_win_wsb_inline_logoncommand.kql) | new rule | medium |
 | [Arbitrary Command Execution Using Windows Sandbox CLI](pr-6168/rules/windows/process_creation/proc_creation_win_wsb_lolbin_execution.kql) | new rule | medium |
 | [Runtime Read-Write Host-Folder Sharing Via Windows Sandbox CLI](pr-6168/rules/windows/process_creation/proc_creation_win_wsb_share_allow_write.kql) | new rule | medium |
+
+## [#6166](https://github.com/SigmaHQ/sigma/pull/6166) feat: Add PUA - TruffleHog Execution macOS rule
+
+| Rule | Change | Level |
+|---|---|---|
+| [PUA - TruffleHog Execution - macOS](pr-6166/rules/macos/process_creation/proc_creation_macos_pua_trufflehog.kql) | new rule | medium |
+
+## [#6165](https://github.com/SigmaHQ/sigma/pull/6165) feat: Add Python One-Liners with Base64 Decoding macOS rule
+
+| Rule | Change | Level |
+|---|---|---|
+| [Python One-Liners with Base64 Decoding - macOS](pr-6165/rules/macos/process_creation/proc_creation_macos_python_base64_encoded_execution.kql) | new rule | high |
+
+## [#6163](https://github.com/SigmaHQ/sigma/pull/6163) New Agent Skills Installation Attempt Via Node - Linux
+
+| Rule | Change | Level |
+|---|---|---|
+| [New Agent Skills Installation Attempt Via Node - Linux](pr-6163/rules/linux/process_creation/proc_creation_lnx_node_new_agent_skills_installed.kql) | new rule | medium |
+
+## [#6162](https://github.com/SigmaHQ/sigma/pull/6162) New rule: Script Interpreter Spawning Credential Scanner - macOS
+
+| Rule | Change | Level |
+|---|---|---|
+| [Script Interpreter Spawning Credential Scanner - macOS](pr-6162/rules/macos/process_creation/proc_creation_macos_susp_script_interpretor_spawn_credential_scanner.kql) | new rule | high |
+
+## [#6157](https://github.com/SigmaHQ/sigma/pull/6157) Adding jscrambler npm supply chain attack detection case
+
+| Rule | Change | Level |
+|---|---|---|
+| [Execution Of Binary Dropped By Compromised Jscrambler Npm Package](pr-6157/rules-emerging-threats/2026/Malware/Jscrambler-npm-package-compromised/proc_creation_win_jscrambler_npm_compromise_dropper_exec.kql) | new rule | high |
+| [Binary Executed From A Temporal Directory By Node](pr-6157/rules-threat-hunting/windows/process_creation/proc_creation_win_temp_dir_binary_exec_by_node.kql) | new rule | medium |
 

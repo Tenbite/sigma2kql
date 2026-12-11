@@ -14,7 +14,7 @@
 //   - Unlikely
 // References:
 //   - https://research.checkpoint.com/2023/chinese-threat-actors-targeting-europe-in-smugx-campaign/
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/cbd04aeaa332e60abc9f5572f021b252c96f8f91/rules/windows/process_creation/proc_creation_win_powershell_decrypt_pattern.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/96dcc5f375d86427c41bb27556d48e432b4e71f1/rules/windows/process_creation/proc_creation_win_powershell_decrypt_pattern.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)
