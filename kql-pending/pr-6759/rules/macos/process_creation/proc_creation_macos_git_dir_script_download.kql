@@ -1,0 +1,32 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6759 new: Git filter scripts inside .git directory (Linux, macOS)
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6759
+// Pull request author: monperrus
+// Change: new rule
+// Title: Download Utility Executed By Script Inside Git Directory - macOS
+// Sigma ID: 1498b6cf-181e-4c97-9416-fc7b3ecb4418
+// Status: experimental | Level: high
+// Author: Martin Monperrus
+// Date: 2026-12-12 | Modified: -
+// ATT&CK: execution, T1059.004, command-and-control, T1105
+// Description: Detects curl or wget launched by a script that lives inside a ".git" directory. Malicious take-
+//   home assignments ship a prepared ".git" folder in an archive (Git never transfers ".git/config"
+//   on clone) whose config registers a clean filter such as 'filter.<name>.clean = .git/<script>'
+//   and whose "info/attributes" applies it to every file. Any Git command that reads the working
+//   tree, including read-only ones such as "git status" or "git diff" and those run in the
+//   background by editors and shell prompts, then executes the script, which downloads and runs the
+//   next stage with "curl ... | sh".
+// False positives:
+//   - Git hooks that download files
+// References:
+//   - https://jp.security.ntt/insights_resources/tech_blog/waterplum_git_clean_en
+//   - https://radar.securityalliance.org/tracing-contagious-interviews-git-and-clickfix-attacks-to-the-same-ottercandy-infrastructure/
+//   - https://git-scm.com/docs/gitattributes#_filter
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/f0501f10eff3aeb618e1ab71f37294b3f627a60f/rules/macos/process_creation/proc_creation_macos_git_dir_script_download.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "/curl" or FolderPath endswith "/wget") and (InitiatingProcessCommandLine contains " .git/" or InitiatingProcessCommandLine contains "/.git/")

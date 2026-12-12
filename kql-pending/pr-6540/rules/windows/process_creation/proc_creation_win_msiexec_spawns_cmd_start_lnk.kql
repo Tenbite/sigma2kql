@@ -20,7 +20,7 @@
 // References:
 //   - https://github.com/fotedev/pavinloader-easeus-campaign/blob/9da1f673839fb8f09deff4889e629e299784ed6f/README.md
 //   - https://www.malwarebytes.com/blog/threat-intel/2026/08/tracking-pavinloader-across-clickfix-and-fake-download-campaigns
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/9686024b5e90fc1071c8794a42c684a2eb5a740d/rules/windows/process_creation/proc_creation_win_msiexec_spawns_cmd_start_lnk.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/be4e0c7761d3adf08e60533184abbae125ab2ea4/rules/windows/process_creation/proc_creation_win_msiexec_spawns_cmd_start_lnk.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)

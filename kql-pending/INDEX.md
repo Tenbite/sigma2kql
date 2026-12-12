@@ -3,7 +3,22 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-12-11 23:41 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-12-12 22:20 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+
+## [#6762](https://github.com/SigmaHQ/sigma/pull/6762) fix: scope React2Shell Linux child command-line list to shell children
+
+| Rule | Change | Level |
+|---|---|---|
+| [Linux Suspicious Child Process from Node.js - React2Shell](pr-6762/rules-emerging-threats/2025/Exploits/CVE-2025-55182/proc_creation_lnx_exploit_cve_2025_55182_susp_nodejs_server_child_process.kql) | update to existing rule | high |
+
+## [#6759](https://github.com/SigmaHQ/sigma/pull/6759) new: Git filter scripts inside .git directory (Linux, macOS)
+
+| Rule | Change | Level |
+|---|---|---|
+| [Download Utility Executed By Script Inside Git Directory - Linux](pr-6759/rules/linux/process_creation/proc_creation_lnx_git_dir_script_download.kql) | new rule | high |
+| [Git Executes Shell Script Stored Inside Git Directory - Linux](pr-6759/rules/linux/process_creation/proc_creation_lnx_git_spawn_shell_script_in_git_dir.kql) | new rule | medium |
+| [Download Utility Executed By Script Inside Git Directory - macOS](pr-6759/rules/macos/process_creation/proc_creation_macos_git_dir_script_download.kql) | new rule | high |
+| [Git Executes Shell Script Stored Inside Git Directory - macOS](pr-6759/rules/macos/process_creation/proc_creation_macos_git_spawn_shell_script_in_git_dir.kql) | new rule | medium |
 
 ## [#6750](https://github.com/SigmaHQ/sigma/pull/6750) New: ASP.NET Machine Key Discovery From IIS Worker Process
 
@@ -24,11 +39,29 @@ Rebuilt 2026-12-11 23:41 UTC from 300 open pull requests. When a pull request is
 |---|---|---|
 | [Potential NemesIIS CVE-2026-142748 Exploitation Indicators](pr-6748/rules-emerging-threats/2026/Exploits/CVE-2026-142748/proc_creation_win_exploit_cve_2026_142748_nemesiis_indicators.kql) | new rule | high |
 
+## [#6746](https://github.com/SigmaHQ/sigma/pull/6746) fix: Potentially Suspicious Child Process Of VsCode - Invoke-Expressions typo never matches
+
+| Rule | Change | Level |
+|---|---|---|
+| [Potentially Suspicious Child Process Of VsCode](pr-6746/rules/windows/process_creation/proc_creation_win_vscode_child_processes_anomalies.kql) | update to existing rule | medium |
+
+## [#6745](https://github.com/SigmaHQ/sigma/pull/6745) fix: HackTool - Covenant PowerShell Launcher - MemorySteam typo never matches the launcher code
+
+| Rule | Change | Level |
+|---|---|---|
+| [HackTool - Covenant PowerShell Launcher](pr-6745/rules/windows/process_creation/proc_creation_win_hktl_covenant.kql) | update to existing rule | high |
+
 ## [#6744](https://github.com/SigmaHQ/sigma/pull/6744) new: NemesIIS (CVE-2026-142748) detection rules for IIS
 
 | Rule | Change | Level |
 |---|---|---|
 | [VBC.EXE Spawned by IIS Worker Process](pr-6744/rules-emerging-threats/2026/Exploits/CVE-2026-142748/proc_creation_win_exploit_cve_2026_142748_w3wp_spawn_vbc.kql) | new rule | medium |
+
+## [#6737](https://github.com/SigmaHQ/sigma/pull/6737) fix: Potential CommandLine Path Traversal Via Cmd.EXE - ParentCommandLine exact match never matches
+
+| Rule | Change | Level |
+|---|---|---|
+| [Potential CommandLine Path Traversal Via Cmd.EXE](pr-6737/rules/windows/process_creation/proc_creation_win_cmd_path_traversal.kql) | update to existing rule | high |
 
 ## [#6735](https://github.com/SigmaHQ/sigma/pull/6735) new: Potential ClickFix Payload Fetch Via Curl Piped To Cmd
 
@@ -1192,91 +1225,4 @@ Rebuilt 2026-12-11 23:41 UTC from 300 open pull requests. When a pull request is
 | Rule | Change | Level |
 |---|---|---|
 | [HackTool - SharpSCCM Execution](pr-6199/rules/windows/process_creation/proc_creation_win_hktl_sharpsccm.kql) | new rule | high |
-
-## [#6195](https://github.com/SigmaHQ/sigma/pull/6195) Add rule: HackTool - Kerbrute Execution
-
-| Rule | Change | Level |
-|---|---|---|
-| [HackTool - Kerbrute Execution](pr-6195/rules/windows/process_creation/proc_creation_win_hktl_kerbrute.kql) | new rule | high |
-
-## [#6187](https://github.com/SigmaHQ/sigma/pull/6187) new: Suspicious Bpftool State Modification
-
-| Rule | Change | Level |
-|---|---|---|
-| [Suspicious Bpftool State Modification](pr-6187/rules/linux/process_creation/proc_creation_lnx_susp_bpftool.kql) | new rule | high |
-
-## [#6186](https://github.com/SigmaHQ/sigma/pull/6186) new: SSH Authorized Keys Modification
-
-| Rule | Change | Level |
-|---|---|---|
-| [SSH Authorized Keys Modification](pr-6186/rules/linux/file_event/file_event_lnx_ssh_authorized_keys_modification.kql) | new rule | medium |
-
-## [#6184](https://github.com/SigmaHQ/sigma/pull/6184) Add CrashStealer macOS Detection Rules
-
-| Rule | Change | Level |
-|---|---|---|
-| [CrashStealer File Artifacts](pr-6184/rules-emerging-threats/2026/Malware/CrashStealer/file_event_macos_malware_crashstealer_artifacts.kql) | new rule | high |
-| [CrashStealer Dropper Activity](pr-6184/rules-emerging-threats/2026/Malware/CrashStealer/proc_creation_macos_malware_crashstealer_dropper.kql) | new rule | high |
-
-## [#6183](https://github.com/SigmaHQ/sigma/pull/6183) Add PamStealer macOS Detection Rules
-
-| Rule | Change | Level |
-|---|---|---|
-| [PamStealer File Artifacts](pr-6183/rules-emerging-threats/2026/Malware/PamStealer/file_event_macos_malware_pamstealer_artifacts.kql) | new rule | high |
-| [PamStealer Clipboard Collection](pr-6183/rules-emerging-threats/2026/Malware/PamStealer/proc_creation_macos_malware_pamstealer_clipboard_collection.kql) | new rule | high |
-| [PamStealer Ad-Hoc Bundle Signing Via Script Editor](pr-6183/rules-emerging-threats/2026/Malware/PamStealer/proc_creation_macos_malware_pamstealer_scripteditor_codesign.kql) | new rule | high |
-
-## [#6179](https://github.com/SigmaHQ/sigma/pull/6179) new: suspicious user agent detected in SharePoint request
-
-| Rule | Change | Level |
-|---|---|---|
-| [Suspicious File Write to SharePoint Layouts Directory](pr-6179/rules/windows/file/file_event/file_event_win_susp_filewrite_in_sharepoint_layouts_dir.kql) | update to existing rule | high |
-| [Suspicious Process By Web Server Process](pr-6179/rules/windows/process_creation/proc_creation_win_webshell_susp_process_spawned_from_webserver.kql) | update to existing rule | high |
-
-## [#6176](https://github.com/SigmaHQ/sigma/pull/6176) Add NTUSER.MAN Persistence and HiveSwarming Detection Rules
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potential Mandatory Profile Persistence Via NTUSER.MAN Creation](pr-6176/rules/windows/file/file_event/file_event_win_ntuser_man_profile_creation.kql) | new rule | high |
-| [HackTool - HiveSwarming Execution](pr-6176/rules/windows/process_creation/proc_creation_win_hktl_hiveswarming.kql) | new rule | high |
-
-## [#6168](https://github.com/SigmaHQ/sigma/pull/6168) add sigma rules for Windows Sandbox
-
-| Rule | Change | Level |
-|---|---|---|
-| [Headless SYSTEM-Context Command Execution Via Windows Sandbox CLI](pr-6168/rules/windows/process_creation/proc_creation_win_wsb_exec_system.kql) | new rule | medium |
-| [Potential Fileless Execution Via Windows Sandbox CLI Inline LogonCommand](pr-6168/rules/windows/process_creation/proc_creation_win_wsb_inline_logoncommand.kql) | new rule | medium |
-| [Arbitrary Command Execution Using Windows Sandbox CLI](pr-6168/rules/windows/process_creation/proc_creation_win_wsb_lolbin_execution.kql) | new rule | medium |
-| [Runtime Read-Write Host-Folder Sharing Via Windows Sandbox CLI](pr-6168/rules/windows/process_creation/proc_creation_win_wsb_share_allow_write.kql) | new rule | medium |
-
-## [#6166](https://github.com/SigmaHQ/sigma/pull/6166) feat: Add PUA - TruffleHog Execution macOS rule
-
-| Rule | Change | Level |
-|---|---|---|
-| [PUA - TruffleHog Execution - macOS](pr-6166/rules/macos/process_creation/proc_creation_macos_pua_trufflehog.kql) | new rule | medium |
-
-## [#6165](https://github.com/SigmaHQ/sigma/pull/6165) feat: Add Python One-Liners with Base64 Decoding macOS rule
-
-| Rule | Change | Level |
-|---|---|---|
-| [Python One-Liners with Base64 Decoding - macOS](pr-6165/rules/macos/process_creation/proc_creation_macos_python_base64_encoded_execution.kql) | new rule | high |
-
-## [#6163](https://github.com/SigmaHQ/sigma/pull/6163) New Agent Skills Installation Attempt Via Node - Linux
-
-| Rule | Change | Level |
-|---|---|---|
-| [New Agent Skills Installation Attempt Via Node - Linux](pr-6163/rules/linux/process_creation/proc_creation_lnx_node_new_agent_skills_installed.kql) | new rule | medium |
-
-## [#6162](https://github.com/SigmaHQ/sigma/pull/6162) New rule: Script Interpreter Spawning Credential Scanner - macOS
-
-| Rule | Change | Level |
-|---|---|---|
-| [Script Interpreter Spawning Credential Scanner - macOS](pr-6162/rules/macos/process_creation/proc_creation_macos_susp_script_interpretor_spawn_credential_scanner.kql) | new rule | high |
-
-## [#6157](https://github.com/SigmaHQ/sigma/pull/6157) Adding jscrambler npm supply chain attack detection case
-
-| Rule | Change | Level |
-|---|---|---|
-| [Execution Of Binary Dropped By Compromised Jscrambler Npm Package](pr-6157/rules-emerging-threats/2026/Malware/Jscrambler-npm-package-compromised/proc_creation_win_jscrambler_npm_compromise_dropper_exec.kql) | new rule | high |
-| [Binary Executed From A Temporal Directory By Node](pr-6157/rules-threat-hunting/windows/process_creation/proc_creation_win_temp_dir_binary_exec_by_node.kql) | new rule | medium |
 
