@@ -3,7 +3,48 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-12-12 22:20 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-12-13 21:50 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+
+## [#6768](https://github.com/SigmaHQ/sigma/pull/6768) update: anchor name-only filters on system binaries to their install path
+
+| Rule | Change | Level |
+|---|---|---|
+| [Potential SolidPDFCreator.DLL Sideloading](pr-6768/rules/windows/image_load/image_load_side_load_solidpdfcreator.kql) | update to existing rule | medium |
+| [Suspicious WSMAN Provider Image Loads](pr-6768/rules/windows/image_load/image_load_wsman_provider_image_load.kql) | update to existing rule | medium |
+| [Suspicious ArcSOC.exe Child Process](pr-6768/rules/windows/process_creation/proc_creation_win_arcsoc_susp_child_process.kql) | update to existing rule | high |
+| [Unusual Child Process of dns.exe](pr-6768/rules/windows/process_creation/proc_creation_win_dns_susp_child_process.kql) | update to existing rule | high |
+| [Suspicious Child Process Of Manage Engine ServiceDesk](pr-6768/rules/windows/process_creation/proc_creation_win_java_manageengine_susp_child_process.kql) | update to existing rule | high |
+| [Potential Manage-bde.wsf Abuse To Proxy Execution](pr-6768/rules/windows/process_creation/proc_creation_win_lolbin_manage_bde.kql) | update to existing rule | high |
+| [Potentially Suspicious Child Process Of Regsvr32](pr-6768/rules/windows/process_creation/proc_creation_win_regsvr32_susp_child_process.kql) | update to existing rule | high |
+| [Suspicious Schtasks Execution AppData Folder](pr-6768/rules/windows/process_creation/proc_creation_win_schtasks_appdata_local_system.kql) | update to existing rule | high |
+| [Schtasks Creation Or Modification With SYSTEM Privileges](pr-6768/rules/windows/process_creation/proc_creation_win_schtasks_system.kql) | update to existing rule | high |
+| [Sdiagnhost Calling Suspicious Child Process](pr-6768/rules/windows/process_creation/proc_creation_win_sdiagnhost_susp_child.kql) | update to existing rule | high |
+| [Uncommon Child Processes Of SndVol.exe](pr-6768/rules/windows/process_creation/proc_creation_win_sndvol_susp_child_processes.kql) | update to existing rule | medium |
+| [Bad Opsec Defaults Sacrificial Processes With Improper Arguments](pr-6768/rules/windows/process_creation/proc_creation_win_susp_bad_opsec_sacrificial_processes.kql) | update to existing rule | high |
+| [Suspicious Child Process Created as System](pr-6768/rules/windows/process_creation/proc_creation_win_susp_child_process_as_system_.kql) | update to existing rule | high |
+| [Suspicious Copy From or To System Directory](pr-6768/rules/windows/process_creation/proc_creation_win_susp_copy_system_dir.kql) | update to existing rule | medium |
+| [Suspicious Electron Application Child Processes](pr-6768/rules/windows/process_creation/proc_creation_win_susp_electron_app_children.kql) | update to existing rule | medium |
+| [Suspicious Process Parents](pr-6768/rules/windows/process_creation/proc_creation_win_susp_parents.kql) | update to existing rule | high |
+| [Suspicious SYSTEM User Process Creation](pr-6768/rules/windows/process_creation/proc_creation_win_susp_system_user_anomaly.kql) | update to existing rule | high |
+| [Terminal Service Process Spawn](pr-6768/rules/windows/process_creation/proc_creation_win_svchost_termserv_proc_spawn.kql) | update to existing rule | high |
+| [UAC Bypass via Windows Firewall Snap-In Hijack](pr-6768/rules/windows/process_creation/proc_creation_win_uac_bypass_hijacking_firwall_snap_in.kql) | update to existing rule | medium |
+| [VMToolsd Suspicious Child Process](pr-6768/rules/windows/process_creation/proc_creation_win_vmware_vmtoolsd_susp_child_process.kql) | update to existing rule | high |
+| [Suspicious Child Process Of Wermgr.EXE](pr-6768/rules/windows/process_creation/proc_creation_win_wermgr_susp_child_process.kql) | update to existing rule | high |
+| [Suspicious WmiPrvSE Child Process](pr-6768/rules/windows/process_creation/proc_creation_win_wmiprvse_susp_child_processes.kql) | update to existing rule | high |
+| [Cscript/Wscript Potentially Suspicious Child Process](pr-6768/rules/windows/process_creation/proc_creation_win_wscript_cscript_susp_child_processes.kql) | update to existing rule | medium |
+
+## [#6767](https://github.com/SigmaHQ/sigma/pull/6767) fix: require suspicious parent path in PingCastle script detection
+
+| Rule | Change | Level |
+|---|---|---|
+| [PUA - PingCastle Execution From Potentially Suspicious Parent](pr-6767/rules/windows/process_creation/proc_creation_win_pua_pingcastle_script_parent.kql) | update to existing rule | high |
+
+## [#6766](https://github.com/SigmaHQ/sigma/pull/6766) fix: pair metadata and file name per binary in renamed binary rules
+
+| Rule | Change | Level |
+|---|---|---|
+| [Potential Defense Evasion Via Binary Rename](pr-6766/rules/windows/process_creation/proc_creation_win_renamed_binary.kql) | update to existing rule | medium |
+| [Potential Defense Evasion Via Rename Of Highly Relevant Binaries](pr-6766/rules/windows/process_creation/proc_creation_win_renamed_binary_highly_relevant.kql) | update to existing rule | high |
 
 ## [#6762](https://github.com/SigmaHQ/sigma/pull/6762) fix: scope React2Shell Linux child command-line list to shell children
 
@@ -600,6 +641,365 @@ Rebuilt 2026-12-12 22:20 UTC from 300 open pull requests. When a pull request is
 |---|---|---|
 | [Suspicious Executable Created In AOMEI Backupper Tmphtml Directory](pr-6474/rules/windows/file/file_event/file_event_win_aomei_backupper_susp_exe_in_tmphtml.kql) | new rule | high |
 | [Suspicious AOMEI ABNotify Child Process From Html Directory](pr-6474/rules/windows/process_creation/proc_creation_win_aomei_abnotify_susp_child_from_html_dir.kql) | new rule | high |
+
+## [#6471](https://github.com/SigmaHQ/sigma/pull/6471) Sigma Regression Testing Update
+
+| Rule | Change | Level |
+|---|---|---|
+| [Operation Wocao Activity](pr-6471/rules-emerging-threats/2019/TA/Operation-Wocao/proc_creation_win_apt_wocao.kql) | update to existing rule | high |
+| [Potential BlackByte Ransomware Activity](pr-6471/rules-emerging-threats/2021/Malware/BlackByte/proc_creation_win_malware_blackbyte_ransomware.kql) | update to existing rule | high |
+| [Blackbyte Ransomware Registry](pr-6471/rules-emerging-threats/2021/Malware/BlackByte/registry_set_win_malware_blackbyte_privesc_registry.kql) | update to existing rule | high |
+| [Potential Qakbot Rundll32 Execution](pr-6471/rules-emerging-threats/2023/Malware/Qakbot/proc_creation_win_malware_qakbot_rundll32_execution.kql) | update to existing rule | high |
+| [ScreenConnect - SlashAndGrab Exploitation Indicators](pr-6471/rules-emerging-threats/2024/TA/SlashAndGrab-Exploitation-In-Wild/file_event_win_apt_unknown_exploitation_indicators.kql) | update to existing rule | high |
+| [Windows Suspicious Child Process from Node.js - React2Shell](pr-6471/rules-emerging-threats/2025/Exploits/CVE-2025-55182/proc_creation_win_exploit_cve_2025_55182_susp_nodejs_server_child_process.kql) | update to existing rule | high |
+| [Grixba Malware Reconnaissance Activity](pr-6471/rules-emerging-threats/2025/Malware/Grixba/proc_creation_win_malware_grixba_recon.kql) | update to existing rule | high |
+| [Shai-Hulud Malware Indicators - Windows](pr-6471/rules-emerging-threats/2025/Malware/Shai-Hulud/proc_creation_win_mal_shai_hulud_indicator.kql) | update to existing rule | high |
+| [Shai-Hulud Malicious Bun Execution](pr-6471/rules-emerging-threats/2025/Malware/Shai-Hulud/proc_creation_win_mal_shai_hulud_malicious_node_bun_execution.kql) | update to existing rule | high |
+| [Shai-Hulud 2.0 Malicious NPM Package Installation](pr-6471/rules-emerging-threats/2025/Malware/Shai-Hulud/proc_creation_win_mal_shai_hulud_malicious_npm_package_installation.kql) | update to existing rule | high |
+| [Potential CVE-2026-33829 Exploitation - Windows Snipping Tool Remote File Path URI](pr-6471/rules-emerging-threats/2026/Exploits/CVE-2026-33829/proc_creation_win_exploit_cve_2026_33829.kql) | update to existing rule | high |
+| [RedSun - TieringEngineService.exe Staged in RS-Prefixed Temp Dir](pr-6471/rules-emerging-threats/2026/Exploits/RedSun/file_event_win_exploit_redsun_indicators.kql) | update to existing rule | critical |
+| [Suspicious Creation TXT File in User Desktop](pr-6471/rules-threat-hunting/windows/file/file_event/file_event_win_susp_desktop_txt.kql) | update to existing rule | medium |
+| [WerFaultSecure Loading DbgCore or DbgHelp - EDR-Freeze](pr-6471/rules-threat-hunting/windows/image_load/image_load_win_werfaultsecure_dbgcore_dbghelp_load.kql) | update to existing rule | medium |
+| [Dynamic .NET Compilation Via Csc.EXE - Hunting](pr-6471/rules-threat-hunting/windows/process_creation/proc_creation_win_csc_compilation.kql) | update to existing rule | medium |
+| [Curl.EXE Execution With Custom UserAgent](pr-6471/rules-threat-hunting/windows/process_creation/proc_creation_win_curl_useragent.kql) | update to existing rule | medium |
+| [Microsoft Workflow Compiler Execution](pr-6471/rules-threat-hunting/windows/process_creation/proc_creation_win_microsoft_workflow_compiler_execution.kql) | update to existing rule | medium |
+| [Potentially Suspicious PowerShell Child Processes](pr-6471/rules-threat-hunting/windows/process_creation/proc_creation_win_powershell_susp_child_processes.kql) | update to existing rule | medium |
+| [EventLog Query Requests By Builtin Utilities](pr-6471/rules-threat-hunting/windows/process_creation/proc_creation_win_susp_event_log_query.kql) | update to existing rule | medium |
+| [Use Short Name Path in Command Line](pr-6471/rules-threat-hunting/windows/process_creation/proc_creation_win_susp_ntfs_short_name_path_use_cli.kql) | update to existing rule | medium |
+| [Service Binary in User Controlled Folder](pr-6471/rules-threat-hunting/windows/registry/registry_set/registry_set_service_image_path_user_controlled_folder.kql) | update to existing rule | medium |
+| [Advanced IP Scanner - File Event](pr-6471/rules/windows/file/file_event/file_event_win_advanced_ip_scanner.kql) | update to existing rule | medium |
+| [Anydesk Temporary Artefact](pr-6471/rules/windows/file/file_event/file_event_win_anydesk_artefact.kql) | update to existing rule | medium |
+| [EVTX Created In Uncommon Location](pr-6471/rules/windows/file/file_event/file_event_win_create_evtx_non_common_locations.kql) | update to existing rule | medium |
+| [Creation Of Non-Existent System DLL](pr-6471/rules/windows/file/file_event/file_event_win_create_non_existent_dlls.kql) | update to existing rule | medium |
+| [New Custom Shim Database Created](pr-6471/rules/windows/file/file_event/file_event_win_creation_new_shim_database.kql) | update to existing rule | medium |
+| [Files With System DLL Name In Unsuspected Locations](pr-6471/rules/windows/file/file_event/file_event_win_creation_system_dll_files.kql) | update to existing rule | medium |
+| [Files With System Process Name In Unsuspected Locations](pr-6471/rules/windows/file/file_event/file_event_win_creation_system_file.kql) | update to existing rule | medium |
+| [Cred Dump Tools Dropped Files](pr-6471/rules/windows/file/file_event/file_event_win_cred_dump_tools_dropped_files.kql) | update to existing rule | high |
+| [Potentially Suspicious DMP/HDMP File Creation](pr-6471/rules/windows/file/file_event/file_event_win_dump_file_susp_creation.kql) | update to existing rule | medium |
+| [GoToAssist Temporary Installation Artefact](pr-6471/rules/windows/file/file_event/file_event_win_gotoopener_artefact.kql) | update to existing rule | medium |
+| [HackTool - NetExec File Indicators](pr-6471/rules/windows/file/file_event/file_event_win_hktl_netexec_file_indicators.kql) | update to existing rule | high |
+| [HackTool - Powerup Write Hijack DLL](pr-6471/rules/windows/file/file_event/file_event_win_hktl_powerup_dllhijacking.kql) | update to existing rule | high |
+| [Installation of TeamViewer Desktop](pr-6471/rules/windows/file/file_event/file_event_win_install_teamviewer_desktop.kql) | update to existing rule | medium |
+| [Potential Binary Or Script Dropper Via PowerShell](pr-6471/rules/windows/file/file_event/file_event_win_powershell_drop_binary_or_script.kql) | update to existing rule | medium |
+| [Windows Shell/Scripting Application File Write to Suspicious Folder](pr-6471/rules/windows/file/file_event/file_event_win_shell_write_susp_directory.kql) | update to existing rule | high |
+| [Windows Binaries Write Suspicious Extensions](pr-6471/rules/windows/file/file_event/file_event_win_shell_write_susp_files_extensions.kql) | update to existing rule | high |
+| [Suspicious Double Extension Files](pr-6471/rules/windows/file/file_event/file_event_win_susp_double_extension.kql) | update to existing rule | high |
+| [Legitimate Application Dropped Executable](pr-6471/rules/windows/file/file_event/file_event_win_susp_legitimate_app_dropping_exe.kql) | update to existing rule | high |
+| [Legitimate Application Writing Files In Uncommon Location](pr-6471/rules/windows/file/file_event/file_event_win_susp_legitimate_app_dropping_in_uncommon_location.kql) | update to existing rule | high |
+| [Legitimate Application Dropped Script](pr-6471/rules/windows/file/file_event/file_event_win_susp_legitimate_app_dropping_script.kql) | update to existing rule | high |
+| [Suspicious LNK Double Extension File Created](pr-6471/rules/windows/file/file_event/file_event_win_susp_lnk_double_extension.kql) | update to existing rule | medium |
+| [Suspicious Binaries and Scripts in Public Folder](pr-6471/rules/windows/file/file_event/file_event_win_susp_public_folder_extension.kql) | update to existing rule | high |
+| [Suspicious File Creation Activity From Fake Recycle.Bin Folder](pr-6471/rules/windows/file/file_event/file_event_win_susp_recycle_bin_fake_exec.kql) | update to existing rule | high |
+| [Registry Hive File Staged Outside Standard User Profile Path](pr-6471/rules/windows/file/file_event/file_event_win_susp_registry_hive_file_creation.kql) | update to existing rule | high |
+| [Potential File Extension Spoofing Using Right-to-Left Override](pr-6471/rules/windows/file/file_event/file_event_win_susp_right_to_left_override_extension_spoofing.kql) | update to existing rule | high |
+| [PSEXEC Remote Execution File Artefact](pr-6471/rules/windows/file/file_event/file_event_win_sysinternals_psexec_service_key.kql) | update to existing rule | high |
+| [LSASS Process Memory Dump Creation Via Taskmgr.EXE](pr-6471/rules/windows/file/file_event/file_event_win_taskmgr_lsass_dump.kql) | update to existing rule | high |
+| [Potential WSL Binary Modification from Installed Location](pr-6471/rules/windows/file/file_event/file_event_win_wsl_binary_modification.kql) | update to existing rule | medium |
+| [Microsoft Office Application Loading Task Scheduler DLL](pr-6471/rules/windows/image_load/image_load_office_taskschd_dll_load.kql) | update to existing rule | medium |
+| [System Control Panel Item Loaded From Uncommon Location](pr-6471/rules/windows/image_load/image_load_side_load_cpl_from_non_system_location.kql) | update to existing rule | high |
+| [Potentially Suspicious Image Load of Offreg.dll](pr-6471/rules/windows/image_load/image_load_susp_offreg_dll_load.kql) | update to existing rule | medium |
+| [Suspicious Loading of Dbgcore/Dbghelp DLLs from Uncommon Location](pr-6471/rules/windows/image_load/image_load_win_susp_dbgcore_dbghelp_load.kql) | update to existing rule | high |
+| [Outbound RDP Connections Over Non-Standard Tools](pr-6471/rules/windows/network_connection/net_connection_win_rdp_outbound_over_non_standard_tools.kql) | update to existing rule | high |
+| [Local Network Connection Initiated By Script Interpreter](pr-6471/rules/windows/network_connection/net_connection_win_wscript_cscript_local_connection.kql) | update to existing rule | medium |
+| [Outbound Network Connection Initiated By Script Interpreter](pr-6471/rules/windows/network_connection/net_connection_win_wscript_cscript_outbound_connection.kql) | update to existing rule | high |
+| [Windows AMSI Related Registry Tampering Via CommandLine](pr-6471/rules/windows/process_creation/proc_creation_win_amsi_registry_tampering.kql) | update to existing rule | high |
+| [Interactive AT Job](pr-6471/rules/windows/process_creation/proc_creation_win_at_interactive_execution.kql) | update to existing rule | high |
+| [Windows EventLog Autologger Session Registry Modification Via CommandLine](pr-6471/rules/windows/process_creation/proc_creation_win_autologger_session_registry_modification.kql) | update to existing rule | high |
+| [File Download Via Bitsadmin](pr-6471/rules/windows/process_creation/proc_creation_win_bitsadmin_download.kql) | update to existing rule | medium |
+| [Suspicious Download From Direct IP Via Bitsadmin](pr-6471/rules/windows/process_creation/proc_creation_win_bitsadmin_download_direct_ip.kql) | update to existing rule | high |
+| [Suspicious Download From File-Sharing Website Via Bitsadmin](pr-6471/rules/windows/process_creation/proc_creation_win_bitsadmin_download_file_sharing_domains.kql) | update to existing rule | high |
+| [File With Suspicious Extension Downloaded Via Bitsadmin](pr-6471/rules/windows/process_creation/proc_creation_win_bitsadmin_download_susp_extensions.kql) | update to existing rule | high |
+| [File Download Via Bitsadmin To A Suspicious Target Folder](pr-6471/rules/windows/process_creation/proc_creation_win_bitsadmin_download_susp_targetfolder.kql) | update to existing rule | high |
+| [File Download with Headless Browser](pr-6471/rules/windows/process_creation/proc_creation_win_browsers_chromium_headless_file_download.kql) | update to existing rule | high |
+| [Chromium Browser Instance Executed With Custom Extension](pr-6471/rules/windows/process_creation/proc_creation_win_browsers_chromium_load_extension.kql) | update to existing rule | medium |
+| [Chromium Browser Headless Execution To Mockbin Like Site](pr-6471/rules/windows/process_creation/proc_creation_win_browsers_chromium_mockbin_abuse.kql) | update to existing rule | high |
+| [Suspicious Chromium Browser Instance Executed With Custom Extension](pr-6471/rules/windows/process_creation/proc_creation_win_browsers_chromium_susp_load_extension.kql) | update to existing rule | high |
+| [File Download From Browser Process Via Inline URL](pr-6471/rules/windows/process_creation/proc_creation_win_browsers_inline_file_download.kql) | update to existing rule | medium |
+| [Tor Client/Browser Execution](pr-6471/rules/windows/process_creation/proc_creation_win_browsers_tor_execution.kql) | update to existing rule | high |
+| [Suspicious Calculator Usage](pr-6471/rules/windows/process_creation/proc_creation_win_calc_uncommon_exec.kql) | update to existing rule | high |
+| [New Root Certificate Installed Via Certutil.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_certutil_certificate_installation.kql) | update to existing rule | medium |
+| [File Decoded From Base64/Hex Via Certutil.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_certutil_decode.kql) | update to existing rule | high |
+| [Suspicious Download Via Certutil.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_certutil_download.kql) | update to existing rule | medium |
+| [Suspicious File Downloaded From Direct IP Via Certutil.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_certutil_download_direct_ip.kql) | update to existing rule | high |
+| [Suspicious File Downloaded From File-Sharing Website Via Certutil.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_certutil_download_file_sharing_domains.kql) | update to existing rule | high |
+| [File Encoded To Base64 Via Certutil.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_certutil_encode.kql) | update to existing rule | medium |
+| [Suspicious File Encoded To Base64 Via Certutil.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_certutil_encode_susp_extensions.kql) | update to existing rule | high |
+| [File In Suspicious Location Encoded To Base64 Via Certutil.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_certutil_encode_susp_location.kql) | update to existing rule | high |
+| [Certificate Exported Via Certutil.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_certutil_export_pfx.kql) | update to existing rule | medium |
+| [Potential NTLM Coercion Via Certutil.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_certutil_ntlm_coercion.kql) | update to existing rule | high |
+| [Console CodePage Lookup Via CHCP](pr-6471/rules/windows/process_creation/proc_creation_win_chcp_codepage_lookup.kql) | update to existing rule | medium |
+| [Suspicious CodePage Switch Via CHCP](pr-6471/rules/windows/process_creation/proc_creation_win_chcp_codepage_switch.kql) | update to existing rule | medium |
+| [Deleted Data Overwritten Via Cipher.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_cipher_overwrite_deleted_data.kql) | update to existing rule | medium |
+| [Cmd Launched with Hidden Start Flags to Suspicious Targets](pr-6471/rules/windows/process_creation/proc_creation_win_cmd_launched_with_hidden_start_flag.kql) | update to existing rule | medium |
+| [Potential Privilege Escalation Using Symlink Between Osk and Cmd](pr-6471/rules/windows/process_creation/proc_creation_win_cmd_mklink_osk_cmd.kql) | update to existing rule | high |
+| [VolumeShadowCopy Symlink Creation Via Mklink](pr-6471/rules/windows/process_creation/proc_creation_win_cmd_mklink_shadow_copies_access_symlink.kql) | update to existing rule | high |
+| [Copy From VolumeShadowCopy Via Cmd.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_cmd_shadowcopy_access.kql) | update to existing rule | high |
+| [Read Contents From Stdin Via Cmd.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_cmd_stdin_redirect.kql) | update to existing rule | medium |
+| [New Generic Credentials Added Via Cmdkey.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_cmdkey_adding_generic_creds.kql) | update to existing rule | medium |
+| [Potential Reconnaissance For Cached Credentials Via Cmdkey.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_cmdkey_recon.kql) | update to existing rule | high |
+| [Powershell Executed From Headless ConHost Process](pr-6471/rules/windows/process_creation/proc_creation_win_conhost_headless_powershell.kql) | update to existing rule | medium |
+| [CreateDump Process Dump](pr-6471/rules/windows/process_creation/proc_creation_win_createdump_lolbin_execution.kql) | update to existing rule | high |
+| [Windows Credential Guard Registry Tampering Via CommandLine](pr-6471/rules/windows/process_creation/proc_creation_win_credential_guard_registry_tampering.kql) | update to existing rule | high |
+| [Dynamic .NET Compilation Via Csc.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_csc_susp_dynamic_compilation.kql) | update to existing rule | medium |
+| [Csc.EXE Execution Form Potentially Suspicious Parent](pr-6471/rules/windows/process_creation/proc_creation_win_csc_susp_parent.kql) | update to existing rule | high |
+| [Potential Cookies Session Hijacking](pr-6471/rules/windows/process_creation/proc_creation_win_curl_cookie_hijacking.kql) | update to existing rule | medium |
+| [Curl Web Request With Potential Custom User-Agent](pr-6471/rules/windows/process_creation/proc_creation_win_curl_custom_user_agent.kql) | update to existing rule | medium |
+| [File Download From IP URL Via Curl.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_curl_download_direct_ip_exec.kql) | update to existing rule | medium |
+| [Suspicious File Download From IP Via Curl.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_curl_download_direct_ip_susp_extensions.kql) | update to existing rule | high |
+| [Suspicious File Download From File Sharing Domain Via Curl.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_curl_download_susp_file_sharing_domains.kql) | update to existing rule | high |
+| [Insecure Transfer Via Curl.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_curl_insecure_connection.kql) | update to existing rule | medium |
+| [Insecure Proxy/DOH Transfer Via Curl.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_curl_insecure_proxy_or_doh.kql) | update to existing rule | medium |
+| [Local File Read Using Curl.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_curl_local_file_read.kql) | update to existing rule | medium |
+| [NTLM Hash Leak Via Curl NTLM Authentication](pr-6471/rules/windows/process_creation/proc_creation_win_curl_ntlm_hash_leak_attempt.kql) | update to existing rule | high |
+| [Suspicious Curl.EXE Download](pr-6471/rules/windows/process_creation/proc_creation_win_curl_susp_download.kql) | update to existing rule | high |
+| [Devcon Execution Disabling VMware VMCI Device](pr-6471/rules/windows/process_creation/proc_creation_win_devcon_disable_vmci_driver.kql) | update to existing rule | high |
+| [Dism Remove Online Package](pr-6471/rules/windows/process_creation/proc_creation_win_dism_remove.kql) | update to existing rule | medium |
+| [Potential Recon Activity Using DriverQuery.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_driverquery_recon.kql) | update to existing rule | high |
+| [DriverQuery.EXE Execution](pr-6471/rules/windows/process_creation/proc_creation_win_driverquery_usage.kql) | update to existing rule | medium |
+| [Domain Trust Discovery Via Dsquery](pr-6471/rules/windows/process_creation/proc_creation_win_dsquery_domain_trust_discovery.kql) | update to existing rule | medium |
+| [Suspicious Kernel Dump Using Dtrace](pr-6471/rules/windows/process_creation/proc_creation_win_dtrace_kernel_dump.kql) | update to existing rule | high |
+| [Copying Sensitive Files with Credential Data](pr-6471/rules/windows/process_creation/proc_creation_win_esentutl_sensitive_file_copy.kql) | update to existing rule | high |
+| [File Explorer Folder Opened Using Explorer Folder Shortcut Via Shell](pr-6471/rules/windows/process_creation/proc_creation_win_explorer_folder_shortcut_via_shell_binary.kql) | update to existing rule | high |
+| [Remote File Download Via Findstr.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_findstr_download.kql) | update to existing rule | medium |
+| [Findstr GPP Passwords](pr-6471/rules/windows/process_creation/proc_creation_win_findstr_gpp_passwords.kql) | update to existing rule | high |
+| [LSASS Process Reconnaissance Via Findstr.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_findstr_lsass.kql) | update to existing rule | high |
+| [Permission Misconfiguration Reconnaissance Via Findstr.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_findstr_recon_everyone.kql) | update to existing rule | medium |
+| [Recon Command Output Piped To Findstr.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_findstr_recon_pipe_output.kql) | update to existing rule | medium |
+| [Security Tools Keyword Lookup Via Findstr.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_findstr_security_keyword_lookup.kql) | update to existing rule | medium |
+| [Sysmon Discovery Via Default Driver Altitude Using Findstr.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_findstr_sysmon_discovery_via_default_altitude.kql) | update to existing rule | high |
+| [Finger.EXE Execution](pr-6471/rules/windows/process_creation/proc_creation_win_finger_execution.kql) | update to existing rule | high |
+| [Potentially Suspicious NTFS Symlink Behavior Modification](pr-6471/rules/windows/process_creation/proc_creation_win_fsutil_symlinkevaluation.kql) | update to existing rule | medium |
+| [Fsutil Suspicious Invocation](pr-6471/rules/windows/process_creation/proc_creation_win_fsutil_usage.kql) | update to existing rule | high |
+| [Github Self-Hosted Runner Execution](pr-6471/rules/windows/process_creation/proc_creation_win_github_self_hosted_runner.kql) | update to existing rule | medium |
+| [Gpresult Display Group Policy Information](pr-6471/rules/windows/process_creation/proc_creation_win_gpresult_execution.kql) | update to existing rule | medium |
+| [HackTool - Bloodhound/Sharphound Execution](pr-6471/rules/windows/process_creation/proc_creation_win_hktl_bloodhound_sharphound.kql) | update to existing rule | high |
+| [HackTool - CrackMapExec Execution Patterns](pr-6471/rules/windows/process_creation/proc_creation_win_hktl_crackmapexec_execution_patterns.kql) | update to existing rule | high |
+| [HackTool - Hashcat Password Cracker Execution](pr-6471/rules/windows/process_creation/proc_creation_win_hktl_hashcat.kql) | update to existing rule | high |
+| [HackTool - Mimikatz Execution](pr-6471/rules/windows/process_creation/proc_creation_win_hktl_mimikatz_command_line.kql) | update to existing rule | high |
+| [HackTool - NetExec Execution](pr-6471/rules/windows/process_creation/proc_creation_win_hktl_netexec.kql) | update to existing rule | high |
+| [HackTool - SharpView Execution](pr-6471/rules/windows/process_creation/proc_creation_win_hktl_sharpview.kql) | update to existing rule | high |
+| [HackTool - SOAPHound Execution](pr-6471/rules/windows/process_creation/proc_creation_win_hktl_soaphound_execution.kql) | update to existing rule | high |
+| [HackTool - WinPwn Execution](pr-6471/rules/windows/process_creation/proc_creation_win_hktl_winpwn.kql) | update to existing rule | high |
+| [HackTool - XORDump Execution](pr-6471/rules/windows/process_creation/proc_creation_win_hktl_xordump.kql) | update to existing rule | high |
+| [Hypervisor-protected Code Integrity (HVCI) Related Registry Tampering Via CommandLine](pr-6471/rules/windows/process_creation/proc_creation_win_hvci_registry_tampering.kql) | update to existing rule | high |
+| [InfDefaultInstall.exe .inf Execution](pr-6471/rules/windows/process_creation/proc_creation_win_infdefaultinstall_execute_sct_scripts.kql) | update to existing rule | medium |
+| [Suspicious Execution of InstallUtil Without Log](pr-6471/rules/windows/process_creation/proc_creation_win_instalutil_no_log_execution.kql) | update to existing rule | medium |
+| [Mavinject Inject DLL Into Running Process](pr-6471/rules/windows/process_creation/proc_creation_win_lolbin_mavinject_process_injection.kql) | update to existing rule | high |
+| [PrintBrm ZIP Creation of Extraction](pr-6471/rules/windows/process_creation/proc_creation_win_lolbin_printbrm.kql) | update to existing rule | high |
+| [Pubprn.vbs Proxy Execution](pr-6471/rules/windows/process_creation/proc_creation_win_lolbin_pubprn.kql) | update to existing rule | medium |
+| [Replace.exe Usage](pr-6471/rules/windows/process_creation/proc_creation_win_lolbin_replace.kql) | update to existing rule | medium |
+| [SyncAppvPublishingServer VBS Execute Arbitrary PowerShell Code](pr-6471/rules/windows/process_creation/proc_creation_win_lolbin_syncappvpublishingserver_vbs_execute_psh.kql) | update to existing rule | medium |
+| [Remotely Hosted HTA File Executed Via Mshta.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_mshta_http.kql) | update to existing rule | high |
+| [Suspicious JavaScript Execution Via Mshta.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_mshta_javascript.kql) | update to existing rule | high |
+| [DllUnregisterServer Function Call Via Msiexec.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_msiexec_dll.kql) | update to existing rule | medium |
+| [Suspicious MsiExec Embedding Parent](pr-6471/rules/windows/process_creation/proc_creation_win_msiexec_embedding.kql) | update to existing rule | medium |
+| [Suspicious Msiexec Execute Arbitrary DLL](pr-6471/rules/windows/process_creation/proc_creation_win_msiexec_execute_dll.kql) | update to existing rule | medium |
+| [Msiexec Quiet Installation](pr-6471/rules/windows/process_creation/proc_creation_win_msiexec_install_quiet.kql) | update to existing rule | medium |
+| [MsiExec Web Install](pr-6471/rules/windows/process_creation/proc_creation_win_msiexec_web_install.kql) | update to existing rule | medium |
+| [Suspicious Group And Account Reconnaissance Activity Using Net.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_net_groups_and_accounts_recon.kql) | update to existing rule | medium |
+| [Suspicious Manipulation Of Default Accounts Via Net.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_net_user_default_accounts_manipulation.kql) | update to existing rule | high |
+| [Firewall Rule Deleted Via Netsh.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_netsh_fw_delete_rule.kql) | update to existing rule | medium |
+| [New Agent Skills Installation Attempt Via Node.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_node_new_agent_skills_installed.kql) | update to existing rule | medium |
+| [Network Reconnaissance Activity](pr-6471/rules/windows/process_creation/proc_creation_win_nslookup_domain_discovery.kql) | update to existing rule | high |
+| [PktMon.EXE Execution](pr-6471/rules/windows/process_creation/proc_creation_win_pktmon_execution.kql) | update to existing rule | medium |
+| [New User Account Creation Attempt Via ADSI in CommandLine](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_adsi_create_user.kql) | update to existing rule | medium |
+| [Suspicious Encoded PowerShell Command Line](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_base64_encoded_cmd.kql) | update to existing rule | high |
+| [Suspicious PowerShell Encoded Command Patterns](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_base64_encoded_cmd_patterns.kql) | update to existing rule | high |
+| [PowerShell Base64 Encoded Invoke Keyword](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_base64_invoke.kql) | update to existing rule | high |
+| [PowerShell Dynamic Module Invocation Via ExportedCommands Array Index](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_cmdlet_invocation_via_exported_commands_array_index.kql) | update to existing rule | high |
+| [ConvertTo-SecureString Cmdlet Usage Via CommandLine](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_cmdline_convertto_securestring.kql) | update to existing rule | medium |
+| [Potential PowerShell Command Line Obfuscation](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_cmdline_special_characters.kql) | update to existing rule | high |
+| [Potential DLL File Download Via PowerShell Invoke-WebRequest](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_download_dll.kql) | update to existing rule | medium |
+| [PowerShell Download and Execution Cradles](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_download_iex.kql) | update to existing rule | high |
+| [PowerShell Download Pattern](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_download_patterns.kql) | update to existing rule | medium |
+| [DSInternals Suspicious PowerShell Cmdlets](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_dsinternals_cmdlets.kql) | update to existing rule | high |
+| [Suspicious Execution of Powershell with Base64](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_encode.kql) | update to existing rule | medium |
+| [Powershell Inline Execution From A File](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_exec_data_file.kql) | update to existing rule | medium |
+| [Base64 Encoded PowerShell Command Detected](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_frombase64string.kql) | update to existing rule | high |
+| [PowerShell Get-Process LSASS](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_getprocess_lsass.kql) | update to existing rule | high |
+| [Suspicious PowerShell IEX Execution Patterns](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_iex_patterns.kql) | update to existing rule | high |
+| [Suspicious PowerShell Invocations - Specific - ProcessCreation](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_invocation_specific.kql) | update to existing rule | medium |
+| [Suspicious Invoke-WebRequest Execution](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_invoke_webrequest_download.kql) | update to existing rule | high |
+| [Malicious PowerShell Commandlets - ProcessCreation](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_malicious_cmdlets.kql) | update to existing rule | high |
+| [Potential PowerShell Obfuscation Via WCHAR/CHAR](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_obfuscation_via_utf8.kql) | update to existing rule | high |
+| [RemoteFXvGPUDisablement Abuse Via AtomicTestHarnesses](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_remotefxvgpudisablement_abuse.kql) | update to existing rule | high |
+| [Run PowerShell Script from ADS](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_run_script_from_ads.kql) | update to existing rule | high |
+| [PowerShell SAM Copy](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_sam_access.kql) | update to existing rule | high |
+| [Potentially Suspicious Powershell Script Execution From Temp Folder](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_script_exec_from_temp_folder.kql) | update to existing rule | medium |
+| [Change PowerShell Policies to an Insecure Level](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_set_policies_to_unsecure_level.kql) | update to existing rule | medium |
+| [Suspicious PowerShell Download and Execute Pattern](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_susp_download_patterns.kql) | update to existing rule | high |
+| [Suspicious PowerShell Parameter Substring](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_susp_parameter_variation.kql) | update to existing rule | high |
+| [Powershell Token Obfuscation - Process Creation](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_token_obfuscation.kql) | update to existing rule | high |
+| [Folder Compress To Potentially Suspicious Output Via Compress-Archive Cmdlet](pr-6471/rules/windows/process_creation/proc_creation_win_powershell_zip_compress.kql) | update to existing rule | medium |
+| [Sensitive File Dump Via Print.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_print_dump_sensitive_files.kql) | update to existing rule | high |
+| [Abusing Print Executable](pr-6471/rules/windows/process_creation/proc_creation_win_print_remote_file_copy.kql) | update to existing rule | medium |
+| [PUA - Suspicious ActiveDirectory Enumeration Via AdFind.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_pua_adfind_enumeration.kql) | update to existing rule | high |
+| [PUA - AdFind Suspicious Execution](pr-6471/rules/windows/process_creation/proc_creation_win_pua_adfind_susp_usage.kql) | update to existing rule | high |
+| [PUA - Advanced IP Scanner Execution](pr-6471/rules/windows/process_creation/proc_creation_win_pua_advanced_ip_scanner.kql) | update to existing rule | medium |
+| [PUA - Advanced Port Scanner Execution](pr-6471/rules/windows/process_creation/proc_creation_win_pua_advanced_port_scanner.kql) | update to existing rule | medium |
+| [PUA - AdvancedRun Execution](pr-6471/rules/windows/process_creation/proc_creation_win_pua_advancedrun.kql) | update to existing rule | medium |
+| [PUA - AdvancedRun Suspicious Execution](pr-6471/rules/windows/process_creation/proc_creation_win_pua_advancedrun_priv_user.kql) | update to existing rule | high |
+| [PUA - Kernel Driver Utility (KDU) Execution](pr-6471/rules/windows/process_creation/proc_creation_win_pua_kdu_driver_tool.kql) | update to existing rule | high |
+| [PUA - Memory Dump Mount Via MemProcFS](pr-6471/rules/windows/process_creation/proc_creation_win_pua_memprocfs.kql) | update to existing rule | high |
+| [PUA - Nimgrab Execution](pr-6471/rules/windows/process_creation/proc_creation_win_pua_nimgrab.kql) | update to existing rule | high |
+| [PUA - TruffleHog Execution](pr-6471/rules/windows/process_creation/proc_creation_win_pua_trufflehog.kql) | update to existing rule | medium |
+| [Python One-Liners with Base64 Decoding](pr-6471/rules/windows/process_creation/proc_creation_win_python_base64_encoded_execution.kql) | update to existing rule | high |
+| [Python Inline Command Execution](pr-6471/rules/windows/process_creation/proc_creation_win_python_inline_command_execution.kql) | update to existing rule | medium |
+| [Potential Persistence Attempt Via Run Keys Using Reg.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_reg_add_run_key.kql) | update to existing rule | medium |
+| [Add SafeBoot Keys Via Reg Utility](pr-6471/rules/windows/process_creation/proc_creation_win_reg_add_safeboot.kql) | update to existing rule | high |
+| [Suspicious Reg Add BitLocker](pr-6471/rules/windows/process_creation/proc_creation_win_reg_bitlocker.kql) | update to existing rule | high |
+| [Dumping of Sensitive Hives Via Reg.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_reg_dumping_sensitive_hives.kql) | update to existing rule | high |
+| [Registry Tampering Of Internal Tools Settings](pr-6471/rules/windows/process_creation/proc_creation_win_reg_internal_tools_setting_tampering.kql) | update to existing rule | medium |
+| [RestrictedAdminMode Registry Value Tampering - ProcCreation](pr-6471/rules/windows/process_creation/proc_creation_win_reg_lsa_disable_restricted_admin.kql) | update to existing rule | high |
+| [Modify Group Policy Settings](pr-6471/rules/windows/process_creation/proc_creation_win_reg_modify_group_policy_settings.kql) | update to existing rule | medium |
+| [Potential Tampering With RDP Related Registry Keys Via Reg.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_reg_rdp_keys_tamper.kql) | update to existing rule | high |
+| [Reg Add Suspicious Paths](pr-6471/rules/windows/process_creation/proc_creation_win_reg_susp_paths.kql) | update to existing rule | high |
+| [System Language Discovery via Reg.Exe](pr-6471/rules/windows/process_creation/proc_creation_win_reg_system_language_discovery.kql) | update to existing rule | medium |
+| [System Restore Registry Modification via CommandLine](pr-6471/rules/windows/process_creation/proc_creation_win_reg_system_restore_modification.kql) | update to existing rule | high |
+| [Potential Persistence Via Logon Scripts - CommandLine](pr-6471/rules/windows/process_creation/proc_creation_win_registry_logon_script.kql) | update to existing rule | high |
+| [Potential Credential Dumping Attempt Using New NetworkProvider - CLI](pr-6471/rules/windows/process_creation/proc_creation_win_registry_new_network_provider.kql) | update to existing rule | high |
+| [Hiding User Account Via SpecialAccounts Registry Key - CommandLine](pr-6471/rules/windows/process_creation/proc_creation_win_registry_special_accounts_hide_user.kql) | update to existing rule | medium |
+| [Regsvr32 DLL Execution With Suspicious File Extension](pr-6471/rules/windows/process_creation/proc_creation_win_regsvr32_susp_extensions.kql) | update to existing rule | high |
+| [Remote Access Tool - AnyDesk Execution](pr-6471/rules/windows/process_creation/proc_creation_win_remote_access_tools_anydesk.kql) | update to existing rule | medium |
+| [Remote Access Tool - GoToAssist Execution](pr-6471/rules/windows/process_creation/proc_creation_win_remote_access_tools_gotoopener.kql) | update to existing rule | medium |
+| [Remote Access Tool - LogMeIn Execution](pr-6471/rules/windows/process_creation/proc_creation_win_remote_access_tools_logmein.kql) | update to existing rule | medium |
+| [Potential Defense Evasion Via Binary Rename](pr-6471/rules/windows/process_creation/proc_creation_win_renamed_binary.kql) | update to existing rule | medium |
+| [Potential Defense Evasion Via Rename Of Highly Relevant Binaries](pr-6471/rules/windows/process_creation/proc_creation_win_renamed_binary_highly_relevant.kql) | update to existing rule | high |
+| [Renamed CreateDump Utility Execution](pr-6471/rules/windows/process_creation/proc_creation_win_renamed_createdump.kql) | update to existing rule | high |
+| [Renamed CURL.EXE Execution](pr-6471/rules/windows/process_creation/proc_creation_win_renamed_curl.kql) | update to existing rule | medium |
+| [Renamed FTP.EXE Execution](pr-6471/rules/windows/process_creation/proc_creation_win_renamed_ftp.kql) | update to existing rule | medium |
+| [Renamed Mavinject.EXE Execution](pr-6471/rules/windows/process_creation/proc_creation_win_renamed_mavinject.kql) | update to existing rule | high |
+| [Renamed Msdt.EXE Execution](pr-6471/rules/windows/process_creation/proc_creation_win_renamed_msdt.kql) | update to existing rule | high |
+| [Renamed Schtasks Execution](pr-6471/rules/windows/process_creation/proc_creation_win_renamed_schtasks_execution.kql) | update to existing rule | high |
+| [Suspicious Key Manager Access](pr-6471/rules/windows/process_creation/proc_creation_win_rundll32_keymgr.kql) | update to existing rule | high |
+| [Mshtml.DLL RunHTMLApplication Suspicious Usage](pr-6471/rules/windows/process_creation/proc_creation_win_rundll32_mshtml_runhtmlapplication.kql) | update to existing rule | high |
+| [Process Memory Dump Via Comsvcs.DLL](pr-6471/rules/windows/process_creation/proc_creation_win_rundll32_process_dump_via_comsvcs.kql) | update to existing rule | high |
+| [Potentially Suspicious Rundll32 Activity](pr-6471/rules/windows/process_creation/proc_creation_win_rundll32_susp_activity.kql) | update to existing rule | medium |
+| [Rundll32 UNC Path Execution](pr-6471/rules/windows/process_creation/proc_creation_win_rundll32_unc_path.kql) | update to existing rule | high |
+| [Rundll32 Execution With Uncommon DLL Extension](pr-6471/rules/windows/process_creation/proc_creation_win_rundll32_uncommon_dll_extension.kql) | update to existing rule | medium |
+| [Allow Service Access Using Security Descriptor Tampering Via Sc.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_sc_sdset_allow_service_changes.kql) | update to existing rule | high |
+| [Service Security Descriptor Tampering Via Sc.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_sc_sdset_modification.kql) | update to existing rule | medium |
+| [Delete Important Scheduled Task](pr-6471/rules/windows/process_creation/proc_creation_win_schtasks_delete.kql) | update to existing rule | high |
+| [Disable Important Scheduled Task](pr-6471/rules/windows/process_creation/proc_creation_win_schtasks_disable.kql) | update to existing rule | high |
+| [Scheduled Task Executing Encoded Payload from Registry](pr-6471/rules/windows/process_creation/proc_creation_win_schtasks_reg_loader_encoded.kql) | update to existing rule | high |
+| [Suspicious Schtasks Schedule Types](pr-6471/rules/windows/process_creation/proc_creation_win_schtasks_schedule_type.kql) | update to existing rule | high |
+| [Suspicious Command Patterns In Scheduled Task Creation](pr-6471/rules/windows/process_creation/proc_creation_win_schtasks_susp_pattern.kql) | update to existing rule | high |
+| [Schtasks Creation Or Modification With SYSTEM Privileges](pr-6471/rules/windows/process_creation/proc_creation_win_schtasks_system.kql) | update to existing rule | high |
+| [Potential Shim Database Persistence via Sdbinst.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_sdbinst_shim_persistence.kql) | update to existing rule | medium |
+| [Sdclt Child Processes](pr-6471/rules/windows/process_creation/proc_creation_win_sdclt_child_process.kql) | update to existing rule | medium |
+| [Indirect Command Execution via SFTP ProxyCommand](pr-6471/rules/windows/process_creation/proc_creation_win_sftp_proxy_command_execution.kql) | update to existing rule | medium |
+| [Abused Debug Privilege by Arbitrary Parent Processes](pr-6471/rules/windows/process_creation/proc_creation_win_susp_abusing_debug_privilege.kql) | update to existing rule | high |
+| [Execute From Alternate Data Streams](pr-6471/rules/windows/process_creation/proc_creation_win_susp_alternate_data_streams.kql) | update to existing rule | medium |
+| [Automated Collection Command Prompt](pr-6471/rules/windows/process_creation/proc_creation_win_susp_automated_collection.kql) | update to existing rule | medium |
+| [LOL-Binary Copied From System Directory](pr-6471/rules/windows/process_creation/proc_creation_win_susp_copy_system_dir_lolbin.kql) | update to existing rule | high |
+| [Potential Data Exfiltration Activity Via CommandLine Tools](pr-6471/rules/windows/process_creation/proc_creation_win_susp_data_exfiltration_via_cli.kql) | update to existing rule | high |
+| [Suspicious Double Extension File Execution](pr-6471/rules/windows/process_creation/proc_creation_win_susp_double_extension.kql) | update to existing rule | high |
+| [Potentially Suspicious EventLog Recon Activity Using Log Query Utilities](pr-6471/rules/windows/process_creation/proc_creation_win_susp_eventlog_content_recon.kql) | update to existing rule | medium |
+| [Suspicious Reconnaissance Activity Via GatherNetworkInfo.VBS](pr-6471/rules/windows/process_creation/proc_creation_win_susp_gather_network_info_execution.kql) | update to existing rule | high |
+| [Potential Hidden Directory Creation Via NTFS INDEX_ALLOCATION Stream - CLI](pr-6471/rules/windows/process_creation/proc_creation_win_susp_hidden_dir_index_allocation.kql) | update to existing rule | medium |
+| [Potential WinAPI Calls Via CommandLine](pr-6471/rules/windows/process_creation/proc_creation_win_susp_inline_win_api_access.kql) | update to existing rule | high |
+| [LSASS Dump Keyword In CommandLine](pr-6471/rules/windows/process_creation/proc_creation_win_susp_lsass_dmp_cli_keywords.kql) | update to existing rule | high |
+| [Suspicious Scan Loop Network](pr-6471/rules/windows/process_creation/proc_creation_win_susp_network_scan_loop.kql) | update to existing rule | medium |
+| [Suspicious Process Patterns NTDS.DIT Exfil](pr-6471/rules/windows/process_creation/proc_creation_win_susp_ntds.kql) | update to existing rule | high |
+| [Private Keys Reconnaissance Via CommandLine Tools](pr-6471/rules/windows/process_creation/proc_creation_win_susp_private_keys_recon.kql) | update to existing rule | medium |
+| [Suspicious Program Names](pr-6471/rules/windows/process_creation/proc_creation_win_susp_progname.kql) | update to existing rule | high |
+| [Recon Information for Export with Command Prompt](pr-6471/rules/windows/process_creation/proc_creation_win_susp_recon.kql) | update to existing rule | medium |
+| [Suspicious Redirection to Local Admin Share](pr-6471/rules/windows/process_creation/proc_creation_win_susp_redirect_local_admin_share.kql) | update to existing rule | high |
+| [Potential Defense Evasion Via Right-to-Left Override](pr-6471/rules/windows/process_creation/proc_creation_win_susp_right_to_left_override.kql) | update to existing rule | high |
+| [Script Interpreter Execution From Suspicious Folder](pr-6471/rules/windows/process_creation/proc_creation_win_susp_script_exec_from_env_folder.kql) | update to existing rule | high |
+| [Script Interpreter Spawning Credential Scanner - Windows](pr-6471/rules/windows/process_creation/proc_creation_win_susp_script_interpretor_spawn_credential_scanner.kql) | update to existing rule | high |
+| [Sensitive File Access Via Volume Shadow Copy Backup](pr-6471/rules/windows/process_creation/proc_creation_win_susp_sensitive_file_access_shadowcopy.kql) | update to existing rule | high |
+| [Suspicious New Service Creation](pr-6471/rules/windows/process_creation/proc_creation_win_susp_service_creation.kql) | update to existing rule | high |
+| [Shadow Copies Creation Using Operating Systems Utilities](pr-6471/rules/windows/process_creation/proc_creation_win_susp_shadow_copies_creation.kql) | update to existing rule | medium |
+| [System File Execution Location Anomaly](pr-6471/rules/windows/process_creation/proc_creation_win_susp_system_exe_anomaly.kql) | update to existing rule | high |
+| [Usage Of Web Request Commands And Cmdlets](pr-6471/rules/windows/process_creation/proc_creation_win_susp_web_request_cmd_and_cmdlets.kql) | update to existing rule | medium |
+| [Suspicious Process Masquerading As SvcHost.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_svchost_masqueraded_execution.kql) | update to existing rule | high |
+| [Uncommon Svchost Command Line Parameter](pr-6471/rules/windows/process_creation/proc_creation_win_svchost_uncommon_command_line_flags.kql) | update to existing rule | high |
+| [Procdump Execution](pr-6471/rules/windows/process_creation/proc_creation_win_sysinternals_procdump.kql) | update to existing rule | medium |
+| [Potential LSASS Process Dump Via Procdump](pr-6471/rules/windows/process_creation/proc_creation_win_sysinternals_procdump_lsass.kql) | update to existing rule | high |
+| [Psexec Execution](pr-6471/rules/windows/process_creation/proc_creation_win_sysinternals_psexec_execution.kql) | update to existing rule | medium |
+| [PsExec Service Child Process Execution as LOCAL SYSTEM](pr-6471/rules/windows/process_creation/proc_creation_win_sysinternals_psexesvc_as_system.kql) | update to existing rule | high |
+| [Windows Defender Disabled Via SystemSettingsAdminFlows.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_systemsettingsadminflows_defender_disable.kql) | update to existing rule | high |
+| [Suspicious Recursive Takeown](pr-6471/rules/windows/process_creation/proc_creation_win_takeown_recursive_own.kql) | update to existing rule | medium |
+| [User Shell Folders Registry Modification via CommandLine](pr-6471/rules/windows/process_creation/proc_creation_win_user_shell_folders_registry_modification.kql) | update to existing rule | high |
+| [Vulnerable Driver Blocklist Registry Tampering Via CommandLine](pr-6471/rules/windows/process_creation/proc_creation_win_vulnerable_driver_blocklist_registry_tampering.kql) | update to existing rule | high |
+| [All Backups Deleted Via Wbadmin.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_wbadmin_delete_all_backups.kql) | update to existing rule | high |
+| [PPL Tampering Via WerFaultSecure](pr-6471/rules/windows/process_creation/proc_creation_win_werfaultsecure_abuse.kql) | update to existing rule | high |
+| [Security Privileges Enumeration Via Whoami.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_whoami_priv_discovery.kql) | update to existing rule | high |
+| [WinRAR Execution in Non-Standard Folder](pr-6471/rules/windows/process_creation/proc_creation_win_winrar_uncommon_folder_execution.kql) | update to existing rule | medium |
+| [Potential Lateral Movement via Windows Remote Shell](pr-6471/rules/windows/process_creation/proc_creation_win_winrshost_command_execution.kql) | update to existing rule | medium |
+| [Potential Windows Defender Tampering Via Wmic.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_wmic_namespace_defender.kql) | update to existing rule | high |
+| [Process Creation Attempt via Wmic.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_wmic_process_creation.kql) | update to existing rule | medium |
+| [Computer System Reconnaissance Via Wmic.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_wmic_recon_computersystem.kql) | update to existing rule | medium |
+| [Hardware Model Reconnaissance Via Wmic.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_wmic_recon_csproduct.kql) | update to existing rule | medium |
+| [Windows Hotfix Updates Reconnaissance Via Wmic.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_wmic_recon_hotfix.kql) | update to existing rule | medium |
+| [Potential Process Reconnaissance via Wmic.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_wmic_recon_process.kql) | update to existing rule | medium |
+| [Potential Product Reconnaissance Via Wmic.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_wmic_recon_product.kql) | update to existing rule | medium |
+| [Potential Product Class Reconnaissance Via Wmic.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_wmic_recon_product_class.kql) | update to existing rule | medium |
+| [Service Reconnaissance Via Wmic.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_wmic_recon_service.kql) | update to existing rule | medium |
+| [Uncommon System Information Discovery Via Wmic.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_wmic_recon_system_info_uncommon.kql) | update to existing rule | medium |
+| [Potential Unquoted Service Path Reconnaissance Via Wmic.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_wmic_recon_unquoted_service_search.kql) | update to existing rule | medium |
+| [System Disk And Volume Reconnaissance Via Wmic.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_wmic_recon_volume.kql) | update to existing rule | medium |
+| [WMIC Remote Command Execution](pr-6471/rules/windows/process_creation/proc_creation_win_wmic_remote_execution.kql) | update to existing rule | medium |
+| [Service Started/Stopped Via Wmic.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_wmic_service_manipulation.kql) | update to existing rule | medium |
+| [Service Startup Type Change Via Wmic.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_wmic_service_startup_change.kql) | update to existing rule | medium |
+| [Registry Manipulation via WMI Stdregprov](pr-6471/rules/windows/process_creation/proc_creation_win_wmic_stdregprov_reg_modification.kql) | update to existing rule | medium |
+| [Suspicious Process Created Via Wmic.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_wmic_susp_process_creation.kql) | update to existing rule | high |
+| [Application Termination Attempt via Wmic.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_wmic_terminate_application.kql) | update to existing rule | medium |
+| [Application Removed Via Wmic.EXE](pr-6471/rules/windows/process_creation/proc_creation_win_wmic_uninstall_application.kql) | update to existing rule | medium |
+| [Potential Tampering With Security Products Via WMIC](pr-6471/rules/windows/process_creation/proc_creation_win_wmic_uninstall_security_products.kql) | update to existing rule | high |
+| [Cscript/Wscript Uncommon Script Extension Execution](pr-6471/rules/windows/process_creation/proc_creation_win_wscript_cscript_uncommon_extension_exec.kql) | update to existing rule | high |
+| [Suspicious WSL Binary Hijack via Proxy Execution](pr-6471/rules/windows/process_creation/proc_creation_win_wsl_binary_hijack_execution.kql) | update to existing rule | high |
+| [Suspicious WSL InstallLocation Registry Key Modification Via CommandLine](pr-6471/rules/windows/process_creation/proc_creation_win_wsl_installlocation_modification_via_cmdline.kql) | update to existing rule | high |
+| [Suspicious WSL Binary Masquerading](pr-6471/rules/windows/process_creation/proc_creation_win_wsl_masquerading.kql) | update to existing rule | high |
+| [Windows Credential Guard Related Registry Value Deleted - Registry](pr-6471/rules/windows/registry/registry_delete/registry_delete_disable_credential_guard.kql) | update to existing rule | high |
+| [Removal Of AMSI Provider Registry Keys](pr-6471/rules/windows/registry/registry_delete/registry_delete_removal_amsi_registry_key.kql) | update to existing rule | high |
+| [RunMRU Registry Key Deletion - Registry](pr-6471/rules/windows/registry/registry_delete/registry_delete_runmru.kql) | update to existing rule | high |
+| [Removal Of Index Value to Hide Schedule Task - Registry](pr-6471/rules/windows/registry/registry_delete/registry_delete_schtasks_hide_task_via_index_value_removal.kql) | update to existing rule | medium |
+| [Removal Of SD Value to Hide Schedule Task - Registry](pr-6471/rules/windows/registry/registry_delete/registry_delete_schtasks_hide_task_via_sd_value_removal.kql) | update to existing rule | medium |
+| [Creation of a Local Hidden User Account by Registry](pr-6471/rules/windows/registry/registry_event/registry_event_add_local_hidden_user.kql) | update to existing rule | high |
+| [Registry Persistence via Service in Safe Mode](pr-6471/rules/windows/registry/registry_set/registry_set_add_load_service_in_safe_mode.kql) | update to existing rule | high |
+| [Add Port Monitor Persistence in Registry](pr-6471/rules/windows/registry/registry_set/registry_set_add_port_monitor.kql) | update to existing rule | medium |
+| [Allow Exceptions in Microsoft Defender Firewall via Registry](pr-6471/rules/windows/registry/registry_set/registry_set_allow_defender_firewall_exceptions.kql) | update to existing rule | medium |
+| [Allow RDP Remote Assistance Feature](pr-6471/rules/windows/registry/registry_set/registry_set_allow_rdp_remote_assistance_feature.kql) | update to existing rule | medium |
+| [AMSI Disabled via Registry Modification](pr-6471/rules/windows/registry/registry_set/registry_set_amsi_disable.kql) | update to existing rule | high |
+| [CurrentControlSet Autorun Keys Modification](pr-6471/rules/windows/registry/registry_set/registry_set_asep_reg_keys_modification_currentcontrolset.kql) | update to existing rule | medium |
+| [CurrentVersion NT Autorun Keys Modification](pr-6471/rules/windows/registry/registry_set/registry_set_asep_reg_keys_modification_currentversion_nt.kql) | update to existing rule | medium |
+| [Wow6432Node Windows NT CurrentVersion Autorun Keys Modification](pr-6471/rules/windows/registry/registry_set/registry_set_asep_reg_keys_modification_wow6432node_currentversion.kql) | update to existing rule | medium |
+| [Bypass UAC Using DelegateExecute](pr-6471/rules/windows/registry/registry_set/registry_set_bypass_uac_using_delegateexecute.kql) | update to existing rule | high |
+| [Bypass UAC Using Event Viewer](pr-6471/rules/windows/registry/registry_set/registry_set_bypass_uac_using_eventviewer.kql) | update to existing rule | high |
+| [Bypass UAC Using SilentCleanup Task](pr-6471/rules/windows/registry/registry_set/registry_set_bypass_uac_using_silentcleanup_task.kql) | update to existing rule | high |
+| [Default RDP Port Changed to Non Standard Port](pr-6471/rules/windows/registry/registry_set/registry_set_change_rdp_port.kql) | update to existing rule | high |
+| [IE Change Domain Zone](pr-6471/rules/windows/registry/registry_set/registry_set_change_security_zones.kql) | update to existing rule | medium |
+| [Service Binary in Suspicious Folder](pr-6471/rules/windows/registry/registry_set/registry_set_creation_service_susp_folder.kql) | update to existing rule | high |
+| [Windows Credential Guard Disabled - Registry](pr-6471/rules/windows/registry/registry_set/registry_set_credential_guard_disabled.kql) | update to existing rule | high |
+| [Add Authorized Applications to Microsoft Defender Firewall via Registry](pr-6471/rules/windows/registry/registry_set/registry_set_defender_firewall_add_exception.kql) | update to existing rule | medium |
+| [Windows Hypervisor Enforced Code Integrity Disabled](pr-6471/rules/windows/registry/registry_set/registry_set_deviceguard_hypervisorenforcedcodeintegrity_disabled.kql) | update to existing rule | high |
+| [Disable Administrative Share Creation at Startup](pr-6471/rules/windows/registry/registry_set/registry_set_disable_administrative_share.kql) | update to existing rule | medium |
+| [Potential AutoLogger Sessions Tampering](pr-6471/rules/windows/registry/registry_set/registry_set_disable_autologger_sessions.kql) | update to existing rule | high |
+| [Disable Microsoft Defender Firewall via Registry](pr-6471/rules/windows/registry/registry_set/registry_set_disable_defender_firewall.kql) | update to existing rule | medium |
+| [Disable Internal Tools or Feature in Registry](pr-6471/rules/windows/registry/registry_set/registry_set_disable_function_user.kql) | update to existing rule | medium |
+| [Disable Windows Security Center Notifications](pr-6471/rules/windows/registry/registry_set/registry_set_disable_security_center_notifications.kql) | update to existing rule | medium |
+| [Registry Disable System Restore](pr-6471/rules/windows/registry/registry_set/registry_set_disable_system_restore.kql) | update to existing rule | high |
+| [New Root or CA or AuthRoot Certificate to Store](pr-6471/rules/windows/registry/registry_set/registry_set_install_root_or_ca_certificat.kql) | update to existing rule | medium |
+| [Potential Ransomware Activity Using LegalNotice Message](pr-6471/rules/windows/registry/registry_set/registry_set_legalnotice_susp_message.kql) | update to existing rule | high |
+| [Potential Persistence Via New AMSI Providers - Registry](pr-6471/rules/windows/registry/registry_set/registry_set_persistence_amsi_providers.kql) | update to existing rule | medium |
+| [Potential Persistence Via AutodialDLL](pr-6471/rules/windows/registry/registry_set/registry_set_persistence_autodial_dll.kql) | update to existing rule | high |
+| [Potential COM Object Hijacking Via TreatAs Subkey - Registry](pr-6471/rules/windows/registry/registry_set/registry_set_persistence_com_key_linking.kql) | update to existing rule | medium |
+| [Potential Persistence Via GlobalFlags](pr-6471/rules/windows/registry/registry_set/registry_set_persistence_globalflags.kql) | update to existing rule | high |
+| [Potential Persistence Via Logon Scripts - Registry](pr-6471/rules/windows/registry/registry_set/registry_set_persistence_logon_scripts_userinitmprlogonscript.kql) | update to existing rule | medium |
+| [PowerShell Logging Disabled Via Registry Key Tampering](pr-6471/rules/windows/registry/registry_set/registry_set_powershell_logging_disabled.kql) | update to existing rule | high |
+| [Suspicious Execution Of Renamed Sysinternals Tools - Registry](pr-6471/rules/windows/registry/registry_set/registry_set_pua_sysinternals_renamed_execution_via_eula.kql) | update to existing rule | high |
+| [PUA - Sysinternals Tools Execution - Registry](pr-6471/rules/windows/registry/registry_set/registry_set_pua_sysinternals_susp_execution_via_eula.kql) | update to existing rule | medium |
+| [Hiding User Account Via SpecialAccounts Registry Key](pr-6471/rules/windows/registry/registry_set/registry_set_special_accounts.kql) | update to existing rule | high |
+| [New RUN Key Pointing to Suspicious Folder](pr-6471/rules/windows/registry/registry_set/registry_set_susp_run_key_img_folder.kql) | update to existing rule | high |
+| [Modify User Shell Folders Startup Value](pr-6471/rules/windows/registry/registry_set/registry_set_susp_user_shell_folders.kql) | update to existing rule | high |
+| [Suspicious Environment Variable Has Been Registered](pr-6471/rules/windows/registry/registry_set/registry_set_suspicious_env_variables.kql) | update to existing rule | high |
+| [RDP Sensitive Settings Changed to Zero](pr-6471/rules/windows/registry/registry_set/registry_set_terminal_server_suspicious.kql) | update to existing rule | medium |
+| [New TimeProviders Registered With Uncommon DLL Name](pr-6471/rules/windows/registry/registry_set/registry_set_timeproviders_dllname.kql) | update to existing rule | high |
+| [Windows Vulnerable Driver Blocklist Disabled](pr-6471/rules/windows/registry/registry_set/registry_set_vulnerable_driver_blocklist_disable.kql) | update to existing rule | high |
+| [Disable Windows Defender Functionalities Via Registry Keys](pr-6471/rules/windows/registry/registry_set/registry_set_windows_defender_tamper.kql) | update to existing rule | high |
+| [Potential WSL InstallLocation Registry Key Modification](pr-6471/rules/windows/registry/registry_set/registry_set_wsl_installlocation_registry_key_modification.kql) | update to existing rule | medium |
 
 ## [#6470](https://github.com/SigmaHQ/sigma/pull/6470) fix: HackTool - CrackMapExec File Indicators - anchor output-file regexes to the Temp root
 
@@ -1200,29 +1600,4 @@ Rebuilt 2026-12-12 22:20 UTC from 300 open pull requests. When a pull request is
 | [Atomic MacOS Stealer - LaunchDaemon Installed With Piped Password](pr-6209/rules-emerging-threats/2025/Malware/Atomic-MacOS-Stealer/proc_creation_macos_malware_amos_launchdaemon_install.kql) | new rule | high |
 | [Atomic MacOS Stealer - Cryptocurrency Wallet Application Replaced](pr-6209/rules-emerging-threats/2025/Malware/Atomic-MacOS-Stealer/proc_creation_macos_malware_amos_wallet_app_replacement.kql) | new rule | high |
 | [Launch Agent/Daemon Execution Via Launchctl](pr-6209/rules/macos/process_creation/proc_creation_macos_launchctl_execution.kql) | update to existing rule | medium |
-
-## [#6205](https://github.com/SigmaHQ/sigma/pull/6205) macOS: cover `xattr -c` in the Gatekeeper bypass rule, add ClickFix stage-3 dropper
-
-| Rule | Change | Level |
-|---|---|---|
-| [macOS ClickFix Stage-3 Dropper Sequence](pr-6205/rules-emerging-threats/2026/Malware/ClickFix-macOS/proc_creation_macos_malware_clickfix_stage3_dropper.kql) | new rule | high |
-
-## [#6201](https://github.com/SigmaHQ/sigma/pull/6201) Add rule: Sudo GTFOBins Shell Escape Privilege Escalation - Linux
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potential Privilege Escalation Via Sudo GTFOBins Shell Escape - Linux](pr-6201/rules/linux/process_creation/proc_creation_lnx_priv_esc_sudo_gtfobins_parent.kql) | new rule | high |
-
-## [#6200](https://github.com/SigmaHQ/sigma/pull/6200) Add ClickLock Stealer macOS Detection Rules
-
-| Rule | Change | Level |
-|---|---|---|
-| [ClickLock Stealer File Artifacts](pr-6200/rules-emerging-threats/2026/Malware/ClickLock-Stealer/file_event_macos_malware_clicklock_artifacts.kql) | new rule | high |
-| [ClickLock Stealer Chrome Safe Storage Key Access](pr-6200/rules-emerging-threats/2026/Malware/ClickLock-Stealer/proc_creation_macos_malware_clicklock_keychain_access.kql) | new rule | high |
-
-## [#6199](https://github.com/SigmaHQ/sigma/pull/6199) Add rule: HackTool - SharpSCCM Execution
-
-| Rule | Change | Level |
-|---|---|---|
-| [HackTool - SharpSCCM Execution](pr-6199/rules/windows/process_creation/proc_creation_win_hktl_sharpsccm.kql) | new rule | high |
 

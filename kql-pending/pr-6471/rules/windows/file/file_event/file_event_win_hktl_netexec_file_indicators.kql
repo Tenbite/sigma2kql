@@ -1,0 +1,31 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6471 Sigma Regression Testing Update
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6471
+// Pull request author: pH-T
+// Change: update to existing rule
+// Title: HackTool - NetExec File Indicators
+// Sigma ID: efc21479-9e83-41da-8cf1-122e06ba8db3
+// Status: experimental | Level: high
+// Author: Swachchhanda Shrawan Poudel (Nextron Systems)
+// Date: 2026-04-08 | Modified: -
+// ATT&CK: execution, lateral-movement, discovery, T1021.002, T1059.005
+// Description: Detects file creation events indicating NetExec (nxc.exe) execution on the local machine.
+//   NetExec is a PyInstaller-bundled binary that extracts its embedded data files to a
+//   "_MEI<random>" directory under the Temp folder upon execution. Files dropped under the "\nxc\"
+//   sub-directory of that extraction path are unique to NetExec and serve as reliable on-disk
+//   indicators of execution. NetExec (formerly CrackMapExec) is a widely used post-exploitation and
+//   lateral movement tool used for Active Directory enumeration, credential harvesting, and remote
+//   code execution.
+// False positives:
+//   - Unknown
+// References:
+//   - https://github.com/Pennyw0rth/NetExec
+//   - https://www.netexec.wiki/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/e1471b4ccaf27d27d168b6a3f3a2ba67952227aa/rules/windows/file/file_event/file_event_win_hktl_netexec_file_indicators.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceFileEvents
+| where InitiatingProcessFolderPath contains "\\nxc-windows-latest\\" or (FolderPath contains "\\Temp\\_MEI" and FolderPath contains "\\nxc\\data\\")

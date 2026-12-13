@@ -1,0 +1,24 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6471 Sigma Regression Testing Update
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6471
+// Pull request author: pH-T
+// Change: update to existing rule
+// Title: Potential NTLM Coercion Via Certutil.EXE
+// Sigma ID: 6c6d9280-e6d0-4b9d-80ac-254701b64916
+// Status: test | Level: high
+// Author: Nasreddine Bencherchali (Nextron Systems)
+// Date: 2022-09-01 | Modified: 2023-02-14
+// ATT&CK: stealth, T1218
+// Description: Detects possible NTLM coercion via certutil using the 'syncwithWU' flag
+// False positives:
+//   - Unknown
+// References:
+//   - https://github.com/LOLBAS-Project/LOLBAS/issues/243
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/e1471b4ccaf27d27d168b6a3f3a2ba67952227aa/rules/windows/process_creation/proc_creation_win_certutil_ntlm_coercion.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "\\certutil.exe" or ProcessVersionInfoOriginalFileName =~ "CertUtil.exe") and (ProcessCommandLine contains " -syncwithWU " and ProcessCommandLine contains " \\\\")

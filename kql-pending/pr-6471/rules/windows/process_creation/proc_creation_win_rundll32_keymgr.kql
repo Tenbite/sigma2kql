@@ -1,0 +1,24 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6471 Sigma Regression Testing Update
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6471
+// Pull request author: pH-T
+// Change: update to existing rule
+// Title: Suspicious Key Manager Access
+// Sigma ID: a4694263-59a8-4608-a3a0-6f8d3a51664c
+// Status: test | Level: high
+// Author: Florian Roth (Nextron Systems)
+// Date: 2022-04-21 | Modified: 2023-02-09
+// ATT&CK: credential-access, T1555.004
+// Description: Detects the invocation of the Stored User Names and Passwords dialogue (Key Manager)
+// False positives:
+//   - Administrative activity
+// References:
+//   - https://twitter.com/NinjaParanoid/status/1516442028963659777
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/e1471b4ccaf27d27d168b6a3f3a2ba67952227aa/rules/windows/process_creation/proc_creation_win_rundll32_keymgr.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "\\rundll32.exe" or ProcessVersionInfoOriginalFileName =~ "RUNDLL32.EXE") and (ProcessCommandLine contains "keymgr" and ProcessCommandLine contains "KRShowKeyMgr")

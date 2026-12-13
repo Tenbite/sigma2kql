@@ -1,0 +1,30 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6471 Sigma Regression Testing Update
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6471
+// Pull request author: pH-T
+// Change: update to existing rule
+// Title: Potential Persistence Via New AMSI Providers - Registry
+// Sigma ID: 33efc23c-6ea2-4503-8cfe-bdf82ce8f705
+// Status: test | Level: medium
+// Author: Nasreddine Bencherchali (Nextron Systems)
+// Date: 2022-07-21 | Modified: 2025-10-26
+// ATT&CK: persistence
+// Description: Detects when an attacker adds a new AMSI provider via the Windows Registry to bypass AMSI
+//   (Antimalware Scan Interface) protections. Attackers may add custom AMSI providers to persist on
+//   the system and evade detection by security software that relies on AMSI for scanning scripts and
+//   other content. This technique is often used in conjunction with fileless malware and script-
+//   based attacks to maintain persistence while avoiding detection.
+// False positives:
+//   - Legitimate security products adding their own AMSI providers. Filter these according to your environment.
+// References:
+//   - https://persistence-info.github.io/Data/amsi.html
+//   - https://github.com/gtworek/PSBits/blob/8d767892f3b17eefa4d0668f5d2df78e844f01d8/FakeAMSI/FakeAMSI.c
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/e1471b4ccaf27d27d168b6a3f3a2ba67952227aa/rules/windows/registry/registry_set/registry_set_persistence_amsi_providers.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 2 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where (RegistryKey matches regex @"(?i)\\SOFTWARE\\Microsoft\\AMSI\\Providers.*$" or RegistryKey matches regex @"(?i)\\SOFTWARE\\WOW6432Node\\Microsoft\\AMSI\\Providers.*$") and (not((((InitiatingProcessFolderPath in~ ("C:\\Program Files\\Avast Software\\Avast\\RegSvr.exe", "C:\\Program Files\\Avast Software\\Avast\\x86\\RegSvr.exe")) and RegistryKey contains "\\{FB904E4E-D2C7-4C8D-8492-B620BB9896B1}") or ((InitiatingProcessFolderPath in~ ("C:\\Program Files\\AVG\\Antivirus\\RegSvr.exe", "C:\\Program Files\\AVG\\Antivirus\\x86\\RegSvr.exe")) and RegistryKey contains "\\{FB904E4E-D2C7-4C8D-8492-B620BB9896B1}") or (InitiatingProcessFolderPath =~ "C:\\Program Files\\Avira\\Endpoint Protection SDK\\endpointprotection.exe" and RegistryKey contains "\\{00000001-3DCC-4B48-A82E-E2071FE58E05}"))))

@@ -1,0 +1,30 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6471 Sigma Regression Testing Update
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6471
+// Pull request author: pH-T
+// Change: update to existing rule
+// Title: Potentially Suspicious Image Load of Offreg.dll
+// Sigma ID: c9e5f013-4a6f-4d8c-9b0e-f7a4c3d26e95
+// Status: experimental | Level: medium
+// Author: Swachchhanda Shrawan Poudel (Nextron Systems)
+// Date: 2026-07-23 | Modified: -
+// ATT&CK: defense-impairment, persistence, T1112
+// Description: Detects potentially suspicious loading of the Offline Registry Library (offreg.dll). Offreg.dll
+//   enables direct read/write access to offline registry hives without invoking the Windows Registry
+//   API, bypassing its associated audit logging and telemetry. Attackers may abuse this to
+//   stealthily modify registry hives while evading detection mechanisms that rely on standard
+//   registry event logs.
+// False positives:
+//   - Third-party backup or forensic software that performs offline registry parsing
+//   - Windows deployment tools (DISM, ADK) run from non-standard paths
+// References:
+//   - https://learn.microsoft.com/en-us/windows/win32/devnotes/about-the-offline-registry-library
+//   - https://github.com/MSNightmare/LegacyHive
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/e1471b4ccaf27d27d168b6a3f3a2ba67952227aa/rules/windows/image_load/image_load_susp_offreg_dll_load.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceImageLoadEvents
+| where FolderPath endswith "\\offreg.dll" and (not(((InitiatingProcessFolderPath startswith "C:\\Windows\\System32\\" or InitiatingProcessFolderPath startswith "C:\\Windows\\SysWOW64\\" or InitiatingProcessFolderPath startswith "C:\\Windows\\WinSxS\\") or (InitiatingProcessFolderPath startswith "C:\\Program Files\\" or InitiatingProcessFolderPath startswith "C:\\Program Files (x86)\\") or (InitiatingProcessFolderPath startswith "C:\\Users\\" and InitiatingProcessFolderPath contains "\\AppData\\Local\\Programs\\") or (InitiatingProcessFolderPath startswith "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\" and InitiatingProcessFolderPath endswith "\\MsMpEng.exe"))))

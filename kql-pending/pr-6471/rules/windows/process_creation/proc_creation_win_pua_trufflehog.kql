@@ -1,0 +1,28 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6471 Sigma Regression Testing Update
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6471
+// Pull request author: pH-T
+// Change: update to existing rule
+// Title: PUA - TruffleHog Execution
+// Sigma ID: 44030449-b0df-4c94-aae1-502359ab28ee
+// Status: experimental | Level: medium
+// Author: Swachchhanda Shrawan Poudel (Nextron Systems)
+// Date: 2025-09-24 | Modified: -
+// ATT&CK: discovery, credential-access, T1083, T1552.001
+// Description: Detects execution of TruffleHog, a tool used to search for secrets in different platforms like
+//   Git, Jira, Slack, SharePoint, etc. that could be used maliciously. While it is a legitimate
+//   tool, intended for use in CI pipelines and security assessments, It was observed in the Shai-
+//   Hulud malware campaign targeting npm packages to steal sensitive information.
+// False positives:
+//   - Legitimate use of TruffleHog by security teams or developers.
+// References:
+//   - https://github.com/trufflesecurity/trufflehog
+//   - https://www.getsafety.com/blog-posts/shai-hulud-npm-attack
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/e1471b4ccaf27d27d168b6a3f3a2ba67952227aa/rules/windows/process_creation/proc_creation_win_pua_trufflehog.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where FolderPath endswith "\\trufflehog.exe" or ((ProcessCommandLine contains " docker --image " or ProcessCommandLine contains " Git " or ProcessCommandLine contains " GitHub " or ProcessCommandLine contains " Jira " or ProcessCommandLine contains " Slack " or ProcessCommandLine contains " Confluence " or ProcessCommandLine contains " SharePoint " or ProcessCommandLine contains " s3 " or ProcessCommandLine contains " gcs ") and ProcessCommandLine contains " --results=verified")

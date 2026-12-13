@@ -1,0 +1,27 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6471 Sigma Regression Testing Update
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6471
+// Pull request author: pH-T
+// Change: update to existing rule
+// Title: PUA - Kernel Driver Utility (KDU) Execution
+// Sigma ID: e76ca062-4de0-4d79-8d90-160a0d335eca
+// Status: experimental | Level: high
+// Author: Matt Anderson, Dray Agha, Anna Pham (Huntress)
+// Date: 2026-01-02 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1543.003
+// Description: Detects execution of the Kernel Driver Utility (KDU) tool. KDU can be used to bypass driver
+//   signature enforcement and load unsigned or malicious drivers into the Windows kernel.
+//   Potentially allowing for privilege escalation, persistence, or evasion of security controls.
+// False positives:
+//   - Legitimate driver development, testing, or administrative troubleshooting (e.g., enabling/disabling hardware)
+// References:
+//   - https://github.com/h4rmy/KDU
+//   - https://huntress.com/blog/esxi-vm-escape-exploit
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/e1471b4ccaf27d27d168b6a3f3a2ba67952227aa/rules/windows/process_creation/proc_creation_win_pua_kdu_driver_tool.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where ((FolderPath endswith "\\kdu.exe" or FolderPath endswith "\\hamakaze.exe") or ProcessVersionInfoOriginalFileName =~ "hamakaze.exe") and (ProcessCommandLine contains "-map " or ProcessCommandLine contains "-prv " or ProcessCommandLine contains "-dse " or ProcessCommandLine contains "-ps ")

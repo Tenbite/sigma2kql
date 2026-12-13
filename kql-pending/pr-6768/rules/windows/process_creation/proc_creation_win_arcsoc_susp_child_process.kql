@@ -1,0 +1,29 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6768 update: anchor name-only filters on system binaries to their install path
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6768
+// Pull request author: thomaspatzke
+// Change: update to existing rule
+// Title: Suspicious ArcSOC.exe Child Process
+// Sigma ID: 8e95e73e-ba02-4a87-b4d7-0929b8053038
+// Status: experimental | Level: high
+// Author: Micah Babinski
+// Date: 2025-11-25 | Modified: 2026-12-13
+// ATT&CK: execution, T1059, T1203
+// Description: Detects script interpreters, command-line tools, and similar suspicious child processes of
+//   ArcSOC.exe. ArcSOC.exe is the process name which hosts ArcGIS Server REST services. If an
+//   attacker compromises an ArcGIS Server system and uploads a malicious Server Object Extension
+//   (SOE), they can send crafted requests to the corresponding service endpoint and remotely execute
+//   code from the ArcSOC.exe process.
+// False positives:
+//   - Unknown
+// References:
+//   - https://reliaquest.com/blog/threat-spotlight-inside-flax-typhoons-arcgis-compromise/
+//   - https://enterprise.arcgis.com/en/server/12.0/administer/windows/inside-an-arcgis-server-site.htm
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/688842b870a66fd9ce808e59800d58646cd4ecca/rules/windows/process_creation/proc_creation_win_arcsoc_susp_child_process.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (InitiatingProcessFolderPath endswith "\\ArcSOC.exe" and (FolderPath endswith "\\cmd.exe" or FolderPath endswith "\\cscript.exe" or FolderPath endswith "\\mshta.exe" or FolderPath endswith "\\powershell.exe" or FolderPath endswith "\\pwsh.exe" or FolderPath endswith "\\regsvr32.exe" or FolderPath endswith "\\rundll32.exe" or FolderPath endswith "\\wmic.exe" or FolderPath endswith "\\wscript.exe")) and (not(((FolderPath startswith "C:\\Windows\\System32\\" or FolderPath startswith "C:\\Windows\\SysWOW64\\") and FolderPath endswith "\\cmd.exe" and ProcessCommandLine =~ "cmd.exe /c \"ver\"")))

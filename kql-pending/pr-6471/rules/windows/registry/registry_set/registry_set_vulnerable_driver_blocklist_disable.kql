@@ -1,0 +1,33 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6471 Sigma Regression Testing Update
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6471
+// Pull request author: pH-T
+// Change: update to existing rule
+// Title: Windows Vulnerable Driver Blocklist Disabled
+// Sigma ID: d526c60a-e236-4011-b165-831ffa52ab70
+// Status: experimental | Level: high
+// Author: Swachchhanda Shrawan Poudel (Nextron Systems)
+// Date: 2026-01-26 | Modified: -
+// ATT&CK: defense-impairment, T1685
+// Description: Detects when the Windows Vulnerable Driver Blocklist is set to disabled. This setting is crucial
+//   for preventing the loading of known vulnerable drivers, and its modification may indicate an
+//   attempt to bypass security controls. It is often targeted by threat actors to facilitate the
+//   installation of malicious or vulnerable drivers, particularly in scenarios involving Endpoint
+//   Detection and Response (EDR) bypass techniques. This rule applies to systems that support the
+//   Vulnerable Driver Blocklist feature, including Windows 10 version 1903 and later, and Windows
+//   Server 2022 and later. Note that this change will require a reboot to take effect, and this rule
+//   only detects the registry modification action.
+// False positives:
+//   - Unlikely and should be investigated immediately.
+// References:
+//   - https://docs.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules
+//   - https://www.sophos.com/en-us/blog/sharpening-the-knife-gold-blades-strategic-evolution
+//   - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/microsoft-recommended-driver-block-rules
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/e1471b4ccaf27d27d168b6a3f3a2ba67952227aa/rules/windows/registry/registry_set/registry_set_vulnerable_driver_blocklist_disable.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceRegistryEvents
+| where RegistryKey endswith "\\Control\\CI\\Config\\VulnerableDriverBlocklistEnable" and RegistryValueData =~ "DWORD (0x00000000)"

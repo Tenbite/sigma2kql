@@ -1,0 +1,27 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6471 Sigma Regression Testing Update
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6471
+// Pull request author: pH-T
+// Change: update to existing rule
+// Title: Potential Persistence Via GlobalFlags
+// Sigma ID: 36803969-5421-41ec-b92f-8500f79c23b0
+// Status: test | Level: high
+// Author: Karneades, Jonhnathan Ribeiro, Florian Roth
+// Date: 2018-04-11 | Modified: 2023-06-05
+// ATT&CK: privilege-escalation, persistence, T1546.012
+// Tags: car.2013-01-002
+// Description: Detects registry persistence technique using the GlobalFlags and SilentProcessExit keys
+// False positives:
+//   - Unknown
+// References:
+//   - https://oddvar.moe/2018/04/10/persistence-using-globalflags-in-image-file-execution-options-hidden-from-autoruns-exe/
+//   - https://www.deepinstinct.com/2021/02/16/lsass-memory-dumps-are-stealthier-than-ever-before-part-2/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/e1471b4ccaf27d27d168b6a3f3a2ba67952227aa/rules/windows/registry/registry_set/registry_set_persistence_globalflags.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 4 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where (RegistryKey matches regex @"(?i)\\Microsoft\\Windows NT\\CurrentVersion.*$" and RegistryKey matches regex @"(?i)\\Image File Execution Options.*$" and RegistryKey contains "\\GlobalFlag") or ((RegistryKey matches regex @"(?i)\\Microsoft\\Windows NT\\CurrentVersion.*$" and RegistryKey matches regex @"(?i)\\SilentProcessExit.*$") and (RegistryKey contains "\\ReportingMode" or RegistryKey contains "\\MonitorProcess"))

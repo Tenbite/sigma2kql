@@ -1,0 +1,32 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6471 Sigma Regression Testing Update
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6471
+// Pull request author: pH-T
+// Change: update to existing rule
+// Title: Add Authorized Applications to Microsoft Defender Firewall via Registry
+// Sigma ID: 6648f900-4a7d-47e3-bad6-952b313a1c0e
+// Status: experimental | Level: medium
+// Author: frack113
+// Date: 2026-10-13 | Modified: -
+// ATT&CK: defense-impairment, T1686.003
+// Description: Detects the degradation of the system firewall security by the creation or re-enabling of per-
+//   application exceptions via registry writes to the AuthorizedApplications\List keys under
+//   FirewallPolicy, which grants the targeted executable network access and can be abused by malware
+//   to bypass network restrictions.
+// False positives:
+//   - Unknown
+// References:
+//   - https://www.virustotal.com/gui/file/da209017000b9812e8bc5f4e8db6499430ee2aadc72ef896964cffdfd896f143/behavior
+//   - https://app.any.run/tasks/8d4113a8-5403-4367-a79f-4ce4978d9bdb
+//   - https://www.trendmicro.com/vinfo/us/threat-encyclopedia/malware/trojan.win32.zbot.e
+//   - https://www.greatis.com/appdata/d/q/qykernel.exe.htm
+//   - https://www.scanspyware.net/spyware-sub/spyware-removal/MarketScore-RelevantKnowledge
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/e1471b4ccaf27d27d168b6a3f3a2ba67952227aa/rules/windows/registry/registry_set/registry_set_defender_firewall_add_exception.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 1 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where (RegistryKey matches regex @"(?i)\\Services\\SharedAccess\\Parameters\\FirewallPolicy.*$" and RegistryKey contains "\\AuthorizedApplications\\List") and RegistryValueData contains ":Enabled:"
