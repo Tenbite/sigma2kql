@@ -3,7 +3,25 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-12-13 21:50 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-12-15 02:01 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+
+## [#6772](https://github.com/SigmaHQ/sigma/pull/6772) Add mailbox forwarding and risky sign-in rules, curl webshell child
+
+| Rule | Change | Level |
+|---|---|---|
+| [Suspicious Process By Web Server Process](pr-6772/rules/windows/process_creation/proc_creation_win_webshell_susp_process_spawned_from_webserver.kql) | update to existing rule | high |
+
+## [#6771](https://github.com/SigmaHQ/sigma/pull/6771) new: SMB Signing Requirement Disabled Via Registry
+
+| Rule | Change | Level |
+|---|---|---|
+| [SMB Signing Requirement Disabled Via Registry](pr-6771/rules/windows/registry/registry_set/registry_set_smb_signing_requirement_disabled.kql) | new rule | medium |
+
+## [#6770](https://github.com/SigmaHQ/sigma/pull/6770) new: Plaintext Autologon Password Stored In Winlogon Registry Key
+
+| Rule | Change | Level |
+|---|---|---|
+| [Plaintext Autologon Password Stored In Winlogon Registry Key](pr-6770/rules/windows/registry/registry_set/registry_set_winlogon_default_password.kql) | new rule | medium |
 
 ## [#6768](https://github.com/SigmaHQ/sigma/pull/6768) update: anchor name-only filters on system binaries to their install path
 
@@ -1405,7 +1423,7 @@ Rebuilt 2026-12-13 21:50 UTC from 300 open pull requests. When a pull request is
 | [Shadow Copies Deletion Using Operating Systems Utilities](pr-6279/rules/windows/process_creation/proc_creation_win_susp_shadow_copies_deletion.kql) | update to existing rule | high |
 | [Suspicious SYSTEM User Process Creation](pr-6279/rules/windows/process_creation/proc_creation_win_susp_system_user_anomaly.kql) | update to existing rule | high |
 | [Suspicious Userinit Child Process](pr-6279/rules/windows/process_creation/proc_creation_win_susp_userinit_child.kql) | update to existing rule | medium |
-| [Suspect Svchost Activity](pr-6279/rules/windows/process_creation/proc_creation_win_svchost_execution_with_no_cli_flags.kql) | update to existing rule | high |
+| [Svchost Execution Without CLI Flags](pr-6279/rules/windows/process_creation/proc_creation_win_svchost_execution_with_no_cli_flags.kql) | update to existing rule | high |
 | [Uncommon Svchost Parent Process](pr-6279/rules/windows/process_creation/proc_creation_win_svchost_uncommon_parent_process.kql) | update to existing rule | medium |
 | [PsExec Service Execution](pr-6279/rules/windows/process_creation/proc_creation_win_sysinternals_psexesvc.kql) | update to existing rule | medium |
 | [Sysmon Configuration Update](pr-6279/rules/windows/process_creation/proc_creation_win_sysinternals_sysmon_config_update.kql) | update to existing rule | medium |
@@ -1557,47 +1575,4 @@ Rebuilt 2026-12-13 21:50 UTC from 300 open pull requests. When a pull request is
 | Rule | Change | Level |
 |---|---|---|
 | [SSH Authorized Keys Made Immutable](pr-6229/rules/linux/process_creation/proc_creation_lnx_ssh_authorized_keys_made_immutable.kql) | new rule | medium |
-
-## [#6219](https://github.com/SigmaHQ/sigma/pull/6219) Add New ChainDrop NPM Supply-Chain Attack Rules
-
-| Rule | Change | Level |
-|---|---|---|
-| [ChainDrop Supply-Chain Attack File Creation Indicators - Linux](pr-6219/rules-emerging-threats/2026/Malware/ChainDrop/file_event_lnx_malware_chaindrop.kql) | new rule | high |
-| [ChainDrop Supply-Chain Attack File Creation Indicators - Windows](pr-6219/rules-emerging-threats/2026/Malware/ChainDrop/file_event_win_malware_chaindrop.kql) | new rule | high |
-| [ChainDrop Supply-Chain Attack Credential Access via Bun - Linux](pr-6219/rules-emerging-threats/2026/Malware/ChainDrop/proc_creation_lnx_malware_chaindrop_credential_access.kql) | new rule | high |
-| [ChainDrop Supply-Chain Attack Credential Access via Bun - Windows](pr-6219/rules-emerging-threats/2026/Malware/ChainDrop/proc_creation_win_malware_chaindrop_credential_access.kql) | new rule | high |
-
-## [#6218](https://github.com/SigmaHQ/sigma/pull/6218) Add Git configuration command execution rules
-
-| Rule | Change | Level |
-|---|---|---|
-| [Shell Command in Git Configuration Value - Linux](pr-6218/rules/linux/process_creation/proc_creation_lnx_git_config_shell_value.kql) | new rule | high |
-| [Git Pack or Proxy Program Override - Linux](pr-6218/rules/linux/process_creation/proc_creation_lnx_git_pack_proxy_program_override.kql) | new rule | medium |
-| [Shell Command in Git Configuration Value - MacOS](pr-6218/rules/macos/process_creation/proc_creation_macos_git_config_shell_value.kql) | new rule | high |
-| [Git Pack or Proxy Program Override - MacOS](pr-6218/rules/macos/process_creation/proc_creation_macos_git_pack_proxy_program_override.kql) | new rule | medium |
-| [Shell Command in Git Configuration Value - Windows](pr-6218/rules/windows/process_creation/proc_creation_win_git_config_shell_value.kql) | new rule | high |
-| [Git Pack or Proxy Program Override - Windows](pr-6218/rules/windows/process_creation/proc_creation_win_git_pack_proxy_program_override.kql) | new rule | medium |
-
-## [#6217](https://github.com/SigmaHQ/sigma/pull/6217) new: Command Execution via Git Ext Transport
-
-| Rule | Change | Level |
-|---|---|---|
-| [Command Execution via Git Ext Transport - Linux](pr-6217/rules/linux/process_creation/proc_creation_lnx_git_ext_transport_execution.kql) | new rule | high |
-| [Command Execution via Git Ext Transport - MacOS](pr-6217/rules/macos/process_creation/proc_creation_macos_git_ext_transport_execution.kql) | new rule | high |
-| [Command Execution via Git Ext Transport - Windows](pr-6217/rules/windows/process_creation/proc_creation_win_git_ext_transport_execution.kql) | new rule | high |
-
-## [#6212](https://github.com/SigmaHQ/sigma/pull/6212) new: MFA Bypass via registry tampering and PowerShell requirement tam
-
-| Rule | Change | Level |
-|---|---|---|
-| [MFA Bypass Via Windows Hello PIN Or Credential Provider Registry Tampering](pr-6212/rules/windows/registry/registry_set/registry_set_mfa_credential_provider_tampering.kql) | new rule | medium |
-
-## [#6209](https://github.com/SigmaHQ/sigma/pull/6209) macOS: cover `launchctl bootstrap`, add AMOS LaunchDaemon install and wallet replacement rules
-
-| Rule | Change | Level |
-|---|---|---|
-| [Atomic MacOS Stealer - Persistence Indicators](pr-6209/rules-emerging-threats/2025/Malware/Atomic-MacOS-Stealer/file_event_macos_malware_amos_persistence.kql) | update to existing rule | high |
-| [Atomic MacOS Stealer - LaunchDaemon Installed With Piped Password](pr-6209/rules-emerging-threats/2025/Malware/Atomic-MacOS-Stealer/proc_creation_macos_malware_amos_launchdaemon_install.kql) | new rule | high |
-| [Atomic MacOS Stealer - Cryptocurrency Wallet Application Replaced](pr-6209/rules-emerging-threats/2025/Malware/Atomic-MacOS-Stealer/proc_creation_macos_malware_amos_wallet_app_replacement.kql) | new rule | high |
-| [Launch Agent/Daemon Execution Via Launchctl](pr-6209/rules/macos/process_creation/proc_creation_macos_launchctl_execution.kql) | update to existing rule | medium |
 

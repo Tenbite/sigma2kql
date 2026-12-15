@@ -16,7 +16,7 @@
 //   - https://www.horizon3.ai/manageengine-cve-2022-47966-technical-deep-dive/
 //   - https://github.com/horizon3ai/CVE-2022-47966/blob/3a51c6b72ebbd87392babd955a8fbeaee2090b35/CVE-2022-47966.py
 //   - https://blog.viettelcybersecurity.com/saml-show-stopper/
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/688842b870a66fd9ce808e59800d58646cd4ecca/rules/windows/process_creation/proc_creation_win_java_manageengine_susp_child_process.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/08d040d0115ec848d2eb4c1685a8f05f36a0a10f/rules/windows/process_creation/proc_creation_win_java_manageengine_susp_child_process.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)

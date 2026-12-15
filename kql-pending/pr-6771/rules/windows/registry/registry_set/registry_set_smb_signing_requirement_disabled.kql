@@ -1,0 +1,30 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6771 new: SMB Signing Requirement Disabled Via Registry
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6771
+// Pull request author: zazockeraz
+// Change: new rule
+// Title: SMB Signing Requirement Disabled Via Registry
+// Sigma ID: 8cd6b2fa-db00-4812-ab9f-3a90479c038f
+// Status: experimental | Level: medium
+// Author: zazockeraz
+// Date: 2026-12-14 | Modified: -
+// ATT&CK: persistence, defense-impairment, T1112
+// Description: Detects when the "RequireSecuritySignature" registry value of the SMB server (LanmanServer) or
+//   the SMB client (LanmanWorkstation) is set to "0". This corresponds to disabling the policies
+//   "Microsoft network server: Digitally sign communications (always)" or "Microsoft network client:
+//   Digitally sign communications (always)". SMB signing protects against tampering and relay
+//   attacks. For SMB 2 and later, signing is controlled only by this value; if neither side requires
+//   signing, the connection is not signed. Attackers may disable the requirement to make a host
+//   usable as a target or source in NTLM relay attacks.
+// False positives:
+//   - Group Policy or configuration management tools that explicitly set SMB signing to "not required", for example for compatibility with legacy devices such as NAS systems or printers. These writes typically recur at each policy refresh and can be filtered by host or process.
+// References:
+//   - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/overview-server-message-block-signing
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/1ffcf9ea8eec86465bc293620e687c4044c285be/rules/windows/registry/registry_set/registry_set_smb_signing_requirement_disabled.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceRegistryEvents
+| where (RegistryKey endswith "\\Services\\LanmanServer\\Parameters\\RequireSecuritySignature" or RegistryKey endswith "\\Services\\LanmanWorkstation\\Parameters\\RequireSecuritySignature") and RegistryValueData =~ "DWORD (0x00000000)"

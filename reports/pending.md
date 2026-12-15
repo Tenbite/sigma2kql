@@ -1,18 +1,21 @@
 # Pending rules run
 
-- Run: 2026-12-13 21:50 UTC
+- Run: 2026-12-15 02:01 UTC
 - Open pull requests checked: 300 (drafts skipped: 4)
-- Pull requests with converted rules: 156
+- Pull requests with converted rules: 154
 
 | Result | Rule files |
 |---|---|
-| Converted and valid | 816 |
+| Converted and valid | 801 |
 | Failed validation | 6 |
-| Failed conversion | 435 |
+| Failed conversion | 432 |
 | Skipped (filters) | 72 |
 
 ## Not converted
 
+- #6772 `rules/cloud/azure/signin_logs/azure_signinlogs_risky_successful_signin.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6772 `rules/cloud/m365/exchange/microsoft365_exchange_mailbox_forwarding_rule_creation.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6769 `rules-emerging-threats/2026/Exploits/CVE-2026-145705/web_iis_exploit_cve_2026_145705_iis2bleed.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6768 `rules/windows/process_creation/proc_creation_win_susp_elevated_system_shell_uncommon_parent.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: CurrentDirectory
 - #6768 `rules/windows/process_creation/proc_creation_win_susp_shell_spawn_susp_program.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: CurrentDirectory. Invalid SigmaDetectionItem field name encountered: CurrentDirectory
 - #6768 `rules/windows/process_creation/proc_creation_win_wmiprvse_spawning_process.yml`: A value of type string or dynamic expected. (at 93)
@@ -35,7 +38,6 @@
 - #6749 `rules/windows/builtin/security/win_security_adcs_esc1_san_certificate_request.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6749 `rules/windows/builtin/security/win_security_dpapi_unprotect_via_powershell.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6749 `rules/windows/builtin/security/win_security_wmi_remote_process_via_powershell_cim.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6748 `rules-emerging-threats/2026/Exploits/CVE-2026-142748/web_iis_exploit_cve_2026_142748_nemesiis_webadmin_winsxs_request.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6747 `rules-emerging-threats/2026/Exploits/CVE-2026-142748/win_security_exploit_cve_2026_142748_winsxs_carrier_read.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: AccessList. Invalid SigmaDetectionItem field name encountered: AccessList
 - #6744 `rules-emerging-threats/2026/Exploits/CVE-2026-142748/web_iis_exploit_cve_2026_142748_nemesiis.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6744 `rules/web/webserver_generic/web_iis_path_length_traversal_bypass.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
@@ -449,8 +451,3 @@
 - #6224 `rules/windows/builtin/security/account_management/win_security_privileged_account_password_change.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6224 `rules/windows/builtin/security/win_security_kerberos_preauth_failed_kadmin_changepw.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6224 `rules/windows/builtin/security/win_security_kerberos_tgt_kadmin_changepw.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6219 `rules-emerging-threats/2026/Malware/ChainDrop/dns_query_win_malware_chaindrop_c2.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6219 `rules-emerging-threats/2026/Malware/ChainDrop/proc_creation_lnx_malware_chaindrop_execution.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: CurrentDirectory. Invalid SigmaDetectionItem field name encountered: CurrentDirectory. Invalid SigmaDetectionItem field name encountered: Provider_Name. Invalid SigmaDetectionItem field name encountered: CurrentDirectory. I
-- #6219 `rules-emerging-threats/2026/Malware/ChainDrop/proc_creation_win_malware_chaindrop_execution.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: CurrentDirectory. Invalid SigmaDetectionItem field name encountered: CurrentDirectory. Invalid SigmaDetectionItem field name encountered: CurrentDirectory. Invalid SigmaDetectionItem field name encountered: Provider_Name. I
-- #6212 `rules/windows/powershell/powershell_script/posh_ps_mfa_requirement_tampering.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6206 `rules/identity/cisco_duo/cisco_duo_push_marked_fraudulent.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
