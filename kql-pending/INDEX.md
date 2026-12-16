@@ -3,7 +3,7 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-12-16 02:29 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-12-16 17:24 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
 
 ## [#6777](https://github.com/SigmaHQ/sigma/pull/6777) new: Potential Disk Exhaustion From Large File Creation Via Fsutil.EXE
 
@@ -1167,11 +1167,12 @@ Rebuilt 2026-12-16 02:29 UTC from 300 open pull requests. When a pull request is
 |---|---|---|
 | [Potentially Suspicious Child Process Of TextTransform](pr-6418/rules/windows/process_creation/proc_creation_win_texttransform_susp_child_process.kql) | new rule | medium |
 
-## [#6416](https://github.com/SigmaHQ/sigma/pull/6416) Add restore point disable and PS history clearing rules; expand service tamper coverage
+## [#6416](https://github.com/SigmaHQ/sigma/pull/6416) Add PS history/restore point rules; fix backslash escaping, typos, filter naming; expand service tamper
 
 | Rule | Change | Level |
 |---|---|---|
-| [Clear PowerShell History via CommandLine](pr-6416/rules/windows/process_creation/proc_creation_win_powershell_clear_history.kql) | new rule | medium |
+| [Clear PowerShell History via CommandLine](pr-6416/rules/windows/process_creation/proc_creation_win_powershell_clear_history.kql) | new rule | high |
+| [Potential PowerShell Console History Access Attempt via History File](pr-6416/rules/windows/process_creation/proc_creation_win_powershell_console_history_file_access.kql) | update to existing rule | medium |
 | [System Restore Point Disabling or Removal Attempt via PowerShell](pr-6416/rules/windows/process_creation/proc_creation_win_powershell_restore_point_disable.kql) | new rule | medium |
 | [Suspicious Windows Service Tampering](pr-6416/rules/windows/process_creation/proc_creation_win_susp_service_tamper.kql) | update to existing rule | high |
 
@@ -1567,16 +1568,4 @@ Rebuilt 2026-12-16 02:29 UTC from 300 open pull requests. When a pull request is
 | Rule | Change | Level |
 |---|---|---|
 | [Browser Credential Database Query Via Database CLI Utility - MacOS](pr-6233/rules/macos/process_creation/proc_creation_macos_browser_credential_db_query_via_db_cli.kql) | new rule | medium |
-
-## [#6230](https://github.com/SigmaHQ/sigma/pull/6230) new: silent-call rules
-
-| Rule | Change | Level |
-|---|---|---|
-| [Sudo GDB Attach to PID 1](pr-6230/rules/linux/process_creation/proc_creation_lnx_sudo_gdb_attach_pid1.kql) | new rule | high |
-
-## [#6229](https://github.com/SigmaHQ/sigma/pull/6229) new: SSH Authorized Keys Made Immutable
-
-| Rule | Change | Level |
-|---|---|---|
-| [SSH Authorized Keys Made Immutable](pr-6229/rules/linux/process_creation/proc_creation_lnx_ssh_authorized_keys_made_immutable.kql) | new rule | medium |
 

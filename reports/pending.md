@@ -1,18 +1,20 @@
 # Pending rules run
 
-- Run: 2026-12-16 02:29 UTC
+- Run: 2026-12-16 17:24 UTC
 - Open pull requests checked: 300 (drafts skipped: 4)
-- Pull requests with converted rules: 154
+- Pull requests with converted rules: 152
 
 | Result | Rule files |
 |---|---|
-| Converted and valid | 805 |
+| Converted and valid | 804 |
 | Failed validation | 6 |
-| Failed conversion | 432 |
+| Failed conversion | 429 |
 | Skipped (filters) | 73 |
 
 ## Not converted
 
+- #6780 `rules/windows/powershell/powershell_script/posh_ps_susp_clickfix_execution.yml`: ScannerError: mapping values are not allowed here
+- #6779 `rules/cloud/m365/audit/microsoft365_inbox_rule_forwarding_with_hiding_action.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6772 `rules/cloud/azure/signin_logs/azure_signinlogs_risky_successful_signin.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6772 `rules/cloud/m365/exchange/microsoft365_exchange_mailbox_forwarding_rule_creation.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6769 `rules-emerging-threats/2026/Exploits/CVE-2026-145705/web_iis_exploit_cve_2026_145705_iis2bleed.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
@@ -446,8 +448,3 @@
 - #6237 `rules/network/firewall/net_firewall_ids_signature_and_eve_corroboration.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6237 `rules/network/firewall/net_firewall_ids_signature_high_priority.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6237 `rules/network/firewall/net_firewall_snortml_gid411_high.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6230 `rules/web/proxy_generic/proxy_tomcat_manager_deploy.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6224 `rules-emerging-threats/2026/Exploits/CVE-2026-27912/win_security_resetnightmare_upn_no_domain_suffix.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6224 `rules/windows/builtin/security/account_management/win_security_privileged_account_password_change.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6224 `rules/windows/builtin/security/win_security_kerberos_preauth_failed_kadmin_changepw.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6224 `rules/windows/builtin/security/win_security_kerberos_tgt_kadmin_changepw.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:

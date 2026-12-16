@@ -1,5 +1,5 @@
 // PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
-// Pull request: #6416 Add restore point disable and PS history clearing rules; expand service tamper coverage
+// Pull request: #6416 Add PS history/restore point rules; fix backslash escaping, typos, filter naming; expand service tamper
 // Pull request URL: https://github.com/SigmaHQ/sigma/pull/6416
 // Pull request author: swachchhanda000
 // Change: new rule
@@ -7,7 +7,7 @@
 // Sigma ID: f33aef95-e27b-414f-ba14-b2e363692486
 // Status: experimental | Level: medium
 // Author: Swachchhanda Shrawan Poudel (Nextron Systems)
-// Date: 2026-10-02 | Modified: -
+// Date: 2026-12-16 | Modified: -
 // ATT&CK: impact, T1490
 // Description: Detects PowerShell commands that attempt to disable or remove Windows System Restore Points.
 //   This technique is used by attackers post-intrusion to inhibit system recovery, commonly observed
@@ -17,7 +17,7 @@
 // References:
 //   - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/disable-computerrestore?view=powershell-5.1
 //   - https://securelist.ru/tr/hacking-cat/117062/
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b52c3cce054de01ac594f211f111b75c62e6267f/rules/windows/process_creation/proc_creation_win_powershell_restore_point_disable.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/874b89c1f5c3e23db7e30b0e39421628b7ab3c52/rules/windows/process_creation/proc_creation_win_powershell_restore_point_disable.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)

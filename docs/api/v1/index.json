@@ -3,7 +3,7 @@
   "description": "SigmaHQ detection rules converted to Microsoft Defender XDR Advanced Hunting KQL, with metadata.",
   "api_version": "v1",
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-16T02:29:52Z",
+  "generated_at": "2026-12-16T17:24:31Z",
   "update_schedule": "nightly, run starts 06:17 UTC",
   "target": "microsoft_xdr",
   "sigmahq_commit": "f4a212d3de9f708b25982eac20488578be00dc20",
@@ -14,10 +14,10 @@
   },
   "validation_schema": "downloaded from https://xdrinternals.com/FullSchema-latest.json (217 tables)",
   "counts": {
-    "total": 2714,
+    "total": 2713,
     "published": 1909,
-    "pending": 805,
-    "pending_pull_requests": 154
+    "pending": 804,
+    "pending_pull_requests": 152
   },
   "endpoints": {
     "manifest": "https://tenbite.github.io/sigma2kql/api/v1/index.json",
@@ -25,7 +25,7 @@
     "schema": "https://tenbite.github.io/sigma2kql/api/v1/schema.json",
     "docs": "https://tenbite.github.io/sigma2kql/api/"
   },
-  "rules_bytes": 7318740,
+  "rules_bytes": 7316175,
   "homepage": "https://tenbite.github.io/sigma2kql/",
   "repository": "https://github.com/Tenbite/sigma2kql",
   "license": {
