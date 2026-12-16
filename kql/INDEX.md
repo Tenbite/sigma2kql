@@ -1,6 +1,6 @@
 # Sigma rules in KQL (microsoft_xdr)
 
-1909 rules converted from SigmaHQ commit [`97a340da81`](https://github.com/SigmaHQ/sigma/commit/97a340da810a1dc0a0f937caf462c912a9923528). Last run: 2026-12-10 22:54 UTC.
+1909 rules converted from SigmaHQ commit [`f4a212d3de`](https://github.com/SigmaHQ/sigma/commit/f4a212d3de9f708b25982eac20488578be00dc20). Last run: 2026-12-16 02:24 UTC.
 
 Rules are licensed under the Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License. Each file keeps the original author and Sigma ID.
 

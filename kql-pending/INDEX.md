@@ -3,7 +3,30 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-12-15 02:01 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-12-16 02:29 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+
+## [#6777](https://github.com/SigmaHQ/sigma/pull/6777) new: Potential Disk Exhaustion From Large File Creation Via Fsutil.EXE
+
+| Rule | Change | Level |
+|---|---|---|
+| [Potential Disk Exhaustion From Large File Creation Via Fsutil.EXE](pr-6777/rules/windows/process_creation/proc_creation_win_fsutil_createnew_large_file.kql) | new rule | high |
+
+## [#6776](https://github.com/SigmaHQ/sigma/pull/6776) Add Linux process_creation rules for container escape, IMDS credential theft, SSH persistence, root-UID accounts and timestomping
+
+| Rule | Change | Level |
+|---|---|---|
+| [Potential Container Escape Preparation Via Privileged Container Run](pr-6776/rules/linux/process_creation/proc_creation_lnx_docker_privileged_container_run.kql) | new rule | medium |
+| [Suspicious Credential Request To Cloud Instance Metadata Service](pr-6776/rules/linux/process_creation/proc_creation_lnx_imds_credential_request.kql) | new rule | high |
+| [Suspicious Nsenter Execution Targeting Host PID 1 Namespaces](pr-6776/rules/linux/process_creation/proc_creation_lnx_nsenter_host_namespace_escape.kql) | new rule | high |
+| [Potential SSH Authorized Keys File Modification](pr-6776/rules/linux/process_creation/proc_creation_lnx_ssh_authorized_keys_modification.kql) | new rule | medium |
+| [Suspicious SSHD Configuration Change Enabling Root Or Password Login](pr-6776/rules/linux/process_creation/proc_creation_lnx_sshd_config_weakening.kql) | new rule | high |
+| [Suspicious User Account Created Or Modified With Root UID Or GID](pr-6776/rules/linux/process_creation/proc_creation_lnx_user_account_root_uid_gid.kql) | new rule | high |
+
+## [#6775](https://github.com/SigmaHQ/sigma/pull/6775) rules: add macOS SQLite Chromium profile data DB access detection
+
+| Rule | Change | Level |
+|---|---|---|
+| [SQLite Chromium Profile Data DB Access - MacOS](pr-6775/rules/macos/process_creation/proc_creation_macos_sqlite_chromium_profile_data.kql) | new rule | high |
 
 ## [#6772](https://github.com/SigmaHQ/sigma/pull/6772) Add mailbox forwarding and risky sign-in rules, curl webshell child
 
@@ -104,23 +127,11 @@ Rebuilt 2026-12-15 02:01 UTC from 300 open pull requests. When a pull request is
 |---|---|---|
 | [Potentially Suspicious Child Process Of VsCode](pr-6746/rules/windows/process_creation/proc_creation_win_vscode_child_processes_anomalies.kql) | update to existing rule | medium |
 
-## [#6745](https://github.com/SigmaHQ/sigma/pull/6745) fix: HackTool - Covenant PowerShell Launcher - MemorySteam typo never matches the launcher code
-
-| Rule | Change | Level |
-|---|---|---|
-| [HackTool - Covenant PowerShell Launcher](pr-6745/rules/windows/process_creation/proc_creation_win_hktl_covenant.kql) | update to existing rule | high |
-
 ## [#6744](https://github.com/SigmaHQ/sigma/pull/6744) new: NemesIIS (CVE-2026-142748) detection rules for IIS
 
 | Rule | Change | Level |
 |---|---|---|
 | [VBC.EXE Spawned by IIS Worker Process](pr-6744/rules-emerging-threats/2026/Exploits/CVE-2026-142748/proc_creation_win_exploit_cve_2026_142748_w3wp_spawn_vbc.kql) | new rule | medium |
-
-## [#6737](https://github.com/SigmaHQ/sigma/pull/6737) fix: Potential CommandLine Path Traversal Via Cmd.EXE - ParentCommandLine exact match never matches
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potential CommandLine Path Traversal Via Cmd.EXE](pr-6737/rules/windows/process_creation/proc_creation_win_cmd_path_traversal.kql) | update to existing rule | high |
 
 ## [#6735](https://github.com/SigmaHQ/sigma/pull/6735) new: Potential ClickFix Payload Fetch Via Curl Piped To Cmd
 
@@ -331,13 +342,6 @@ Rebuilt 2026-12-15 02:01 UTC from 300 open pull requests. When a pull request is
 |---|---|---|
 | [Remote Access Tool - ScreenConnect Client Spawns Script Host](pr-6615/rules/windows/process_creation/proc_creation_win_remote_access_tools_screenconnect_susp_child_script_host.kql) | new rule | high |
 | [Run Key Set To Launch VBScript Via Script Host](pr-6615/rules/windows/registry/registry_set/registry_set_persistence_run_key_vbscript.kql) | new rule | medium |
-
-## [#6611](https://github.com/SigmaHQ/sigma/pull/6611) fix: escaped wildcards in two rules that can never match
-
-| Rule | Change | Level |
-|---|---|---|
-| [Ursnif Redirection Of Discovery Commands](pr-6611/rules-emerging-threats/2023/Malware/Ursnif/proc_creation_win_malware_ursnif_cmd_redirection.kql) | update to existing rule | high |
-| [Manual Execution of Script Inside of a Compressed File](pr-6611/rules-threat-hunting/windows/process_creation/proc_creation_win_susp_script_exec_from_compressed_parent.kql) | update to existing rule | medium |
 
 ## [#6608](https://github.com/SigmaHQ/sigma/pull/6608) new: HackTool - GodPotato Execution
 

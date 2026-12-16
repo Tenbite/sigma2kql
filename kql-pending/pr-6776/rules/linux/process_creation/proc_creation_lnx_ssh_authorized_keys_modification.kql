@@ -1,0 +1,30 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6776 Add Linux process_creation rules for container escape, IMDS credential theft, SSH persistence, root-UID accounts and timestomping
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6776
+// Pull request author: zerotracedev
+// Change: new rule
+// Title: Potential SSH Authorized Keys File Modification
+// Sigma ID: b4d8762c-3457-45cb-9a74-131b4f91f1b6
+// Status: experimental | Level: medium
+// Author: zerotracedev
+// Date: 2026-12-14 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1098.004
+// Description: Detects a shell redirect or a file-writing utility (tee, cp, mv, install, sed, curl, wget)
+//   targeting an "authorized_keys" file. Attackers add their own public key to this file to keep SSH
+//   access to a compromised host without a password, and often re-add it after the account owner
+//   removes it. Read-only access to the file (cat, ls, grep) is not matched.
+// False positives:
+//   - Administrators adding their own keys by hand
+//   - Provisioning and configuration management scripts that distribute SSH keys
+// References:
+//   - https://github.com/redcanaryco/atomic-red-team/blob/3c62c9701d1009b991ad0224606c762fa02ba513/atomics/T1098.004/T1098.004.md
+//   - https://www.ssh.com/academy/ssh/authorized-keys-file
+//   - https://www.trendmicro.com/en_us/research/22/i/how-malicious-actors-abuse-native-linux-tools-in-their-attacks.html
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/83cfa3ec7a73376d695523328ddced1daacf22dd/rules/linux/process_creation/proc_creation_lnx_ssh_authorized_keys_modification.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where ProcessCommandLine contains "/.ssh/authorized_keys" and ((FolderPath endswith "/tee" or FolderPath endswith "/cp" or FolderPath endswith "/mv" or FolderPath endswith "/install" or FolderPath endswith "/sed" or FolderPath endswith "/curl" or FolderPath endswith "/wget") or ProcessCommandLine matches regex ">>?\\s*\\S*/\\.ssh/authorized_keys")

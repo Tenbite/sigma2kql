@@ -1,0 +1,31 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6776 Add Linux process_creation rules for container escape, IMDS credential theft, SSH persistence, root-UID accounts and timestomping
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6776
+// Pull request author: zerotracedev
+// Change: new rule
+// Title: Suspicious Nsenter Execution Targeting Host PID 1 Namespaces
+// Sigma ID: ee7152ab-cc17-4915-90a1-7de1d62beddd
+// Status: experimental | Level: high
+// Author: zerotracedev
+// Date: 2026-12-14 | Modified: -
+// ATT&CK: privilege-escalation, T1611
+// Description: Detects "nsenter" entering the mount namespace (or all namespaces) of PID 1, which is the host
+//   init process when a container shares the host PID namespace. A process that runs in a privileged
+//   container with "hostPID: true" (or "docker run --privileged --pid=host") can use this to escape
+//   the container and execute commands directly on the host, as root. Legitimate uses of nsenter
+//   usually target the PID of another container or a network namespace file, not PID 1 of the host.
+// False positives:
+//   - Node debugging by administrators, for example via "kubectl debug node" images that spawn a shell on the host
+//   - Monitoring or security agents that run host commands from a privileged container
+// References:
+//   - https://github.com/redcanaryco/atomic-red-team/blob/517da55ea71bf17295a5efa7c93a4beee2bb4099/atomics/T1611/T1611.md
+//   - https://www.cyberark.com/resources/threat-research-blog/the-route-to-root-container-escape-using-kernel-exploitation
+//   - https://man7.org/linux/man-pages/man1/nsenter.1.html
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/83cfa3ec7a73376d695523328ddced1daacf22dd/rules/linux/process_creation/proc_creation_lnx_nsenter_host_namespace_escape.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where FolderPath endswith "/nsenter" and (ProcessCommandLine matches regex "\\s(-t|--target)[\\s=]1(\\s|$)" or ProcessCommandLine contains "/proc/1/ns/") and (ProcessCommandLine contains " -m" or ProcessCommandLine contains " --mount" or ProcessCommandLine contains " -a" or ProcessCommandLine contains " --all")

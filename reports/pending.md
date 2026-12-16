@@ -1,15 +1,15 @@
 # Pending rules run
 
-- Run: 2026-12-15 02:01 UTC
+- Run: 2026-12-16 02:29 UTC
 - Open pull requests checked: 300 (drafts skipped: 4)
 - Pull requests with converted rules: 154
 
 | Result | Rule files |
 |---|---|
-| Converted and valid | 801 |
+| Converted and valid | 805 |
 | Failed validation | 6 |
 | Failed conversion | 432 |
-| Skipped (filters) | 72 |
+| Skipped (filters) | 73 |
 
 ## Not converted
 

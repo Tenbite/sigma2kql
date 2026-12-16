@@ -1,0 +1,29 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6776 Add Linux process_creation rules for container escape, IMDS credential theft, SSH persistence, root-UID accounts and timestomping
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6776
+// Pull request author: zerotracedev
+// Change: new rule
+// Title: Suspicious User Account Created Or Modified With Root UID Or GID
+// Sigma ID: b45ffe85-ffd2-4c49-b629-43bace9620fe
+// Status: experimental | Level: high
+// Author: zerotracedev
+// Date: 2026-12-14 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1136.001, T1098
+// Description: Detects "useradd", "usermod" or "adduser" assigning user ID 0 or primary group ID 0 to an
+//   account. An account with UID 0 is a second root account under another name, which attackers
+//   create as a backdoor that survives password changes of the real root account. Regular account
+//   management uses IDs above the system range, so an explicit UID or GID of 0 is rare in normal
+//   operation.
+// False positives:
+//   - System image builders that create the root account explicitly
+// References:
+//   - https://github.com/redcanaryco/atomic-red-team/blob/3c62c9701d1009b991ad0224606c762fa02ba513/atomics/T1136.001/T1136.001.md
+//   - https://man7.org/linux/man-pages/man8/useradd.8.html
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/83cfa3ec7a73376d695523328ddced1daacf22dd/rules/linux/process_creation/proc_creation_lnx_user_account_root_uid_gid.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "/useradd" or FolderPath endswith "/usermod" or FolderPath endswith "/adduser") and ProcessCommandLine matches regex "\\s(-[a-zA-Z]*[ug]|--[ug]id)[\\s=]?0(\\s|$)"

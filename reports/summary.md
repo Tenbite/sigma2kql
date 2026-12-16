@@ -1,8 +1,8 @@
 # sigma2kql run summary
 
 - Target: `microsoft_xdr`
-- SigmaHQ commit: `97a340da810a1dc0a0f937caf462c912a9923528`
-- Last run: 2026-12-10 22:54 UTC (full)
+- SigmaHQ commit: `f4a212d3de9f708b25982eac20488578be00dc20`
+- Last run: 2026-12-16 02:24 UTC (incremental)
 - Tools: pySigma 1.5.1, pySigma-backend-kusto 1.0.1, kusto-language 12.4.1
 - Validation schema: downloaded from https://xdrinternals.com/FullSchema-latest.json (217 tables) (see schema_drift.md)
 
@@ -13,7 +13,7 @@
 | Failed conversion | 1170 |
 | Skipped | 685 |
 
-Converted rules with wildcard comparisons rewritten to regex: 102 (see wildcard_rewrites.md)
+Converted rules with wildcard comparisons rewritten to regex: 100 (see wildcard_rewrites.md)
 
 Skipped breakdown: filtered: 685
 

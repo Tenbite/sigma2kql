@@ -7,7 +7,7 @@
 // Sigma ID: cbec226f-63d9-4eca-9f52-dfb6652f24df
 // Status: test | Level: high
 // Author: Florian Roth (Nextron Systems)
-// Date: 2022-03-21 | Modified: 2026-12-13
+// Date: 2022-03-21 | Modified: 2026-12-15
 // ATT&CK: stealth, T1036
 // Description: Detects suspicious parent processes that should not have any children or should only have a
 //   single possible child program
@@ -16,11 +16,11 @@
 // References:
 //   - https://web.archive.org/web/20220731153253/https://twitter.com/x86matthew/status/1505476263464607744
 //   - https://svch0st.medium.com/stats-from-hunting-cobalt-strike-beacons-c17e56255f9b
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/08d040d0115ec848d2eb4c1685a8f05f36a0a10f/rules/windows/process_creation/proc_creation_win_susp_parents.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/d0ddf7f96c9548eba8cec6b7fcc426b378388cc9/rules/windows/process_creation/proc_creation_win_susp_parents.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)
 // Machine-generated and not tested against real telemetry. Verify before use as a detection.
 
 DeviceProcessEvents
-| where (InitiatingProcessFolderPath endswith "\\minesweeper.exe" or InitiatingProcessFolderPath endswith "\\winver.exe" or InitiatingProcessFolderPath endswith "\\bitsadmin.exe") or ((InitiatingProcessFolderPath endswith "\\csrss.exe" or InitiatingProcessFolderPath endswith "\\certutil.exe" or InitiatingProcessFolderPath endswith "\\eventvwr.exe" or InitiatingProcessFolderPath endswith "\\calc.exe" or InitiatingProcessFolderPath endswith "\\notepad.exe") and (not((((FolderPath startswith "C:\\Windows\\System32\\" or FolderPath startswith "C:\\Windows\\SysWOW64\\" or FolderPath startswith "C:\\Windows\\notepad.exe" or FolderPath startswith "C:\\Program Files\\WindowsApps\\Microsoft.WindowsNotepad_") and (FolderPath endswith "\\WerFault.exe" or FolderPath endswith "\\wermgr.exe" or FolderPath endswith "\\conhost.exe" or FolderPath endswith "\\mmc.exe" or FolderPath endswith "\\win32calc.exe" or FolderPath endswith "\\notepad.exe")) or isnull(FolderPath)))))
+| where (InitiatingProcessFolderPath endswith "\\minesweeper.exe" or InitiatingProcessFolderPath endswith "\\winver.exe" or InitiatingProcessFolderPath endswith "\\bitsadmin.exe") or ((InitiatingProcessFolderPath endswith "\\csrss.exe" or InitiatingProcessFolderPath endswith "\\certutil.exe" or InitiatingProcessFolderPath endswith "\\eventvwr.exe" or InitiatingProcessFolderPath endswith "\\calc.exe" or InitiatingProcessFolderPath endswith "\\notepad.exe") and (not(((FolderPath in~ ("C:\\Windows\\System32\\WerFault.exe", "C:\\Windows\\SysWOW64\\WerFault.exe", "C:\\Windows\\System32\\wermgr.exe", "C:\\Windows\\SysWOW64\\wermgr.exe", "C:\\Windows\\System32\\conhost.exe", "C:\\Windows\\System32\\mmc.exe", "C:\\Windows\\SysWOW64\\mmc.exe", "C:\\Windows\\System32\\win32calc.exe", "C:\\Windows\\SysWOW64\\win32calc.exe", "C:\\Windows\\notepad.exe", "C:\\Windows\\System32\\notepad.exe", "C:\\Windows\\SysWOW64\\notepad.exe")) or (FolderPath startswith "C:\\Program Files\\WindowsApps\\Microsoft.WindowsNotepad_" and FolderPath endswith "\\Notepad.exe") or isnull(FolderPath)))))

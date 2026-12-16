@@ -14,7 +14,7 @@
 //   - Unknown
 // References:
 //   - https://thedfirreport.com/2022/02/21/qbot-and-zerologon-lead-to-full-domain-compromise/
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/08d040d0115ec848d2eb4c1685a8f05f36a0a10f/rules/windows/process_creation/proc_creation_win_schtasks_appdata_local_system.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/d0ddf7f96c9548eba8cec6b7fcc426b378388cc9/rules/windows/process_creation/proc_creation_win_schtasks_appdata_local_system.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)

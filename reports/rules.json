@@ -3671,7 +3671,7 @@
   "table": "DeviceProcessEvents",
   "title": "Ursnif Redirection Of Discovery Commands",
   "validation": "passed",
-  "wildcard_rewrites": 1
+  "wildcard_rewrites": 0
  },
  "rules-emerging-threats/2023/Malware/dns_query_win_malware_socgholish_second_stage_c2.yml": {
   "logsource": "windows/dns_query",
@@ -6341,7 +6341,7 @@
   "table": "DeviceProcessEvents",
   "title": "Manual Execution of Script Inside of a Compressed File",
   "validation": "passed",
-  "wildcard_rewrites": 2
+  "wildcard_rewrites": 0
  },
  "rules-threat-hunting/windows/process_creation/proc_creation_win_taskkill_execution.yml": {
   "logsource": "windows/process_creation",
