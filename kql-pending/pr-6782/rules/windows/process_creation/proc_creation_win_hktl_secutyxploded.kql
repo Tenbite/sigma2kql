@@ -1,0 +1,25 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6782 update: add missing leading backslash to Windows path field endswith values in 19 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6782
+// Pull request author: Shellghostt
+// Change: update to existing rule
+// Title: HackTool - SecurityXploded Execution
+// Sigma ID: 7679d464-4f74-45e2-9e01-ac66c5eb041a
+// Status: stable | Level: critical
+// Author: Florian Roth (Nextron Systems)
+// Date: 2018-12-19 | Modified: 2026-12-17
+// ATT&CK: credential-access, T1555
+// Description: Detects the execution of SecurityXploded Tools
+// False positives:
+//   - Unlikely
+// References:
+//   - https://securityxploded.com/
+//   - https://web.archive.org/web/20200601000524/https://cyberx-labs.com/blog/gangnam-industrial-style-apt-campaign-targets-korean-industrial-companies/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/02be578cf36536208e3b2ee0430f5bbbaca9de77/rules/windows/process_creation/proc_creation_win_hktl_secutyxploded.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where ProcessVersionInfoCompanyName =~ "SecurityXploded" or FolderPath endswith "\\PasswordDump.exe" or ProcessVersionInfoOriginalFileName endswith "PasswordDump.exe"

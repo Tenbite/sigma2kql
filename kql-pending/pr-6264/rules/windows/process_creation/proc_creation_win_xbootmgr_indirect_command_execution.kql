@@ -17,7 +17,7 @@
 //   - Legitimate performance-trace automation scripts that use the "-callBack" or "-preTraceCmd" parameters
 // References:
 //   - https://github.com/LOLBAS-Project/LOLBAS/blob/9c5e3841081cac342e7603093253cb51512c8369/yml/OtherMSBinaries/XBootMgr.yml
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/e33996585f73029bfeb4499d2c8f625af12343b8/rules/windows/process_creation/proc_creation_win_xbootmgr_indirect_command_execution.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/ef6d6f1add7f6ea7fe8f7149d4bbb449c276a500/rules/windows/process_creation/proc_creation_win_xbootmgr_indirect_command_execution.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)

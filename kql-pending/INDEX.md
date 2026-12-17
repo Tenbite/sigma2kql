@@ -3,7 +3,35 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-12-16 17:24 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-12-17 13:18 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+
+## [#6784](https://github.com/SigmaHQ/sigma/pull/6784) new: Potential CVE-2026-53787 Exploitation - PHP File in Amasty Upload Directory
+
+| Rule | Change | Level |
+|---|---|---|
+| [Potential CVE-2026-53787 Exploitation - PHP File in Amasty Upload Directory](pr-6784/rules-emerging-threats/2026/Exploits/CVE-2026-53787/file_event_lnx_exploit_cve_2026_53787_amasty_file_upload.kql) | new rule | high |
+
+## [#6782](https://github.com/SigmaHQ/sigma/pull/6782) update: add missing leading backslash to Windows path field endswith values in 19 rules
+
+| Rule | Change | Level |
+|---|---|---|
+| [CVE-2021-26858 Exchange Exploitation](pr-6782/rules-emerging-threats/2021/Exploits/CVE-2021-26858/file_event_win_cve_2021_26858_msexchange.kql) | update to existing rule | high |
+| [Pingback Backdoor File Indicators](pr-6782/rules-emerging-threats/2021/Malware/Pingback/file_event_win_malware_pingback_backdoor.kql) | update to existing rule | high |
+| [HAFNIUM Exchange Exploitation Activity](pr-6782/rules-emerging-threats/2021/TA/HAFNIUM/proc_creation_win_apt_hafnium.kql) | update to existing rule | critical |
+| [Suspicious PROCEXP152.sys File Created In TMP](pr-6782/rules/windows/file/file_event/file_event_win_susp_procexplorer_driver_created_in_tmp_folder.kql) | update to existing rule | medium |
+| [UAC Bypass Using IEInstal - File](pr-6782/rules/windows/file/file_event/file_event_win_uac_bypass_ieinstal.kql) | update to existing rule | high |
+| [Fax Service DLL Search Order Hijack](pr-6782/rules/windows/image_load/image_load_side_load_ualapi.kql) | update to existing rule | high |
+| [DriverQuery.EXE Execution](pr-6782/rules/windows/process_creation/proc_creation_win_driverquery_usage.kql) | update to existing rule | medium |
+| [Remote File Download Via Findstr.EXE](pr-6782/rules/windows/process_creation/proc_creation_win_findstr_download.kql) | update to existing rule | medium |
+| [HackTool - SecurityXploded Execution](pr-6782/rules/windows/process_creation/proc_creation_win_hktl_secutyxploded.kql) | update to existing rule | critical |
+| [Use of TTDInject.exe](pr-6782/rules/windows/process_creation/proc_creation_win_lolbin_ttdinject.kql) | update to existing rule | medium |
+| [PUA - Ngrok Execution](pr-6782/rules/windows/process_creation/proc_creation_win_pua_ngrok.kql) | update to existing rule | high |
+| [Suspicious RASdial Activity](pr-6782/rules/windows/process_creation/proc_creation_win_rasdial_execution.kql) | update to existing rule | medium |
+| [SafeBoot Registry Key Deleted Via Reg.EXE](pr-6782/rules/windows/process_creation/proc_creation_win_reg_delete_safeboot.kql) | update to existing rule | high |
+| [Service Registry Key Deleted Via Reg.EXE](pr-6782/rules/windows/process_creation/proc_creation_win_reg_delete_services.kql) | update to existing rule | high |
+| [UAC Bypass Using IEInstal - Process](pr-6782/rules/windows/process_creation/proc_creation_win_uac_bypass_ieinstal.kql) | update to existing rule | high |
+| [Potential UAC Bypass Via Sdclt.EXE](pr-6782/rules/windows/process_creation/proc_creation_win_uac_bypass_sdclt.kql) | update to existing rule | medium |
+| [Esentutl Volume Shadow Copy Service Keys](pr-6782/rules/windows/registry/registry_event/registry_event_esentutl_volume_shadow_copy_service_keys.kql) | update to existing rule | high |
 
 ## [#6777](https://github.com/SigmaHQ/sigma/pull/6777) new: Potential Disk Exhaustion From Large File Creation Via Fsutil.EXE
 
@@ -1546,26 +1574,4 @@ Rebuilt 2026-12-16 17:24 UTC from 300 open pull requests. When a pull request is
 | Rule | Change | Level |
 |---|---|---|
 | [PowerShell Execution With Potential Decryption Capabilities](pr-6240/rules/windows/process_creation/proc_creation_win_powershell_decrypt_pattern.kql) | update to existing rule | high |
-
-## [#6236](https://github.com/SigmaHQ/sigma/pull/6236) new: closes #4542 - add rules for IFEO Debugger tampering, disabling usb storage and windowsupdate
-
-| Rule | Change | Level |
-|---|---|---|
-| [IFEO Debugger Entry Attempted via Command Line](pr-6236/rules/windows/process_creation/proc_creation_win_ifeo_debugger_susp_value.kql) | new rule | medium |
-| [USB Storage Service Disabled Via Registry](pr-6236/rules/windows/registry/registry_set/registry_set_disable_usb_storage.kql) | new rule | medium |
-| [Windows Update Disabled Via Registry](pr-6236/rules/windows/registry/registry_set/registry_set_disable_windows_update.kql) | new rule | medium |
-| [Process Execution Hijacking Via IFEO Debugger Entry](pr-6236/rules/windows/registry/registry_set/registry_set_ifeo_debugger_admin_tools_tamper.kql) | new rule | high |
-| [Potential Third-Party Antivirus Protection Disabled Via Registry](pr-6236/rules/windows/registry/registry_set/registry_set_third_party_av_tamper.kql) | new rule | high |
-
-## [#6234](https://github.com/SigmaHQ/sigma/pull/6234) Add macOS rule for sensitive data archived via ditto
-
-| Rule | Change | Level |
-|---|---|---|
-| [Sensitive Data Archived Via Ditto - MacOS](pr-6234/rules/macos/process_creation/proc_creation_macos_sensitive_data_archived_via_ditto.kql) | new rule | medium |
-
-## [#6233](https://github.com/SigmaHQ/sigma/pull/6233) Add macOS rule for browser credential database query via a database CLI utility
-
-| Rule | Change | Level |
-|---|---|---|
-| [Browser Credential Database Query Via Database CLI Utility - MacOS](pr-6233/rules/macos/process_creation/proc_creation_macos_browser_credential_db_query_via_db_cli.kql) | new rule | medium |
 

@@ -1,19 +1,21 @@
 # Pending rules run
 
-- Run: 2026-12-16 17:24 UTC
+- Run: 2026-12-17 13:18 UTC
 - Open pull requests checked: 300 (drafts skipped: 4)
-- Pull requests with converted rules: 152
+- Pull requests with converted rules: 151
 
 | Result | Rule files |
 |---|---|
-| Converted and valid | 804 |
+| Converted and valid | 815 |
 | Failed validation | 6 |
-| Failed conversion | 429 |
-| Skipped (filters) | 73 |
+| Failed conversion | 428 |
+| Skipped (filters) | 74 |
 
 ## Not converted
 
-- #6780 `rules/windows/powershell/powershell_script/posh_ps_susp_clickfix_execution.yml`: ScannerError: mapping values are not allowed here
+- #6785 `rules-emerging-threats/2026/Exploits/CVE-2026-136716/web_exploit_cve_2026_136716_drupal_installer_reentry.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6782 `rules/windows/process_access/proc_access_win_susp_direct_ntopenprocess_call.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6781 `rules/cloud/m365/audit/microsoft365_bypass_conditional_access.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6779 `rules/cloud/m365/audit/microsoft365_inbox_rule_forwarding_with_hiding_action.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6772 `rules/cloud/azure/signin_logs/azure_signinlogs_risky_successful_signin.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6772 `rules/cloud/m365/exchange/microsoft365_exchange_mailbox_forwarding_rule_creation.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
@@ -445,6 +447,3 @@
 - #6242 `rules/linux/builtin/lnx_shell_clear_cmd_history.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6242 `rules/linux/process_creation/proc_creation_lnx_auditctl_disable_audit_subsystem.yml`: NotImplementedError: Case-sensitive string matching is not supported by backend. (while converting rule None)
 - #6238 `rules/windows/builtin/security/win_security_dont_require_preauth_flag_enabled.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6237 `rules/network/firewall/net_firewall_ids_signature_and_eve_corroboration.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6237 `rules/network/firewall/net_firewall_ids_signature_high_priority.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6237 `rules/network/firewall/net_firewall_snortml_gid411_high.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
