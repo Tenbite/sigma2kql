@@ -3,7 +3,67 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-12-17 13:18 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-12-18 12:56 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+
+## [#6797](https://github.com/SigmaHQ/sigma/pull/6797) new: PUA - Chisel Tunneling Tool Execution - Linux
+
+| Rule | Change | Level |
+|---|---|---|
+| [PUA - Chisel Tunneling Tool Execution - Linux](pr-6797/rules/linux/process_creation/proc_creation_lnx_pua_chisel.kql) | new rule | high |
+
+## [#6796](https://github.com/SigmaHQ/sigma/pull/6796) fix: Linux HackTool Execution - correct ebpfkit binary name
+
+| Rule | Change | Level |
+|---|---|---|
+| [Linux HackTool Execution](pr-6796/rules/linux/process_creation/proc_creation_lnx_susp_hktl_execution.kql) | update to existing rule | high |
+
+## [#6793](https://github.com/SigmaHQ/sigma/pull/6793) Add Windows detection rules for APT17 ZxShell execution and Ryuk ransomware file artifacts
+
+| Rule | Change | Level |
+|---|---|---|
+| [Ryuk Ransomware Ransom Note and Encrypted Extension Creation](pr-6793/rules/windows/file/file_event/file_event_win_malware_ryuk_ransomware_indicators.kql) | new rule | critical |
+| [APT17 ZxShell Backdoor Process Execution](pr-6793/rules/windows/process_creation/proc_creation_win_malware_zxshell_execution.kql) | new rule | high |
+
+## [#6792](https://github.com/SigmaHQ/sigma/pull/6792) Add image_load DLL sideloading detection rules for Canon CNMFSUT6.EXE (PhantomScan) and Xunlei sccs.exe (FatalRAT)
+
+| Rule | Change | Level |
+|---|---|---|
+| [Potential DLL Sideloading Via Canon MF Network Scan Utility](pr-6792/rules/windows/image_load/image_load_side_load_canon_cnmfsut6.kql) | new rule | high |
+| [Potential DLL Sideloading Via Xunlei Browser Support Module (sccs.exe)](pr-6792/rules/windows/image_load/image_load_side_load_xunlei_sccs_libpng13.kql) | new rule | high |
+
+## [#6791](https://github.com/SigmaHQ/sigma/pull/6791) Add Silent Oracle SQL*Plus SYSDBA Execution Via Cmd Pipe Rule
+
+| Rule | Change | Level |
+|---|---|---|
+| [Silent Oracle SQL*Plus Execution As SYSDBA Via Cmd Pipe](pr-6791/rules/windows/process_creation/proc_creation_win_cmd_sqlplus_sysdba_piped_execution.kql) | new rule | medium |
+
+## [#6790](https://github.com/SigmaHQ/sigma/pull/6790) Add 'about:' protocol handler to MSHTA suspicious execution rule
+
+| Rule | Change | Level |
+|---|---|---|
+| [MSHTA Execution with Suspicious File Extensions](pr-6790/rules/windows/process_creation/proc_creation_win_mshta_susp_execution.kql) | update to existing rule | high |
+
+## [#6789](https://github.com/SigmaHQ/sigma/pull/6789) new: Binary Execution Via Dynamic Linker
+
+| Rule | Change | Level |
+|---|---|---|
+| [Binary Execution Via Dynamic Linker](pr-6789/rules/linux/process_creation/proc_creation_lnx_binary_execution_via_dynamic_linker.kql) | new rule | high |
+
+## [#6788](https://github.com/SigmaHQ/sigma/pull/6788) new: Process Hidden Via Proc Bind Mount
+
+| Rule | Change | Level |
+|---|---|---|
+| [Process Hidden Via Proc Bind Mount](pr-6788/rules/linux/process_creation/proc_creation_lnx_process_hiding_proc_bind_mount.kql) | new rule | high |
+
+## [#6787](https://github.com/SigmaHQ/sigma/pull/6787) fix: escape unintended ? and * wildcards in rule values
+
+| Rule | Change | Level |
+|---|---|---|
+| [Potential CVE-2026-33829 Exploitation - Windows Snipping Tool Remote File Path URI](pr-6787/rules-emerging-threats/2026/Exploits/CVE-2026-33829/proc_creation_win_exploit_cve_2026_33829.kql) | update to existing rule | high |
+| [Use Icacls to Hide File to Everyone](pr-6787/rules/windows/process_creation/proc_creation_win_icacls_deny.kql) | update to existing rule | medium |
+| [Potential Suspicious Browser Launch From Document Reader Process](pr-6787/rules/windows/process_creation/proc_creation_win_susp_browser_launch_from_document_reader_process.kql) | update to existing rule | medium |
+| [Potential File Download Via MS-AppInstaller Protocol Handler](pr-6787/rules/windows/process_creation/proc_creation_win_susp_ms_appinstaller_download.kql) | update to existing rule | medium |
+| [Potential Persistence Via Event Viewer Events.asp](pr-6787/rules/windows/registry/registry_set/registry_set_persistence_event_viewer_events_asp.kql) | update to existing rule | medium |
 
 ## [#6784](https://github.com/SigmaHQ/sigma/pull/6784) new: Potential CVE-2026-53787 Exploitation - PHP File in Amasty Upload Directory
 
@@ -1319,6 +1379,7 @@ Rebuilt 2026-12-17 13:18 UTC from 300 open pull requests. When a pull request is
 
 | Rule | Change | Level |
 |---|---|---|
+| [Potential System DLL Sideloading From Non System Locations](pr-6306/rules/windows/image_load/image_load_side_load_from_non_system_location.kql) | update to existing rule | high |
 | [LockScreenContentServer Execution From Uncommon Folder](pr-6306/rules/windows/process_creation/proc_creation_win_lockscreencontentserver_uncommon_path.kql) | new rule | high |
 
 ## [#6304](https://github.com/SigmaHQ/sigma/pull/6304) new: detect MCP servers launched via npx or uvx
@@ -1326,12 +1387,6 @@ Rebuilt 2026-12-17 13:18 UTC from 300 open pull requests. When a pull request is
 | Rule | Change | Level |
 |---|---|---|
 | [MCP Server Execution Attempt Via NPX Or UVX](pr-6304/rules/windows/process_creation/proc_creation_win_node_mcp_server_via_npx_or_uvx.kql) | new rule | medium |
-
-## [#6299](https://github.com/SigmaHQ/sigma/pull/6299) fix(rules): account for quoted command lines in bad opsec sacrificial processes
-
-| Rule | Change | Level |
-|---|---|---|
-| [Bad Opsec Defaults Sacrificial Processes With Improper Arguments](pr-6299/rules/windows/process_creation/proc_creation_win_susp_bad_opsec_sacrificial_processes.kql) | update to existing rule | high |
 
 ## [#6293](https://github.com/SigmaHQ/sigma/pull/6293) new: Redis Server Process Writing To SSH Authorized Keys File
 
@@ -1344,13 +1399,6 @@ Rebuilt 2026-12-17 13:18 UTC from 300 open pull requests. When a pull request is
 | Rule | Change | Level |
 |---|---|---|
 | [Potential DbgSrv.EXE Abuse](pr-6285/rules/windows/process_creation/proc_creation_win_dbgsrv_child_process.kql) | new rule | medium |
-
-## [#6280](https://github.com/SigmaHQ/sigma/pull/6280) new: PackClient malware detections
-
-| Rule | Change | Level |
-|---|---|---|
-| [PackClient NvSvc Scheduled Task Creation](pr-6280/rules-emerging-threats/2026/Malware/PackClient/proc_creation_win_malware_packclient_nvsvc_task.kql) | new rule | high |
-| [PackClient Screenshot Worker Execution](pr-6280/rules-emerging-threats/2026/Malware/PackClient/proc_creation_win_malware_packclient_screenshot_worker.kql) | new rule | high |
 
 ## [#6279](https://github.com/SigmaHQ/sigma/pull/6279) 🩺 add regression data from evtx-attack-samples
 
@@ -1546,32 +1594,4 @@ Rebuilt 2026-12-17 13:18 UTC from 300 open pull requests. When a pull request is
 | Rule | Change | Level |
 |---|---|---|
 | [Potential Virtualization/Sandbox Evasion Via WMI Or Registry Recon](pr-6258/rules/windows/process_creation/proc_creation_win_virt_sandbox_evasion_wmi_registry_recon.kql) | new rule | medium |
-
-## [#6255](https://github.com/SigmaHQ/sigma/pull/6255) new: BTR Reforged Exploit
-
-| Rule | Change | Level |
-|---|---|---|
-| [BTR Reforged Kernel Driver Service Changelist ADS Registration](pr-6255/rules-emerging-threats/2026/Exploits/BTR_Reforged/registry_set_win_btr_service_changelist_args.kql) | new rule | high |
-| [Potential NtLoadDriver Syscall Abuse to Load Suspicious Kernel Driver Service](pr-6255/rules/windows/registry/registry_set/registry_set_ntloaddriver_service_type_kernel_driver_by_non_scm.kql) | new rule | medium |
-
-## [#6252](https://github.com/SigmaHQ/sigma/pull/6252) new: Applaunch ClickOnce Activation
-
-| Rule | Change | Level |
-|---|---|---|
-| [Applaunch ClickOnce Activation](pr-6252/rules/windows/process_creation/proc_creation_win_lolbin_applaunch.kql) | new rule | medium |
-
-## [#6242](https://github.com/SigmaHQ/sigma/pull/6242) update: linux anti forensics rules
-
-| Rule | Change | Level |
-|---|---|---|
-| [Linux Kernel Ring Buffer Cleared via Dmesg](pr-6242/rules/linux/process_creation/proc_creation_lnx_dmesg_clear_ring_buffer.kql) | new rule | medium |
-| [File Deletion via Find and Shred](pr-6242/rules/linux/process_creation/proc_creation_lnx_find_exec_shred.kql) | new rule | high |
-| [Shred with Zero-Fill Flag Used to Conceal Deletion](pr-6242/rules/linux/process_creation/proc_creation_lnx_shred_zero_fill.kql) | new rule | medium |
-| [Shell Command History Tampering](pr-6242/rules/linux/process_creation/proc_creation_lnx_susp_history_delete.kql) | update to existing rule | high |
-
-## [#6240](https://github.com/SigmaHQ/sigma/pull/6240) Fix renamed PowerShell detection in decryption pattern rule
-
-| Rule | Change | Level |
-|---|---|---|
-| [PowerShell Execution With Potential Decryption Capabilities](pr-6240/rules/windows/process_creation/proc_creation_win_powershell_decrypt_pattern.kql) | update to existing rule | high |
 

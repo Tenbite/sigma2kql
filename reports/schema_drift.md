@@ -1,6 +1,6 @@
 # Schema drift
 
-Live schema: downloaded from https://xdrinternals.com/FullSchema-latest.json (217 tables)
+Live schema: downloaded from https://xdrinternals.com/FullSchema-latest.json (218 tables)
 
 Compares the schema bundled with pySigma-backend-kusto against the live Defender schema. Validation uses the live schema for every table it lists.
 
@@ -149,7 +149,7 @@ Compares the schema bundled with pySigma-backend-kusto against the live Defender
 ## IdentityInfo
 
 - **Not in the live schema** (queries using these fail validation): AccountDomain` [*](#mdi-only), AssignedRoles` [*](#mdi-only), ChangeSource` [*](#mdi-only), CreatedDateTime` [*](#mdi-only), DistinguishedName` [*](#mdi-only), Manager` [*](#mdi-only), Phone` [*](#mdi-only), ReportId` [*](#mdi-only), SourceProvider` [*](#mdi-only), SourceSystem` [*](#mdi-only), Tags` [*](#mdi-only), Timestamp` [*](#mdi-only), Type` [*](#mdi-only)
-- New columns the backend doesn't know about: AccountDomain, AssignedRoles, BlastRadius, ChangeSource, CompanyName, CreatedDateTime, CriticalityLevel, DeletedDateTime, DistinguishedName, EmployeeId, GroupMembership, IdentityEnvironment, IdentityId, Manager, OnPremObjectId, OtherMailAddresses, Phone, PrivilegedEntraPimRoles, ReportId, RiskLevel, RiskLevelDetails, RiskScore, RiskScoreUpdateTime, RiskStatus, SourceProvider, SourceProviders, SourceSystem, State, Tags, TenantMembershipType, TimeGenerated, Timestamp, Type, UserAccountControl
+- New columns the backend doesn't know about: AccountDomain, AssignedRoles, BlastRadius, ChangeSource, CompanyName, CreatedDateTime, CriticalityLevel, DeletedDateTime, DirectMembershipIds, DistinguishedName, EmployeeId, GroupMembership, IdentityEnvironment, IdentityId, Manager, OnPremObjectId, OtherMailAddresses, Phone, PrivilegedEntraPimRoles, ReportId, RiskLevel, RiskLevelDetails, RiskScore, RiskScoreUpdateTime, RiskStatus, SourceProvider, SourceProviders, SourceSystem, State, Tags, TenantMembershipType, TimeGenerated, Timestamp, Type, UserAccountControl
 
 ## IdentityLogonEvents
 

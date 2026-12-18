@@ -16,7 +16,7 @@
 // References:
 //   - https://github.com/LOLBAS-Project/LOLBAS/blob/58c62744ab84ad3049c09ba2c613f0e744d92c9c/yml/OtherMSBinaries/Dbgsrv.yml
 //   - https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/dbgsrv-command-line-options
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/ef3b3d4c0282e589c70b2f35e2adcf5aff966e6f/rules/windows/process_creation/proc_creation_win_dbgsrv_child_process.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/103b1714d6359874f82255edbddd5d935bef391e/rules/windows/process_creation/proc_creation_win_dbgsrv_child_process.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)

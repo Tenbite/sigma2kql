@@ -1,0 +1,26 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6792 Add image_load DLL sideloading detection rules for Canon CNMFSUT6.EXE (PhantomScan) and Xunlei sccs.exe (FatalRAT)
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6792
+// Pull request author: Simpleend2003
+// Change: new rule
+// Title: Potential DLL Sideloading Via Canon MF Network Scan Utility
+// Sigma ID: 7f4a2e91-8c3b-4d1a-9e65-2b1c8a4f7031
+// Status: experimental | Level: high
+// Author: Simpleend2003
+// Date: 2026-12-18 | Modified: -
+// ATT&CK: defense-evasion, persistence, privilege-escalation, T1574.001
+// Description: Detects DLL sideloading via the signed Canon MF Network Scan Utility (CNMFSUT6.EXE) loading a
+//   non-system DLL or the companion library CNMFSUR6.DLL from outside standard system directories,
+//   as observed in PhantomScan loader campaigns.
+// False positives:
+//   - Legitimate Canon MF Network Scan Utility installations located in custom non-default directories.
+// References:
+//   - https://www.levelblue.com/blogs/spiderlabs-blog/phantomscan-a-multi-stage-malware-loader-abusing-canons-signed-scan-utility
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/de1f38d75f4a6a6c5630357dc236967901e52931/rules/windows/image_load/image_load_side_load_canon_cnmfsut6.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceImageLoadEvents
+| where (InitiatingProcessFolderPath endswith "\\CNMFSUT6.EXE" and FolderPath endswith ".dll") and (not(((FolderPath startswith "C:\\Windows\\System32\\" or FolderPath startswith "C:\\Windows\\SysWOW64\\" or FolderPath startswith "C:\\Windows\\WinSxS\\") or (FolderPath startswith "C:\\Program Files\\Canon\\" or FolderPath startswith "C:\\Program Files (x86)\\Canon\\"))))

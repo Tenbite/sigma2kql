@@ -1,0 +1,31 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6789 new: Binary Execution Via Dynamic Linker
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6789
+// Pull request author: vahidmalekk
+// Change: new rule
+// Title: Binary Execution Via Dynamic Linker
+// Sigma ID: eb67a3b9-b66f-47c8-b8da-497784f40873
+// Status: experimental | Level: high
+// Author: vahid malekmohammadi
+// Date: 2026-12-18 | Modified: -
+// ATT&CK: stealth, T1218
+// Description: Detects a binary executed by invoking the dynamic linker directly (for example "/lib64/ld-
+//   linux-x86-64.so.2 /usr/bin/id"). In this case the executed program is the dynamic linker itself,
+//   which does not occur during normal execution where the linker only acts as an interpreter for
+//   other programs. Adversaries run programs through the loader (ld-linux or ld-musl) to proxy
+//   execution and evade controls and detections that key on the target binary, such as application
+//   allow lists.
+// False positives:
+//   - Build, test or packaging workflows that run binaries through the loader explicitly
+// References:
+//   - https://attack.mitre.org/techniques/T1218/
+//   - https://man7.org/linux/man-pages/man8/ld.so.8.html
+//   - https://gtfobins.github.io/gtfobins/ld.so/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/9c47ce9c8d16058bb8289271c9f2db0675aaa35a/rules/linux/process_creation/proc_creation_lnx_binary_execution_via_dynamic_linker.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where FolderPath contains "/ld-linux" or FolderPath contains "/ld-musl"

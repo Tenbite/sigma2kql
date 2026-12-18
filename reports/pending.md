@@ -1,18 +1,38 @@
 # Pending rules run
 
-- Run: 2026-12-17 13:18 UTC
+- Run: 2026-12-18 12:56 UTC
 - Open pull requests checked: 300 (drafts skipped: 4)
-- Pull requests with converted rules: 151
+- Pull requests with converted rules: 154
 
 | Result | Rule files |
 |---|---|
-| Converted and valid | 815 |
+| Converted and valid | 820 |
 | Failed validation | 6 |
-| Failed conversion | 428 |
-| Skipped (filters) | 74 |
+| Failed conversion | 441 |
+| Skipped (filters) | 72 |
 
 ## Not converted
 
+- #6795 `rules/cloud/aws/cloudtrail/aws_cloudtrail_event_selectors_weakened.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6794 `rules/cloud/aws/cloudtrail/aws_cloudtrail_s3_bucket_policy_public.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6787 `rules-emerging-threats/2010/Exploits/CVE-2010-5278/web_cve_2010_5278_exploitation_attempt.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6787 `rules-emerging-threats/2014/Exploits/CVE-2014-6287/web_cve_2014_6287_hfs_rce.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6787 `rules-emerging-threats/2019/Exploits/CVE-2019-11510/web_cve_2019_11510_pulsesecure_exploit.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6787 `rules-emerging-threats/2020/Exploits/CVE-2020-28188/web_cve_2020_28188_terramaster_rce_exploit.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6787 `rules-emerging-threats/2020/Exploits/CVE-2020-8193/web_cve_2020_8193_8195_citrix_exploit.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6787 `rules-emerging-threats/2021/Exploits/CVE-2021-22005/web_cve_2021_22005_vmware_file_upload.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6787 `rules-emerging-threats/2021/Exploits/CVE-2021-22893/web_cve_2021_22893_pulse_secure_rce_exploit.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6787 `rules-emerging-threats/2021/Exploits/CVE-2021-26814/web_cve_2021_26814_wzuh_rce.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6787 `rules-emerging-threats/2021/Exploits/CVE-2021-27905/web_cve_2021_27905_apache_solr_exploit.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6787 `rules-emerging-threats/2021/Exploits/ProxyShell-Exploit/web_exchange_proxyshell.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6787 `rules-emerging-threats/2021/Malware/Devil-Bait/proxy_malware_devil_bait_c2_communication.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6787 `rules-emerging-threats/2021/TA/UNC2546/web_unc2546_dewmode_php_webshell.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6787 `rules-emerging-threats/2022/Exploits/CVE-2022-21587/web_cve_2022_21587_oracle_ebs.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6787 `rules-emerging-threats/2022/Exploits/CVE-2022-33891/web_cve_2022_33891_spark_shell_command_injection.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6787 `rules-emerging-threats/2025/Exploits/CVE-2025-4427/web_invanti_epmm_cve_2025_4427_and_cve_2025_4428.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6787 `rules/windows/builtin/appxdeployment_server/win_appxdeployment_server_full_trust_package_installation.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6787 `rules/windows/builtin/wmi/win_wmi_persistence.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6787 `rules/windows/powershell/powershell_module/posh_pm_hktl_evil_winrm_execution.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6785 `rules-emerging-threats/2026/Exploits/CVE-2026-136716/web_exploit_cve_2026_136716_drupal_installer_reentry.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6782 `rules/windows/process_access/proc_access_win_susp_direct_ntopenprocess_call.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6781 `rules/cloud/m365/audit/microsoft365_bypass_conditional_access.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
@@ -440,10 +460,3 @@
 - #6262 `rules/windows/builtin/security/win_security_susp_scheduled_task_creation.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6262 `rules/windows/powershell/powershell_script/posh_ps_cmdlet_scheduled_task.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6257 `rules/cloud/aws/cloudtrail/aws_secretsmanager_batch_secret_retrieval.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6255 `rules-emerging-threats/2026/Exploits/BTR_Reforged/create_stream_hash_btr_sys_changelist_ads_creation.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6253 `rules/web/proxy_generic/proxy_steam_phishing_domain.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6243 `rules/cloud/azure/audit_logs/azure_ad_admin_changed_authentication_method_of_another_user.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6242 `rules/linux/auditd/syscall/lnx_auditd_clean_disable_dmesg_logs_via_syslog.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6242 `rules/linux/builtin/lnx_shell_clear_cmd_history.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6242 `rules/linux/process_creation/proc_creation_lnx_auditctl_disable_audit_subsystem.yml`: NotImplementedError: Case-sensitive string matching is not supported by backend. (while converting rule None)
-- #6238 `rules/windows/builtin/security/win_security_dont_require_preauth_flag_enabled.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:

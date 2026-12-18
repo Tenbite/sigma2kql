@@ -1,0 +1,28 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6791 Add Silent Oracle SQL*Plus SYSDBA Execution Via Cmd Pipe Rule
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6791
+// Pull request author: Hazem-Akkouh
+// Change: new rule
+// Title: Silent Oracle SQL*Plus Execution As SYSDBA Via Cmd Pipe
+// Sigma ID: 8e049154-cc08-4188-9d06-f5239323db67
+// Status: experimental | Level: medium
+// Author: Hazem Akkouh
+// Date: 2026-12-18 | Modified: -
+// ATT&CK: execution, T1059.003
+// Description: Detects cmd.exe piping input into Oracle SQL*Plus with OS-authenticated SYSDBA privileges ("/ as
+//   sysdba"). This allows SQL statements to be executed silently with the highest database
+//   privileges and without a password prompt. This technique was used by the 2016 Bangladesh Bank
+//   SWIFT toolkit (evtdiag.exe) to delete and alter transaction records.
+// False positives:
+//   - Scheduled database maintenance or backup scripts run by DBAs. Exclude known service accounts.
+// References:
+//   - https://baesystemsai.blogspot.com/2016/04/two-bytes-to-951m.html
+//   - https://github.com/Hazem-Akkouh/sentry-bbm-detection/blob/b197d4bfc6cc5b291d0f5ccc7154a890fed239d0/SENTRY01.md
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/1992f2fbc6d198641841bce03aa551856ba995c7/rules/windows/process_creation/proc_creation_win_cmd_sqlplus_sysdba_piped_execution.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "\\cmd.exe" or ProcessVersionInfoOriginalFileName =~ "Cmd.Exe") and (ProcessCommandLine contains "echo" and ProcessCommandLine contains "sqlplus" and ProcessCommandLine contains "as sysdba")

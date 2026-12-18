@@ -1,0 +1,28 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6797 new: PUA - Chisel Tunneling Tool Execution - Linux
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6797
+// Pull request author: mayafalharbi
+// Change: new rule
+// Title: PUA - Chisel Tunneling Tool Execution - Linux
+// Sigma ID: 4cd2d9d7-f4bd-425b-95ab-d788430b418d
+// Status: experimental | Level: high
+// Author: Maya Alharbi
+// Date: 2026-12-18 | Modified: -
+// ATT&CK: command-and-control, T1090.001
+// Description: Detects execution of the Chisel tunneling tool on Linux, based on its image name or on
+//   characteristic command line arguments when the binary has been renamed. Attackers use Chisel to
+//   create tunnels and reverse SOCKS proxies in order to pivot into internal networks.
+// False positives:
+//   - Legitimate use of Chisel by administrators or developers
+//   - Other tools with similar command line arguments
+// References:
+//   - https://github.com/jpillora/chisel/
+//   - https://arcticwolf.com/resources/blog/lorenz-ransomware-chiseling-in/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/7ce906d4bae6e1de1e4597956f258c1351764291/rules/linux/process_creation/proc_creation_lnx_pua_chisel.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "/chisel" and (ProcessCommandLine contains " client" or ProcessCommandLine contains " server")) or (ProcessCommandLine contains " server " and ProcessCommandLine contains " --reverse") or (ProcessCommandLine contains " client " and ProcessCommandLine contains " R:")

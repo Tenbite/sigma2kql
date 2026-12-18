@@ -1,0 +1,29 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6788 new: Process Hidden Via Proc Bind Mount
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6788
+// Pull request author: vahidmalekk
+// Change: new rule
+// Title: Process Hidden Via Proc Bind Mount
+// Sigma ID: da3e9703-023e-48fe-bcc4-ffa031b473e6
+// Status: experimental | Level: high
+// Author: vahid malekmohammadi
+// Date: 2026-12-18 | Modified: -
+// ATT&CK: stealth, T1564
+// Description: Detects a process being hidden by bind-mounting a directory over its "/proc/<pid>" entry using
+//   the mount command. The target process keeps running but disappears from "/proc", "ps" and "top",
+//   which read process information from procfs. This covers invocation through the mount command. A
+//   direct mount(2) syscall, which produces the same effect, is not visible through process creation
+//   telemetry.
+// False positives:
+//   - Container or sandbox runtimes that bind-mount paths under a numeric "/proc/<pid>" directory. Investigate the targeted pid and the mount source.
+// References:
+//   - https://attack.mitre.org/techniques/T1564/
+//   - https://man7.org/linux/man-pages/man2/mount.2.html
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/75bd3150e7e26918bb6ceaf5a2c9b10e552ffd18/rules/linux/process_creation/proc_creation_lnx_process_hiding_proc_bind_mount.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where FolderPath endswith "/mount" and ProcessCommandLine contains "bind" and ProcessCommandLine matches regex "/proc/[0-9]+"
