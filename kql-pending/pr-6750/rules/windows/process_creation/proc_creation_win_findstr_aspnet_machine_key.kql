@@ -1,0 +1,30 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6750 Add ASP.NET machine key discovery and registry-access detections
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6750
+// Pull request author: 4ndr3w6
+// Change: new rule
+// Title: Findstr Search For ASP.NET Machine Key Values
+// Sigma ID: e791ad37-745d-4b57-ad13-8dc51dba6f3a
+// Status: experimental | Level: medium
+// Author: Andrew Schwartz (@4ndr3w6), Huntress Labs
+// Date: 2026-12-18 | Modified: -
+// ATT&CK: credential-access, T1552.001
+// Description: Detects "find.exe" or "findstr.exe" searching for ASP.NET machine-key material by its
+//   configuration attribute names (decryptionKey, machineKey, validationKey). Attackers use this to
+//   pull the ViewState signing and encryption keys out of web.config, machine.config, or other
+//   configuration files. Observed during NemesIIS (CVE-2026-142748) post-exploitation, but the
+//   behavior applies to any attack targeting ASP.NET machine keys.
+// False positives:
+//   - Administrators or developers troubleshooting ASP.NET machine-key configuration
+// References:
+//   - https://www.sophos.com/en-us/blog/nemesiis-exploitation-targets-asp-net-machine-keys
+//   - https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet
+//   - https://www.slcyber.io/research/nemesiis-writeup
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/d3aa402087dfdb7fd48b8c9714a10540b995b44e/rules/windows/process_creation/proc_creation_win_findstr_aspnet_machine_key.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where ((FolderPath endswith "\\find.exe" or FolderPath endswith "\\findstr.exe") or (ProcessVersionInfoOriginalFileName in~ ("FIND.EXE", "FINDSTR.EXE"))) and (ProcessCommandLine contains "decryptionKey" or ProcessCommandLine contains "machineKey" or ProcessCommandLine contains "validationKey")

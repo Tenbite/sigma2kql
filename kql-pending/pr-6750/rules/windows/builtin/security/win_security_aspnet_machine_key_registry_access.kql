@@ -1,0 +1,31 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6750 Add ASP.NET machine key discovery and registry-access detections
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6750
+// Pull request author: 4ndr3w6
+// Change: new rule
+// Title: ASP.NET Machine Key Registry Access
+// Sigma ID: 9471b064-376e-4fcd-8fc1-26b1ee5a50a4
+// Status: experimental | Level: medium
+// Author: Andrew Schwartz (@4ndr3w6), Huntress Labs
+// Date: 2026-12-18 | Modified: -
+// ATT&CK: credential-access, T1552.002
+// Description: Detects access to the ASP.NET registry locations that store the auto-generated machine keys
+//   (AutoGenKeys / AutoGenKeyV4) by a process other than the expected IIS/ASP.NET runtime. These
+//   values hold the ViewState validation and decryption material, so reading them from an unexpected
+//   process can indicate machine-key theft. Observed during NemesIIS (CVE-2026-142748) post-
+//   exploitation, but the behavior applies to any attack targeting ASP.NET machine keys.
+// False positives:
+//   - The ASP.NET runtime or other first-party service accounts reading their own machine keys. Baseline the processes that legitimately access these keys in your environment and extend the filter accordingly.
+// References:
+//   - https://www.sophos.com/en-us/blog/nemesiis-exploitation-targets-asp-net-machine-keys
+//   - https://support.microsoft.com/en-us/servicing/dotnetframework/troubleshooting/resolving-view-state-message-authentication-code-mac-errors
+//   - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4663
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/d3aa402087dfdb7fd48b8c9714a10540b995b44e/rules/windows/builtin/security/win_security_aspnet_machine_key_registry_access.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 1 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where (RegistryKey matches regex @"(?i)\\Microsoft\\ASP\.NET.*$" and RegistryKey contains "AutoGenKey") and (not((InitiatingProcessFolderPath endswith "\\inetsrv\\w3wp.exe" or InitiatingProcessFolderPath endswith "\\inetinfo.exe")))

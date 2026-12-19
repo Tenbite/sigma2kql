@@ -25453,7 +25453,7 @@
   "table": "DeviceProcessEvents",
   "title": "Use Icacls to Hide File to Everyone",
   "validation": "passed",
-  "wildcard_rewrites": 0
+  "wildcard_rewrites": 1
  },
  "rules/windows/process_creation/proc_creation_win_ieexec_download.yml": {
   "attack": [

@@ -17,6 +17,7 @@ The backend left a Sigma `*` wildcard inside a `contains`/`endswith`/`==` compar
 | Windows Defender Exclusion List Modified | medium | 1 | [win_security_windows_defender_exclusions_registry_modified.kql](../kql/rules/windows/builtin/security/win_security_windows_defender_exclusions_registry_modified.kql) |
 | Hiding Files with Attrib.exe | medium | 2 | [proc_creation_win_attrib_hiding_files.kql](../kql/rules/windows/process_creation/proc_creation_win_attrib_hiding_files.kql) |
 | Greedy File Deletion Using Del | medium | 4 | [proc_creation_win_cmd_del_greedy_deletion.kql](../kql/rules/windows/process_creation/proc_creation_win_cmd_del_greedy_deletion.kql) |
+| Use Icacls to Hide File to Everyone | medium | 1 | [proc_creation_win_icacls_deny.kql](../kql/rules/windows/process_creation/proc_creation_win_icacls_deny.kql) |
 | Microsoft IIS Service Account Password Dumped | high | 1 | [proc_creation_win_iis_appcmd_service_account_password_dumped.kql](../kql/rules/windows/process_creation/proc_creation_win_iis_appcmd_service_account_password_dumped.kql) |
 | Computer Discovery And Export Via Get-ADComputer Cmdlet | medium | 1 | [proc_creation_win_powershell_computer_discovery_get_adcomputer.kql](../kql/rules/windows/process_creation/proc_creation_win_powershell_computer_discovery_get_adcomputer.kql) |
 | PowerShell Execution With Potential Decryption Capabilities | high | 2 | [proc_creation_win_powershell_decrypt_pattern.kql](../kql/rules/windows/process_creation/proc_creation_win_powershell_decrypt_pattern.kql) |

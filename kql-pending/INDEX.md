@@ -3,7 +3,19 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-12-18 12:56 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-12-19 12:24 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+
+## [#6806](https://github.com/SigmaHQ/sigma/pull/6806) fix: Suspicious Execution of Powershell with Base64 - add windash modifier to catch slash/Unicode-dash flag variants
+
+| Rule | Change | Level |
+|---|---|---|
+| [Suspicious Execution of Powershell with Base64](pr-6806/rules/windows/process_creation/proc_creation_win_powershell_encode.kql) | update to existing rule | medium |
+
+## [#6798](https://github.com/SigmaHQ/sigma/pull/6798) new: Bindfltapi.DLL Loaded By Uncommon Process
+
+| Rule | Change | Level |
+|---|---|---|
+| [Bindfltapi.DLL Loaded By Uncommon Process](pr-6798/rules/windows/image_load/image_load_bindfltapi_susp_load.kql) | new rule | medium |
 
 ## [#6797](https://github.com/SigmaHQ/sigma/pull/6797) new: PUA - Chisel Tunneling Tool Execution - Linux
 
@@ -54,16 +66,6 @@ Rebuilt 2026-12-18 12:56 UTC from 300 open pull requests. When a pull request is
 | Rule | Change | Level |
 |---|---|---|
 | [Process Hidden Via Proc Bind Mount](pr-6788/rules/linux/process_creation/proc_creation_lnx_process_hiding_proc_bind_mount.kql) | new rule | high |
-
-## [#6787](https://github.com/SigmaHQ/sigma/pull/6787) fix: escape unintended ? and * wildcards in rule values
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potential CVE-2026-33829 Exploitation - Windows Snipping Tool Remote File Path URI](pr-6787/rules-emerging-threats/2026/Exploits/CVE-2026-33829/proc_creation_win_exploit_cve_2026_33829.kql) | update to existing rule | high |
-| [Use Icacls to Hide File to Everyone](pr-6787/rules/windows/process_creation/proc_creation_win_icacls_deny.kql) | update to existing rule | medium |
-| [Potential Suspicious Browser Launch From Document Reader Process](pr-6787/rules/windows/process_creation/proc_creation_win_susp_browser_launch_from_document_reader_process.kql) | update to existing rule | medium |
-| [Potential File Download Via MS-AppInstaller Protocol Handler](pr-6787/rules/windows/process_creation/proc_creation_win_susp_ms_appinstaller_download.kql) | update to existing rule | medium |
-| [Potential Persistence Via Event Viewer Events.asp](pr-6787/rules/windows/registry/registry_set/registry_set_persistence_event_viewer_events_asp.kql) | update to existing rule | medium |
 
 ## [#6784](https://github.com/SigmaHQ/sigma/pull/6784) new: Potential CVE-2026-53787 Exploitation - PHP File in Amasty Upload Directory
 
@@ -190,11 +192,14 @@ Rebuilt 2026-12-18 12:56 UTC from 300 open pull requests. When a pull request is
 | [Download Utility Executed By Script Inside Git Directory - macOS](pr-6759/rules/macos/process_creation/proc_creation_macos_git_dir_script_download.kql) | new rule | high |
 | [Git Executes Shell Script Stored Inside Git Directory - macOS](pr-6759/rules/macos/process_creation/proc_creation_macos_git_spawn_shell_script_in_git_dir.kql) | new rule | medium |
 
-## [#6750](https://github.com/SigmaHQ/sigma/pull/6750) New: ASP.NET Machine Key Discovery From IIS Worker Process
+## [#6750](https://github.com/SigmaHQ/sigma/pull/6750) Add ASP.NET machine key discovery and registry-access detections
 
 | Rule | Change | Level |
 |---|---|---|
-| [ASP.NET Machine Key Discovery From IIS Worker Process](pr-6750/rules-emerging-threats/2026/Exploits/CVE-2026-142748/proc_creation_win_iis_machine_key_discovery.kql) | new rule | high |
+| [ASP.NET Machine Key Registry Access](pr-6750/rules/windows/builtin/security/win_security_aspnet_machine_key_registry_access.kql) | new rule | medium |
+| [ASP.NET Machine Key Discovery Via Admin Tooling](pr-6750/rules/windows/process_creation/proc_creation_win_aspnet_machine_key_discovery_tooling.kql) | new rule | medium |
+| [Findstr Search For ASP.NET Machine Key Values](pr-6750/rules/windows/process_creation/proc_creation_win_findstr_aspnet_machine_key.kql) | new rule | medium |
+| [Reg.EXE Query Of ASP.NET Machine Keys](pr-6750/rules/windows/process_creation/proc_creation_win_reg_query_aspnet_machine_keys.kql) | new rule | medium |
 
 ## [#6749](https://github.com/SigmaHQ/sigma/pull/6749) Add Windows detection rules for credential access and lateral movement
 
@@ -1556,42 +1561,4 @@ Rebuilt 2026-12-18 12:56 UTC from 300 open pull requests. When a pull request is
 | [ServiceDll Hijack](pr-6279/rules/windows/registry/registry_set/registry_set_servicedll_hijack.kql) | update to existing rule | medium |
 | [RDP Sensitive Settings Changed](pr-6279/rules/windows/registry/registry_set/registry_set_terminal_server_tampering.kql) | update to existing rule | high |
 | [UAC Disabled](pr-6279/rules/windows/registry/registry_set/registry_set_uac_disable.kql) | update to existing rule | medium |
-
-## [#6274](https://github.com/SigmaHQ/sigma/pull/6274) Add 3 rules from a PyArmor-obfuscated PyInstaller loader detonation
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potential PyArmor Obfuscated PyInstaller Payload Extraction](pr-6274/rules/windows/file/file_event/file_event_win_pyarmor_runtime_in_pyinstaller_extraction.kql) | new rule | medium |
-| [Suspicious Double Extension Executable Launched From User Writable Path](pr-6274/rules/windows/process_creation/proc_creation_win_double_extension_exec_user_writable.kql) | new rule | high |
-| [Suspicious Microsoft Defender Exclusion Added Via WMIC](pr-6274/rules/windows/process_creation/proc_creation_win_wmic_defender_exclusion_added.kql) | new rule | high |
-
-## [#6273](https://github.com/SigmaHQ/sigma/pull/6273) Add AmnesiaStealer macOS Detection Rules
-
-| Rule | Change | Level |
-|---|---|---|
-| [AmnesiaStealer File Artifacts](pr-6273/rules-emerging-threats/2026/Malware/AmnesiaStealer/file_event_macos_malware_amnesiastealer_artifacts.kql) | new rule | high |
-| [AmnesiaStealer Headless Browser Remote Debugging Hijack](pr-6273/rules-emerging-threats/2026/Malware/AmnesiaStealer/proc_creation_macos_malware_amnesiastealer_browser_debug_hijack.kql) | new rule | high |
-| [AmnesiaStealer ClickFix Loader Execution](pr-6273/rules-emerging-threats/2026/Malware/AmnesiaStealer/proc_creation_macos_malware_amnesiastealer_clickfix_loader.kql) | new rule | critical |
-| [AmnesiaStealer Login Keychain Unlock Via Phished Password](pr-6273/rules-emerging-threats/2026/Malware/AmnesiaStealer/proc_creation_macos_malware_amnesiastealer_keychain_unlock.kql) | new rule | high |
-| [AmnesiaStealer Payload Staging And Gatekeeper Bypass](pr-6273/rules-emerging-threats/2026/Malware/AmnesiaStealer/proc_creation_macos_malware_amnesiastealer_payload_staging.kql) | new rule | high |
-| [AmnesiaStealer Privileged Collection Via Piped Password](pr-6273/rules-emerging-threats/2026/Malware/AmnesiaStealer/proc_creation_macos_malware_amnesiastealer_sudo_password_abuse.kql) | new rule | high |
-| [AmnesiaStealer TCC Bypass Via APFS Snapshot Mount](pr-6273/rules-emerging-threats/2026/Malware/AmnesiaStealer/proc_creation_macos_malware_amnesiastealer_tcc_snapshot_bypass.kql) | new rule | high |
-
-## [#6264](https://github.com/SigmaHQ/sigma/pull/6264) New Rule: Potential Indirect Command Execution Via XBootMgr.EXE
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potential Indirect Command Execution Via XBootMgr.EXE](pr-6264/rules/windows/process_creation/proc_creation_win_xbootmgr_indirect_command_execution.kql) | new rule | medium |
-
-## [#6262](https://github.com/SigmaHQ/sigma/pull/6262) new: add coverage for schtasks creation via Schedule.Service ComObject
-
-| Rule | Change | Level |
-|---|---|---|
-| [Powershell Create Scheduled Task via CommandLine](pr-6262/rules/windows/process_creation/proc_creation_win_powershell_create_schtasks.kql) | new rule | medium |
-
-## [#6258](https://github.com/SigmaHQ/sigma/pull/6258) New rule: Potential Virtualization/Sandbox Evasion Via WMI Or Registry Recon
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potential Virtualization/Sandbox Evasion Via WMI Or Registry Recon](pr-6258/rules/windows/process_creation/proc_creation_win_virt_sandbox_evasion_wmi_registry_recon.kql) | new rule | medium |
 
