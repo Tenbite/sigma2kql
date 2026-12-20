@@ -1,18 +1,25 @@
 # Pending rules run
 
-- Run: 2026-12-19 12:24 UTC
+- Run: 2026-12-20 12:30 UTC
 - Open pull requests checked: 300 (drafts skipped: 4)
-- Pull requests with converted rules: 150
+- Pull requests with converted rules: 148
 
 | Result | Rule files |
 |---|---|
-| Converted and valid | 807 |
+| Converted and valid | 801 |
 | Failed validation | 6 |
-| Failed conversion | 434 |
+| Failed conversion | 437 |
 | Skipped (filters) | 74 |
 
 ## Not converted
 
+- #6810 `rules/cloud/azure/audit_logs/azure_service_principal_credential_added.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6809 `rules-emerging-threats/2025/Exploits/CVE-2025-24813/web_exploit_cve_2025_24813_tomcat_partial_put_session.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6809 `rules-emerging-threats/2025/Exploits/CVE-2025-4123/web_exploit_cve_2025_4123_grafana_open_redirect.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6809 `rules-emerging-threats/2025/Exploits/CVE-2025-64446/web_exploit_cve_2025_64446_fortiweb_auth_bypass.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6808 `rules/cloud/azure/activity_logs/azure_blob_container_immutability_protection_removed.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6808 `rules/cloud/azure/activity_logs/azure_resource_lock_deleted.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6807 `rules-emerging-threats/2026/Exploits/CVE-2026-145930/lnx_auditd_exploit_cve_2026_145930_ktls_setsockopt.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6805 `rules/cloud/m365/audit/microsoft365_sharepoint_anonymous_link_created.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6804 `rules/cloud/gcp/audit/gcp_service_account_key_created.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6803 `rules/cloud/azure/audit_logs/azure_group_user_addition.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
@@ -198,8 +205,6 @@
 - #6511 `rules-threat-hunting/cloud/azure/audit_logs/azure_ad_user_created.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6510 `rules/linux/auditd/path/lnx_auditd_systemd_timer_creation.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6507 `rules/identity/okta/okta_policy_rule_modified_or_deleted.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6506 `rules-emerging-threats/2026/Exploits/php2shell/web_error_php_exploit_php2shell_indicators.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6506 `rules/web/product/apache/web_apache_segfault.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6503 `rules-emerging-threats/2026/Malware/LiteLLM-PyPI-Compromise/dns_query_win_malware_litellm_pypi_compromise_c2.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6503 `rules-emerging-threats/2026/Malware/LiteLLM-PyPI-Compromise/proxy_malware_litellm_pypi_compromise_exfiltration.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6501 `rules/cloud/aws/cloudtrail/aws_iam_policy_version_wildcard_actions_set_default.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
@@ -451,5 +456,3 @@
 - #6279 `rules/windows/process_creation/proc_creation_win_wmiprvse_spawning_process.yml`: A value of type string or dynamic expected. (at 93)
 - #6279 `rules/windows/registry/registry_event/registry_event_new_dll_added_to_appinit_dlls_registry_key.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: NewName. Invalid SigmaDetectionItem field name encountered: AccessMask. Invalid SigmaDetectionItem field name encountered: AccessMask. Invalid SigmaDetectionItem field name encountered: Properties. Invalid SigmaDetectionIte
 - #6279 `rules/windows/wmi_event/sysmon_wmi_susp_scripting.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6278 `rules/cloud/azure/audit_logs/azure_app_federated_identity_credential_added.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6277 `rules/cloud/azure/audit_logs/azure_app_end_user_consent_mailbox_offline_scopes.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:

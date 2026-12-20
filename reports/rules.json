@@ -5039,6 +5039,12 @@
   "result": "skipped",
   "title": ""
  },
+ "rules-emerging-threats/2026/Exploits/php2shell/web_error_php_exploit_php2shell_indicators.yml": {
+  "logsource": "webserver",
+  "reason": "filtered (status=experimental, level=high)",
+  "result": "skipped",
+  "title": ""
+ },
  "rules-emerging-threats/2026/Malware/Axios-NPM-Compromise/file_event_lnx_axios_npm_compromise_indicators.yml": {
   "logsource": "linux/file_event",
   "reason": "filtered (status=experimental, level=high)",
@@ -10577,6 +10583,23 @@
   "validation": "passed",
   "wildcard_rewrites": 0
  },
+ "rules/linux/process_creation/proc_creation_lnx_susp_webserver_child_process.yml": {
+  "attack": [
+   "initial-access",
+   "persistence",
+   "T1190",
+   "T1505.003"
+  ],
+  "id": "818f7b24-0fba-4c49-a073-8b755573b9c7",
+  "kql": "kql/rules/linux/process_creation/proc_creation_lnx_susp_webserver_child_process.kql",
+  "level": "high",
+  "result": "converted",
+  "status": "test",
+  "table": "DeviceProcessEvents",
+  "title": "Suspicious Web Server Child Process - Linux",
+  "validation": "passed",
+  "wildcard_rewrites": 0
+ },
  "rules/linux/process_creation/proc_creation_lnx_system_info_discovery.yml": {
   "logsource": "linux/process_creation",
   "reason": "filtered (status=stable, level=informational)",
@@ -10690,21 +10713,6 @@
   "status": "test",
   "table": "DeviceProcessEvents",
   "title": "Vim GTFOBin Abuse - Linux",
-  "validation": "passed",
-  "wildcard_rewrites": 0
- },
- "rules/linux/process_creation/proc_creation_lnx_webshell_detection.yml": {
-  "attack": [
-   "persistence",
-   "T1505.003"
-  ],
-  "id": "818f7b24-0fba-4c49-a073-8b755573b9c7",
-  "kql": "kql/rules/linux/process_creation/proc_creation_lnx_webshell_detection.kql",
-  "level": "high",
-  "result": "converted",
-  "status": "test",
-  "table": "DeviceProcessEvents",
-  "title": "Linux Webshell Indicators",
   "validation": "passed",
   "wildcard_rewrites": 0
  },
@@ -11952,7 +11960,7 @@
   "logsource": "apache",
   "reason": "SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:",
   "result": "failed",
-  "title": "Apache Segmentation Fault"
+  "title": "Apache Worker Child Segmentation Fault"
  },
  "rules/web/product/apache/web_apache_threading_error.yml": {
   "logsource": "apache",
@@ -30258,7 +30266,7 @@
   "result": "converted",
   "status": "test",
   "table": "DeviceProcessEvents",
-  "title": "PUA - PingCastle Execution From Potentially Suspicious Parent",
+  "title": "PUA - PingCastle Execution From Suspicious Parent",
   "validation": "passed",
   "wildcard_rewrites": 0
  },
@@ -35291,6 +35299,84 @@
   "validation": "passed",
   "wildcard_rewrites": 0
  },
+ "rules/windows/process_creation/proc_creation_win_susp_webserver_child_process.yml": {
+  "attack": [
+   "persistence",
+   "initial-access",
+   "T1505.003",
+   "T1190"
+  ],
+  "id": "8202070f-edeb-4d31-a010-a26c72ac5600",
+  "kql": "kql/rules/windows/process_creation/proc_creation_win_susp_webserver_child_process.kql",
+  "level": "high",
+  "result": "converted",
+  "status": "test",
+  "table": "DeviceProcessEvents",
+  "title": "Suspicious Process By Web Server Process",
+  "validation": "passed",
+  "wildcard_rewrites": 0
+ },
+ "rules/windows/process_creation/proc_creation_win_susp_webserver_child_process_hacking.yml": {
+  "attack": [
+   "initial-access",
+   "persistence",
+   "discovery",
+   "T1190",
+   "T1505.003",
+   "T1018",
+   "T1033",
+   "T1087"
+  ],
+  "id": "4ebc877f-4612-45cb-b3a5-8e3834db36c9",
+  "kql": "kql/rules/windows/process_creation/proc_creation_win_susp_webserver_child_process_hacking.kql",
+  "level": "high",
+  "result": "converted",
+  "status": "test",
+  "table": "DeviceProcessEvents",
+  "title": "Suspicious Web Server Child Process Hacking Activity",
+  "validation": "passed",
+  "wildcard_rewrites": 0
+ },
+ "rules/windows/process_creation/proc_creation_win_susp_webserver_child_process_recon.yml": {
+  "attack": [
+   "initial-access",
+   "persistence",
+   "discovery",
+   "T1190",
+   "T1505.003",
+   "T1018",
+   "T1033",
+   "T1087"
+  ],
+  "id": "bed2a484-9348-4143-8a8a-b801c979301c",
+  "kql": "kql/rules/windows/process_creation/proc_creation_win_susp_webserver_child_process_recon.kql",
+  "level": "high",
+  "result": "converted",
+  "status": "test",
+  "table": "DeviceProcessEvents",
+  "title": "Suspicious Web Server Child Process Reconnaissance Activity",
+  "validation": "passed",
+  "wildcard_rewrites": 0
+ },
+ "rules/windows/process_creation/proc_creation_win_susp_webserver_child_process_scripting_enum.yml": {
+  "attack": [
+   "initial-access",
+   "persistence",
+   "discovery",
+   "T1190",
+   "T1505.003",
+   "T1518"
+  ],
+  "id": "f64e5c19-879c-4bae-b471-6d84c8339677",
+  "kql": "kql/rules/windows/process_creation/proc_creation_win_susp_webserver_child_process_scripting_enum.kql",
+  "level": "high",
+  "result": "converted",
+  "status": "test",
+  "table": "DeviceProcessEvents",
+  "title": "Suspicious Web Server Child Process Scripting Utility Enumeration",
+  "validation": "passed",
+  "wildcard_rewrites": 0
+ },
  "rules/windows/process_creation/proc_creation_win_susp_whoami_as_param.yml": {
   "attack": [
    "discovery",
@@ -36735,76 +36821,6 @@
   "status": "test",
   "table": "DeviceProcessEvents",
   "title": "Chopper Webshell Process Pattern",
-  "validation": "passed",
-  "wildcard_rewrites": 0
- },
- "rules/windows/process_creation/proc_creation_win_webshell_hacking.yml": {
-  "attack": [
-   "persistence",
-   "discovery",
-   "T1505.003",
-   "T1018",
-   "T1033",
-   "T1087"
-  ],
-  "id": "4ebc877f-4612-45cb-b3a5-8e3834db36c9",
-  "kql": "kql/rules/windows/process_creation/proc_creation_win_webshell_hacking.kql",
-  "level": "high",
-  "result": "converted",
-  "status": "test",
-  "table": "DeviceProcessEvents",
-  "title": "Webshell Hacking Activity Patterns",
-  "validation": "passed",
-  "wildcard_rewrites": 0
- },
- "rules/windows/process_creation/proc_creation_win_webshell_recon_commands_and_processes.yml": {
-  "attack": [
-   "persistence",
-   "discovery",
-   "T1505.003",
-   "T1018",
-   "T1033",
-   "T1087"
-  ],
-  "id": "bed2a484-9348-4143-8a8a-b801c979301c",
-  "kql": "kql/rules/windows/process_creation/proc_creation_win_webshell_recon_commands_and_processes.kql",
-  "level": "high",
-  "result": "converted",
-  "status": "test",
-  "table": "DeviceProcessEvents",
-  "title": "Webshell Detection With Command Line Keywords",
-  "validation": "passed",
-  "wildcard_rewrites": 0
- },
- "rules/windows/process_creation/proc_creation_win_webshell_susp_process_spawned_from_webserver.yml": {
-  "attack": [
-   "persistence",
-   "initial-access",
-   "T1505.003",
-   "T1190"
-  ],
-  "id": "8202070f-edeb-4d31-a010-a26c72ac5600",
-  "kql": "kql/rules/windows/process_creation/proc_creation_win_webshell_susp_process_spawned_from_webserver.kql",
-  "level": "high",
-  "result": "converted",
-  "status": "test",
-  "table": "DeviceProcessEvents",
-  "title": "Suspicious Process By Web Server Process",
-  "validation": "passed",
-  "wildcard_rewrites": 0
- },
- "rules/windows/process_creation/proc_creation_win_webshell_tool_recon.yml": {
-  "attack": [
-   "persistence",
-   "T1505.003"
-  ],
-  "id": "f64e5c19-879c-4bae-b471-6d84c8339677",
-  "kql": "kql/rules/windows/process_creation/proc_creation_win_webshell_tool_recon.kql",
-  "level": "high",
-  "result": "converted",
-  "status": "test",
-  "table": "DeviceProcessEvents",
-  "title": "Webshell Tool Reconnaissance Activity",
   "validation": "passed",
   "wildcard_rewrites": 0
  },

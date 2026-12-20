@@ -3,7 +3,7 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-12-19 12:24 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-12-20 12:30 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
 
 ## [#6806](https://github.com/SigmaHQ/sigma/pull/6806) fix: Suspicious Execution of Powershell with Base64 - add windash modifier to catch slash/Unicode-dash flag variants
 
@@ -163,12 +163,6 @@ Rebuilt 2026-12-19 12:24 UTC from 300 open pull requests. When a pull request is
 | [Suspicious Child Process Of Wermgr.EXE](pr-6768/rules/windows/process_creation/proc_creation_win_wermgr_susp_child_process.kql) | update to existing rule | high |
 | [Suspicious WmiPrvSE Child Process](pr-6768/rules/windows/process_creation/proc_creation_win_wmiprvse_susp_child_processes.kql) | update to existing rule | high |
 | [Cscript/Wscript Potentially Suspicious Child Process](pr-6768/rules/windows/process_creation/proc_creation_win_wscript_cscript_susp_child_processes.kql) | update to existing rule | medium |
-
-## [#6767](https://github.com/SigmaHQ/sigma/pull/6767) fix: require suspicious parent path in PingCastle script detection
-
-| Rule | Change | Level |
-|---|---|---|
-| [PUA - PingCastle Execution From Potentially Suspicious Parent](pr-6767/rules/windows/process_creation/proc_creation_win_pua_pingcastle_script_parent.kql) | update to existing rule | high |
 
 ## [#6766](https://github.com/SigmaHQ/sigma/pull/6766) fix: pair metadata and file name per binary in renamed binary rules
 
@@ -684,16 +678,6 @@ Rebuilt 2026-12-19 12:24 UTC from 300 open pull requests. When a pull request is
 |---|---|---|
 | [Drop Binaries Into Print Processor Directory](pr-6508/rules/windows/file/file_event/file_event_win_susp_print_processor_folder_drop.kql) | new rule | high |
 | [Potential Print Processor Persistence Via Registry](pr-6508/rules/windows/registry/registry_set/registry_set_win_print_processor_persistence.kql) | new rule | high |
-
-## [#6506](https://github.com/SigmaHQ/sigma/pull/6506) new: Add php2shell (CVE-2026-109618/9) detection rules and update existing webshell coverage
-
-| Rule | Change | Level |
-|---|---|---|
-| [Linux Webshell Indicators](pr-6506/rules/linux/process_creation/proc_creation_lnx_webshell_detection.kql) | update to existing rule | high |
-| [Webshell Hacking Activity Patterns](pr-6506/rules/windows/process_creation/proc_creation_win_webshell_hacking.kql) | update to existing rule | high |
-| [Webshell Detection With Command Line Keywords](pr-6506/rules/windows/process_creation/proc_creation_win_webshell_recon_commands_and_processes.kql) | update to existing rule | high |
-| [Suspicious Process By Web Server Process](pr-6506/rules/windows/process_creation/proc_creation_win_webshell_susp_process_spawned_from_webserver.kql) | update to existing rule | high |
-| [Webshell Tool Reconnaissance Activity](pr-6506/rules/windows/process_creation/proc_creation_win_webshell_tool_recon.kql) | update to existing rule | high |
 
 ## [#6503](https://github.com/SigmaHQ/sigma/pull/6503) new: LiteLLM PyPI Compromise Indicators (1.107.0)
 

@@ -3,14 +3,14 @@
   "converted": 1909,
   "failed": 1170,
   "invalid": 14,
-  "skipped": 685
+  "skipped": 686
  },
  "fingerprint": "757fa5aaf6317649737db725add6cdc75fb5a83f3fb5f5b98c783393a7d0830c",
  "last_mode": "incremental",
- "last_run": "2026-12-19 12:18 UTC",
+ "last_run": "2026-12-20 12:26 UTC",
  "schema_fail_streak": 0,
  "schema_source": "downloaded from https://xdrinternals.com/FullSchema-latest.json (218 tables)",
- "sigma_sha": "096c2debbb0d885955fdc8332e2df0faf914144a",
+ "sigma_sha": "5ba74f214919cf937f1f1c37ea0044940913eca0",
  "target": "microsoft_xdr",
  "versions": {
   "kusto-language": "12.4.1",

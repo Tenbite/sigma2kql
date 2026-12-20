@@ -1,6 +1,6 @@
 # Sigma rules in KQL (microsoft_xdr)
 
-1909 rules converted from SigmaHQ commit [`096c2debbb`](https://github.com/SigmaHQ/sigma/commit/096c2debbb0d885955fdc8332e2df0faf914144a). Last run: 2026-12-19 12:18 UTC.
+1909 rules converted from SigmaHQ commit [`5ba74f2149`](https://github.com/SigmaHQ/sigma/commit/5ba74f214919cf937f1f1c37ea0044940913eca0). Last run: 2026-12-20 12:26 UTC.
 
 Rules are licensed under the Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License. Each file keeps the original author and Sigma ID.
 
@@ -88,13 +88,13 @@ Rules are licensed under the Detection Rule License (DRL) 1.1 - https://github.c
 | [Potential Suspicious Change To Sensitive/Critical Files](rules/linux/process_creation/proc_creation_lnx_susp_sensitive_file_access.kql) | medium | impact, T1565.001 | DeviceProcessEvents |
 | [Shell Execution Of Process Located In Tmp Directory](rules/linux/process_creation/proc_creation_lnx_susp_shell_child_process_from_parent_tmp_folder.kql) | high | execution | DeviceProcessEvents |
 | [Execution Of Script Located In Potentially Suspicious Directory](rules/linux/process_creation/proc_creation_lnx_susp_shell_script_exec_from_susp_location.kql) | medium | execution | DeviceProcessEvents |
+| [Suspicious Web Server Child Process - Linux](rules/linux/process_creation/proc_creation_lnx_susp_webserver_child_process.kql) | high | initial-access, persistence, T1190, T1505.003 | DeviceProcessEvents |
 | [Touch Suspicious Service File](rules/linux/process_creation/proc_creation_lnx_touch_susp.kql) | medium | stealth, T1070.006 | DeviceProcessEvents |
 | [Triple Cross eBPF Rootkit Execve Hijack](rules/linux/process_creation/proc_creation_lnx_triple_cross_rootkit_execve_hijack.kql) | high | privilege-escalation, stealth | DeviceProcessEvents |
 | [Triple Cross eBPF Rootkit Install Commands](rules/linux/process_creation/proc_creation_lnx_triple_cross_rootkit_install.kql) | high | stealth, T1014 | DeviceProcessEvents |
 | [User Has Been Deleted Via Userdel](rules/linux/process_creation/proc_creation_lnx_userdel.kql) | medium | impact, T1531 | DeviceProcessEvents |
 | [User Added To Root/Sudoers Group Using Usermod](rules/linux/process_creation/proc_creation_lnx_usermod_susp_group.kql) | medium | privilege-escalation, persistence | DeviceProcessEvents |
 | [Vim GTFOBin Abuse - Linux](rules/linux/process_creation/proc_creation_lnx_vim_shell_execution.kql) | high | execution, discovery, T1059, T1083 | DeviceProcessEvents |
-| [Linux Webshell Indicators](rules/linux/process_creation/proc_creation_lnx_webshell_detection.kql) | high | persistence, T1505.003 | DeviceProcessEvents |
 | [Download File To Potentially Suspicious Directory Via Wget](rules/linux/process_creation/proc_creation_lnx_wget_download_suspicious_directory.kql) | medium | command-and-control, T1105 | DeviceProcessEvents |
 | [Potential Xterm Reverse Shell](rules/linux/process_creation/proc_creation_lnx_xterm_reverse_shell.kql) | medium | execution, T1059 | DeviceProcessEvents |
 | [MacOS Emond Launch Daemon](rules/macos/file_event/file_event_macos_emond_launch_daemon.kql) | medium | persistence, privilege-escalation, T1546.014 | DeviceFileEvents |
@@ -974,7 +974,7 @@ Rules are licensed under the Detection Rule License (DRL) 1.1 - https://github.c
 | [PUA - NPS Tunneling Tool Execution](rules/windows/process_creation/proc_creation_win_pua_nps.kql) | high | command-and-control, T1090 | DeviceProcessEvents |
 | [PUA - NSudo Execution](rules/windows/process_creation/proc_creation_win_pua_nsudo.kql) | high | execution, T1569.002, S0029 | DeviceProcessEvents |
 | [PUA - PingCastle Execution](rules/windows/process_creation/proc_creation_win_pua_pingcastle.kql) | medium | reconnaissance, T1595 | DeviceProcessEvents |
-| [PUA - PingCastle Execution From Potentially Suspicious Parent](rules/windows/process_creation/proc_creation_win_pua_pingcastle_script_parent.kql) | high | reconnaissance, T1595 | DeviceProcessEvents |
+| [PUA - PingCastle Execution From Suspicious Parent](rules/windows/process_creation/proc_creation_win_pua_pingcastle_script_parent.kql) | high | reconnaissance, T1595 | DeviceProcessEvents |
 | [PUA - Process Hacker Execution](rules/windows/process_creation/proc_creation_win_pua_process_hacker.kql) | medium | discovery, persistence, privilege-escalation, stealth, T1622, T1564, T1543 | DeviceProcessEvents |
 | [PUA - Radmin Viewer Utility Execution](rules/windows/process_creation/proc_creation_win_pua_radmin.kql) | medium | execution, lateral-movement, T1072 | DeviceProcessEvents |
 | [PUA - Potential PE Metadata Tamper Using Rcedit](rules/windows/process_creation/proc_creation_win_pua_rcedit_execution.kql) | medium | stealth, T1036.003, T1036, T1027.005, T1027 | DeviceProcessEvents |
@@ -1272,6 +1272,10 @@ Rules are licensed under the Detection Rule License (DRL) 1.1 - https://github.c
 | [Suspicious Userinit Child Process](rules/windows/process_creation/proc_creation_win_susp_userinit_child.kql) | medium | privilege-escalation, stealth, T1055 | DeviceProcessEvents |
 | [Weak or Abused Passwords In CLI](rules/windows/process_creation/proc_creation_win_susp_weak_or_abused_passwords.kql) | medium | execution, stealth | DeviceProcessEvents |
 | [Usage Of Web Request Commands And Cmdlets](rules/windows/process_creation/proc_creation_win_susp_web_request_cmd_and_cmdlets.kql) | medium | execution, T1059.001 | DeviceProcessEvents |
+| [Suspicious Process By Web Server Process](rules/windows/process_creation/proc_creation_win_susp_webserver_child_process.kql) | high | persistence, initial-access, T1505.003, T1190 | DeviceProcessEvents |
+| [Suspicious Web Server Child Process Hacking Activity](rules/windows/process_creation/proc_creation_win_susp_webserver_child_process_hacking.kql) | high | initial-access, persistence, discovery, T1190, T1505.003, T1018, T1033, T1087 | DeviceProcessEvents |
+| [Suspicious Web Server Child Process Reconnaissance Activity](rules/windows/process_creation/proc_creation_win_susp_webserver_child_process_recon.kql) | high | initial-access, persistence, discovery, T1190, T1505.003, T1018, T1033, T1087 | DeviceProcessEvents |
+| [Suspicious Web Server Child Process Scripting Utility Enumeration](rules/windows/process_creation/proc_creation_win_susp_webserver_child_process_scripting_enum.kql) | high | initial-access, persistence, discovery, T1190, T1505.003, T1518 | DeviceProcessEvents |
 | [WhoAmI as Parameter](rules/windows/process_creation/proc_creation_win_susp_whoami_as_param.kql) | high | discovery, T1033 | DeviceProcessEvents |
 | [Execution via WorkFolders.exe](rules/windows/process_creation/proc_creation_win_susp_workfolders.kql) | high | stealth, T1218 | DeviceProcessEvents |
 | [Svchost Execution Without CLI Flags](rules/windows/process_creation/proc_creation_win_svchost_execution_with_no_cli_flags.kql) | high | privilege-escalation, stealth, T1055 | DeviceProcessEvents |
@@ -1361,10 +1365,6 @@ Rules are licensed under the Detection Rule License (DRL) 1.1 - https://github.c
 | [Sensitive File Recovery From Backup Via Wbadmin.EXE](rules/windows/process_creation/proc_creation_win_wbadmin_restore_sensitive_files.kql) | high | credential-access, T1003.003 | DeviceProcessEvents |
 | [Potentially Suspicious WebDAV LNK Execution](rules/windows/process_creation/proc_creation_win_webdav_lnk_execution.kql) | medium | execution, T1059.001, T1204 | DeviceProcessEvents |
 | [Chopper Webshell Process Pattern](rules/windows/process_creation/proc_creation_win_webshell_chopper.kql) | high | persistence, discovery, T1505.003, T1018, T1033, T1087 | DeviceProcessEvents |
-| [Webshell Hacking Activity Patterns](rules/windows/process_creation/proc_creation_win_webshell_hacking.kql) | high | persistence, discovery, T1505.003, T1018, T1033, T1087 | DeviceProcessEvents |
-| [Webshell Detection With Command Line Keywords](rules/windows/process_creation/proc_creation_win_webshell_recon_commands_and_processes.kql) | high | persistence, discovery, T1505.003, T1018, T1033, T1087 | DeviceProcessEvents |
-| [Suspicious Process By Web Server Process](rules/windows/process_creation/proc_creation_win_webshell_susp_process_spawned_from_webserver.kql) | high | persistence, initial-access, T1505.003, T1190 | DeviceProcessEvents |
-| [Webshell Tool Reconnaissance Activity](rules/windows/process_creation/proc_creation_win_webshell_tool_recon.kql) | high | persistence, T1505.003 | DeviceProcessEvents |
 | [Potential Credential Dumping Via WER](rules/windows/process_creation/proc_creation_win_werfault_lsass_shtinkering.kql) | high | credential-access, T1003.001 | DeviceProcessEvents |
 | [Potential ReflectDebugger Content Execution Via WerFault.EXE](rules/windows/process_creation/proc_creation_win_werfault_reflect_debugger_exec.kql) | medium | execution, stealth, T1036 | DeviceProcessEvents |
 | [Suspicious Child Process Of Wermgr.EXE](rules/windows/process_creation/proc_creation_win_wermgr_susp_child_process.kql) | high | privilege-escalation, stealth, T1055, T1036 | DeviceProcessEvents |
