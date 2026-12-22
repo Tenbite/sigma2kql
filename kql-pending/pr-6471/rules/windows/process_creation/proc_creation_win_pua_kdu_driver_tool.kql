@@ -17,7 +17,7 @@
 // References:
 //   - https://github.com/h4rmy/KDU
 //   - https://huntress.com/blog/esxi-vm-escape-exploit
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/e1471b4ccaf27d27d168b6a3f3a2ba67952227aa/rules/windows/process_creation/proc_creation_win_pua_kdu_driver_tool.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/6c2147d32bb99fc86469926f24a3556aadf50d52/rules/windows/process_creation/proc_creation_win_pua_kdu_driver_tool.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)

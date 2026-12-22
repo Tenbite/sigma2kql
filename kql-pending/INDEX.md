@@ -3,7 +3,47 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-12-21 15:39 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-12-22 14:16 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+
+## [#6831](https://github.com/SigmaHQ/sigma/pull/6831) Add Evasive Panda (MgBot) DLL Sideloading and Plugin Staging Rules
+
+| Rule | Change | Level |
+|---|---|---|
+| [Evasive Panda MgBot Plugin Staging and PStatus Heartbeat Files](pr-6831/rules/windows/file/file_event/file_event_win_apt_evasive_panda_mgbot_plugin_staging.kql) | new rule | critical |
+
+## [#6829](https://github.com/SigmaHQ/sigma/pull/6829) update: add missing ATT&CK technique tags to two Linux rules
+
+| Rule | Change | Level |
+|---|---|---|
+| [Python Reverse Shell Execution Via PTY And Socket Modules](pr-6829/rules/linux/process_creation/proc_creation_lnx_python_reverse_shell.kql) | update to existing rule | high |
+
+## [#6827](https://github.com/SigmaHQ/sigma/pull/6827) new: ScreenConnect Credential Provider and FAC-FATURA campaign rules
+
+| Rule | Change | Level |
+|---|---|---|
+| [ScreenConnect Client Service Of FAC-FATURA Phishing Campaign](pr-6827/rules-emerging-threats/2026/Malware/ScreenConnect-FAC-FATURA/proc_creation_win_screenconnect_fac_fatura_campaign.kql) | new rule | high |
+| [ScreenConnect Credential Provider Registration](pr-6827/rules-threat-hunting/windows/registry/registry_set/registry_set_screenconnect_credential_provider.kql) | new rule | medium |
+
+## [#6826](https://github.com/SigmaHQ/sigma/pull/6826) new: add NODE_OPTIONS module preloading detection rules (Windows & Linux)
+
+| Rule | Change | Level |
+|---|---|---|
+| [Suspicious NODE_OPTIONS Module Preloading - Linux](pr-6826/rules/linux/process_creation/proc_creation_lnx_susp_node_options_preload.kql) | new rule | medium |
+| [Suspicious NODE_OPTIONS Module Preloading - Windows](pr-6826/rules/windows/process_creation/proc_creation_win_susp_node_options_preload.kql) | new rule | medium |
+
+## [#6825](https://github.com/SigmaHQ/sigma/pull/6825) new: add git config command execution persistence rules (Windows & Linux)
+
+| Rule | Change | Level |
+|---|---|---|
+| [Suspicious Git Configuration Command Execution Keys - Linux](pr-6825/rules/linux/process_creation/proc_creation_lnx_git_config_exec_persistence.kql) | new rule | medium |
+| [Suspicious Git Configuration Command Execution Keys - Windows](pr-6825/rules/windows/process_creation/proc_creation_win_git_config_exec_persistence.kql) | new rule | medium |
+
+## [#6824](https://github.com/SigmaHQ/sigma/pull/6824) new: add ELECTRON_RUN_AS_NODE abuse detection rules (Windows & Linux)
+
+| Rule | Change | Level |
+|---|---|---|
+| [Suspicious Electron Binary Execution Via ELECTRON_RUN_AS_NODE - Linux](pr-6824/rules/linux/process_creation/proc_creation_lnx_susp_electron_run_as_node.kql) | new rule | medium |
+| [Suspicious Electron Binary Execution Via ELECTRON_RUN_AS_NODE](pr-6824/rules/windows/process_creation/proc_creation_win_susp_electron_run_as_node.kql) | new rule | medium |
 
 ## [#6822](https://github.com/SigmaHQ/sigma/pull/6822) new: RNSMWARE ransomware and NemesIIS Autohunt worm and loader rules
 
@@ -198,11 +238,11 @@ Rebuilt 2026-12-21 15:39 UTC from 300 open pull requests. When a pull request is
 | [Potential Defense Evasion Via Binary Rename](pr-6766/rules/windows/process_creation/proc_creation_win_renamed_binary.kql) | update to existing rule | medium |
 | [Potential Defense Evasion Via Rename Of Highly Relevant Binaries](pr-6766/rules/windows/process_creation/proc_creation_win_renamed_binary_highly_relevant.kql) | update to existing rule | high |
 
-## [#6762](https://github.com/SigmaHQ/sigma/pull/6762) fix: scope React2Shell Linux child command-line list to shell children
+## [#6765](https://github.com/SigmaHQ/sigma/pull/6765) new: Vite CVE-2026-140097 exploitation indicators
 
 | Rule | Change | Level |
 |---|---|---|
-| [Linux Suspicious Child Process from Node.js - React2Shell](pr-6762/rules-emerging-threats/2025/Exploits/CVE-2025-55182/proc_creation_lnx_exploit_cve_2025_55182_susp_nodejs_server_child_process.kql) | update to existing rule | high |
+| [Suspicious Child Process Of Vite Dev Server - CVE-2026-140097](pr-6765/rules-emerging-threats/2026/Exploits/CVE-2026-140097/proc_creation_win_exploit_cve_2026_140097_vite_susp_child_process.kql) | new rule | high |
 
 ## [#6759](https://github.com/SigmaHQ/sigma/pull/6759) new: Git filter scripts inside .git directory (Linux, macOS)
 
@@ -1223,12 +1263,6 @@ Rebuilt 2026-12-21 15:39 UTC from 300 open pull requests. When a pull request is
 |---|---|---|
 | [Potential Execution Or Persistence Via Systemd-Run](pr-6434/rules/linux/process_creation/proc_creation_lnx_susp_systemd_run_execution.kql) | new rule | medium |
 
-## [#6429](https://github.com/SigmaHQ/sigma/pull/6429) Add rule: suspicious shadow file access via standard utilities
-
-| Rule | Change | Level |
-|---|---|---|
-| [Suspicious Shadow File Access via Standard Utilities](pr-6429/rules/linux/process_creation/proc_creation_lnx_susp_shadow_access.kql) | new rule | medium |
-
 ## [#6426](https://github.com/SigmaHQ/sigma/pull/6426) New Rule: Suspicious Child Process Spawned By IntelliTrace.EXE
 
 | Rule | Change | Level |
@@ -1304,12 +1338,6 @@ Rebuilt 2026-12-21 15:39 UTC from 300 open pull requests. When a pull request is
 |---|---|---|
 | [Script Interpreter CommandLine With Reference To Suspicious Directory](pr-6357/rules/windows/process_creation/proc_creation_win_script_interpreter_susp_dir_cmdline.kql) | new rule | high |
 
-## [#6356](https://github.com/SigmaHQ/sigma/pull/6356) Add rule: Suspicious Makecab/Diantz File Staging Or Ingress
-
-| Rule | Change | Level |
-|---|---|---|
-| [Suspicious Makecab/Diantz File Staging Or Ingress](pr-6356/rules/windows/process_creation/proc_creation_win_lolbin_makecab_diantz_sensitive_staging.kql) | new rule | high |
-
 ## [#6354](https://github.com/SigmaHQ/sigma/pull/6354) add suspicious IEDiagCmd child process detection
 
 | Rule | Change | Level |
@@ -1378,23 +1406,4 @@ Rebuilt 2026-12-21 15:39 UTC from 300 open pull requests. When a pull request is
 | Rule | Change | Level |
 |---|---|---|
 | [Potential BigDiskBuster-Like Buster-File Creation in TEMP](pr-6310/rules/windows/file/file_event/file_event_win_bigdiskbuster_temp_file.kql) | new rule | medium |
-
-## [#6308](https://github.com/SigmaHQ/sigma/pull/6308) Add OpenSSH PKCS11Provider DLL load detection
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potential DLL Execution Via OpenSSH PKCS11Provider](pr-6308/rules/windows/process_creation/proc_creation_win_openssh_pkcs11provider.kql) | new rule | medium |
-
-## [#6307](https://github.com/SigmaHQ/sigma/pull/6307) Add detection for Steam Client Service LPE via BrokenPipe VDF install…
-
-| Rule | Change | Level |
-|---|---|---|
-| [BrokenPipe - Steam LPE SYSTEM Child Outside Install Directory](pr-6307/rules/windows/process_creation/proc_creation_win_steam_lpe_brokenpipe.kql) | new rule | high |
-
-## [#6306](https://github.com/SigmaHQ/sigma/pull/6306) Add rule for LockScreenContentServer.exe execution from uncommon folders
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potential System DLL Sideloading From Non System Locations](pr-6306/rules/windows/image_load/image_load_side_load_from_non_system_location.kql) | update to existing rule | high |
-| [LockScreenContentServer Execution From Uncommon Folder](pr-6306/rules/windows/process_creation/proc_creation_win_lockscreencontentserver_uncommon_path.kql) | new rule | high |
 

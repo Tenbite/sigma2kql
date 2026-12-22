@@ -1,0 +1,29 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6824 new: add ELECTRON_RUN_AS_NODE abuse detection rules (Windows & Linux)
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6824
+// Pull request author: h4sec
+// Change: new rule
+// Title: Suspicious Electron Binary Execution Via ELECTRON_RUN_AS_NODE - Linux
+// Sigma ID: 42f43c88-0a98-42db-8935-0199359d5d5b
+// Status: experimental | Level: medium
+// Author: h4sec
+// Date: 2026-12-21 | Modified: -
+// ATT&CK: execution, defense-evasion, T1059.007, T1218
+// Description: Detects command lines setting ELECTRON_RUN_AS_NODE=1 to run inline JavaScript or scripts from
+//   temporary directories using an Electron-based desktop application binary on Linux. When the
+//   RunAsNode fuse is left enabled, attackers can repurpose signed Electron binaries as Node.js
+//   runtimes to execute arbitrary code or establish reverse shells without relying on a standalone
+//   node binary.
+// False positives:
+//   - Legitimate developer tooling invoking VS Code or other Electron applications with ELECTRON_RUN_AS_NODE=1
+// References:
+//   - https://www.electronjs.org/docs/latest/tutorial/fuses#runasnode
+//   - https://www.electronjs.org/docs/latest/api/environment-variables#electron_run_as_node
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/e9f2fd999186ae5de88b4c73b3511cf055949837/rules/linux/process_creation/proc_creation_lnx_susp_electron_run_as_node.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (ProcessCommandLine contains "ELECTRON_RUN_AS_NODE=1" or ProcessCommandLine contains "ELECTRON_RUN_AS_NODE=\"1\"" or ProcessCommandLine contains "ELECTRON_RUN_AS_NODE='1'") and (ProcessCommandLine contains " -e " or ProcessCommandLine contains " --eval " or ProcessCommandLine contains " -p " or ProcessCommandLine contains " --print " or ProcessCommandLine contains "/tmp/" or ProcessCommandLine contains "/dev/shm/" or ProcessCommandLine contains "/var/tmp/")

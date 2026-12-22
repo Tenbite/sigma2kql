@@ -1,0 +1,29 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6824 new: add ELECTRON_RUN_AS_NODE abuse detection rules (Windows & Linux)
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6824
+// Pull request author: h4sec
+// Change: new rule
+// Title: Suspicious Electron Binary Execution Via ELECTRON_RUN_AS_NODE
+// Sigma ID: fef4efde-85bb-4b9f-993d-67da33127835
+// Status: experimental | Level: medium
+// Author: h4sec
+// Date: 2026-12-21 | Modified: -
+// ATT&CK: execution, defense-evasion, T1059.007, T1218
+// Description: Detects command lines setting the ELECTRON_RUN_AS_NODE environment variable to execute arbitrary
+//   JavaScript through an Electron-based desktop application binary (e.g. VS Code, Slack, Discord,
+//   Teams). When the RunAsNode fuse is left enabled, attackers can abuse a signed Electron binary as
+//   a Node.js runtime to execute inline code or scripts from writable staging paths while inheriting
+//   the host application's identity and entitlements.
+// False positives:
+//   - Developers launching VS Code or other Electron apps as Node.js for local build scripts or debugging
+// References:
+//   - https://www.electronjs.org/docs/latest/tutorial/fuses#runasnode
+//   - https://www.electronjs.org/docs/latest/api/environment-variables#electron_run_as_node
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/e9f2fd999186ae5de88b4c73b3511cf055949837/rules/windows/process_creation/proc_creation_win_susp_electron_run_as_node.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (ProcessCommandLine contains "ELECTRON_RUN_AS_NODE=1" or ProcessCommandLine contains "ELECTRON_RUN_AS_NODE=\"1\"" or ProcessCommandLine contains "ELECTRON_RUN_AS_NODE='1'" or ProcessCommandLine contains "ELECTRON_RUN_AS_NODE = 1" or ProcessCommandLine contains "ELECTRON_RUN_AS_NODE = \"1\"" or ProcessCommandLine contains "ELECTRON_RUN_AS_NODE = '1'") and (ProcessCommandLine contains " -e " or ProcessCommandLine contains " --eval " or ProcessCommandLine contains " -p " or ProcessCommandLine contains " --print " or ProcessCommandLine contains "\\AppData\\Local\\Temp\\" or ProcessCommandLine contains "\\Windows\\Temp\\" or ProcessCommandLine contains "\\Users\\Public\\" or ProcessCommandLine contains ":\\ProgramData\\")
