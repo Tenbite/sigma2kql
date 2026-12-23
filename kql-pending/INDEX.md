@@ -3,7 +3,19 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-12-22 14:16 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-12-23 13:58 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+
+## [#6836](https://github.com/SigmaHQ/sigma/pull/6836) fix: scope React2Shell Linux command-line list to sh -c children
+
+| Rule | Change | Level |
+|---|---|---|
+| [Linux Suspicious Child Process from Node.js - React2Shell](pr-6836/rules-emerging-threats/2025/Exploits/CVE-2025-55182/proc_creation_lnx_exploit_cve_2025_55182_susp_nodejs_server_child_process.kql) | update to existing rule | high |
+
+## [#6834](https://github.com/SigmaHQ/sigma/pull/6834) Update Linux Crypto Mining Indicators
+
+| Rule | Change | Level |
+|---|---|---|
+| [Linux Crypto Mining Indicators](pr-6834/rules/linux/process_creation/proc_creation_lnx_crypto_mining.kql) | update to existing rule | high |
 
 ## [#6831](https://github.com/SigmaHQ/sigma/pull/6831) Add Evasive Panda (MgBot) DLL Sideloading and Plugin Staging Rules
 
@@ -162,11 +174,11 @@ Rebuilt 2026-12-22 14:16 UTC from 300 open pull requests. When a pull request is
 | [Potential UAC Bypass Via Sdclt.EXE](pr-6782/rules/windows/process_creation/proc_creation_win_uac_bypass_sdclt.kql) | update to existing rule | medium |
 | [Esentutl Volume Shadow Copy Service Keys](pr-6782/rules/windows/registry/registry_event/registry_event_esentutl_volume_shadow_copy_service_keys.kql) | update to existing rule | high |
 
-## [#6777](https://github.com/SigmaHQ/sigma/pull/6777) new: Potential Disk Exhaustion From Large File Creation Via Fsutil.EXE
+## [#6777](https://github.com/SigmaHQ/sigma/pull/6777) new: Potential Disk Exhaustion From Large File Operation Via Fsutil.EXE
 
 | Rule | Change | Level |
 |---|---|---|
-| [Potential Disk Exhaustion From Large File Creation Via Fsutil.EXE](pr-6777/rules/windows/process_creation/proc_creation_win_fsutil_createnew_large_file.kql) | new rule | high |
+| [Potential Disk Exhaustion From Large File Operation Via Fsutil.EXE](pr-6777/rules/windows/process_creation/proc_creation_win_fsutil_createnew_large_file.kql) | new rule | high |
 
 ## [#6776](https://github.com/SigmaHQ/sigma/pull/6776) Add Linux process_creation rules for container escape, IMDS credential theft, SSH persistence, root-UID accounts and timestomping
 
@@ -614,13 +626,6 @@ Rebuilt 2026-12-22 14:16 UTC from 300 open pull requests. When a pull request is
 | [Suspicious Space Characters in RunMRU Registry Path - ClickFix](pr-6578/rules/windows/registry/registry_set/registry_set_susp_runmru_space_character.kql) | update to existing rule | high |
 | [Suspicious Shell Open Command Registry Modification](pr-6578/rules/windows/registry/registry_set/registry_set_susp_shell_open_keys_modification_patterns.kql) | update to existing rule | medium |
 | [Suspicious Space Characters in TypedPaths Registry Path - FileFix](pr-6578/rules/windows/registry/registry_set/registry_set_susp_typedpaths_space_characters.kql) | update to existing rule | high |
-
-## [#6577](https://github.com/SigmaHQ/sigma/pull/6577) Fix three rules with conditions that can never match
-
-| Rule | Change | Level |
-|---|---|---|
-| [Apache Spark Shell Command Injection - ProcessCreation](pr-6577/rules-emerging-threats/2022/Exploits/CVE-2022-33891/proc_creation_lnx_exploit_cve_2022_33891_spark_shell_command_injection.kql) | update to existing rule | high |
-| [Removal of Potential COM Hijacking Registry Keys](pr-6577/rules/windows/registry/registry_delete/registry_delete_removal_com_hijacking_registry_key.kql) | update to existing rule | medium |
 
 ## [#6574](https://github.com/SigmaHQ/sigma/pull/6574) chore: add regression test for Suspicious Eventlog Clearing or Configuration Change Activity
 
@@ -1394,16 +1399,4 @@ Rebuilt 2026-12-22 14:16 UTC from 300 open pull requests. When a pull request is
 | Rule | Change | Level |
 |---|---|---|
 | [Masqueraded Containerd Systemd Hijacking and Shadow X11 Persistence](pr-6316/rules/linux/process_creation/the_gentlemen_containerd_injector.kql) | new rule | critical |
-
-## [#6313](https://github.com/SigmaHQ/sigma/pull/6313) new: Potential Container Escape Via Docker Socket Or Host Namespace Access
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potential Container Escape Via Docker Socket Or Host Namespace Access](pr-6313/rules/linux/process_creation/proc_creation_lnx_container_host_access_flags.kql) | new rule | medium |
-
-## [#6310](https://github.com/SigmaHQ/sigma/pull/6310) new: Potential BigDiskBuster-Like Buster-File Creation in TEMP
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potential BigDiskBuster-Like Buster-File Creation in TEMP](pr-6310/rules/windows/file/file_event/file_event_win_bigdiskbuster_temp_file.kql) | new rule | medium |
 

@@ -1,18 +1,26 @@
 # Pending rules run
 
-- Run: 2026-12-22 14:16 UTC
+- Run: 2026-12-23 13:58 UTC
 - Open pull requests checked: 300 (drafts skipped: 4)
-- Pull requests with converted rules: 149
+- Pull requests with converted rules: 148
 
 | Result | Rule files |
 |---|---|
-| Converted and valid | 657 |
+| Converted and valid | 655 |
 | Failed validation | 3 |
-| Failed conversion | 367 |
-| Skipped (filters) | 53 |
+| Failed conversion | 371 |
+| Skipped (filters) | 52 |
 
 ## Not converted
 
+- #6838 `rules/cloud/gcp/audit/gcp_dlp_re_identifies_sensitive_information.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6838 `rules/cloud/gcp/audit/gcp_kubernetes_admission_controller.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6838 `rules/cloud/gcp/audit/gcp_kubernetes_cronjob.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6838 `rules/cloud/gcp/audit/gcp_service_account_disabled_or_deleted.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6838 `rules/cloud/gcp/audit/gcp_service_account_modified.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6838 `rules/cloud/gcp/audit/gcp_vpn_tunnel_modified_or_deleted.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6837 `rules/windows/file/file_access/file_access_win_susp_crypto_currency_wallets.yml`: SigmaTransformationError: MDE does not record file reads; file_access rules would match writes instead
+- #6835 `rules/linux/builtin/lnx_shell_susp_log_entries.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6832 `rules/windows/driver_load/driver_load_win_unsigned_driver.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6831 `rules/windows/image_load/image_load_apt_evasive_panda_mgbot_goopdate_sideload.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: Signed
 - #6830 `rules/windows/process_creation/proc_creation_win_ssh_proxy_execution.yml`: InvalidHashAlgorithmError: No valid hash algo found in Hashes field. Please use one of the following: MD5, SHA1, SHA256 (while applying processing pipeline on rule None)
@@ -180,7 +188,6 @@
 - #6578 `rules/windows/powershell/powershell_script/posh_ps_invoke_obfuscation_stdin.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6578 `rules/windows/powershell/powershell_script/posh_ps_invoke_obfuscation_var.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6578 `rules/windows/process_creation/proc_creation_win_pua_adfind_execution.yml`: InvalidHashAlgorithmError: No valid hash algo found in Hashes field. Please use one of the following: MD5, SHA1, SHA256 (while applying processing pipeline on rule None)
-- #6577 `rules-emerging-threats/2022/Exploits/CVE-2022-33891/web_cve_2022_33891_spark_shell_command_injection.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6576 `rules/windows/builtin/security/win_security_audit_log_cleared.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6575 `rules/windows/builtin/system/microsoft_windows_eventlog/win_system_eventlog_cleared.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6571 `rules/cloud/aws/cloudtrail/aws_update_login_profile.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
@@ -380,6 +387,3 @@
 - #6318 `rules/windows/builtin/security/win_security_service_install_vbox_masquerade.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6318 `rules/windows/builtin/system/service_control_manager/win_system_service_install_vbox_masquerade.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6317 `rules/macos/process_creation/correlation_proc_creation_macos_dscl_authonly.yml`: SigmaRuleNotFoundError: Rule '7f3a1c2e-9b4d-4e2a-8c6f-1d5e7a9b3c4f' not found in rule collection
-- #6314 `rules/cloud/aws/cloudtrail/aws_iam_assume_role_policy_updated.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6314 `rules/cloud/gcp/audit/gcp_service_account_key_created.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6314 `rules/identity/cisco_duo/cisco_duo_mfa_anomalous_push.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:

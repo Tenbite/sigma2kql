@@ -1,17 +1,18 @@
 // PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
-// Pull request: #6777 new: Potential Disk Exhaustion From Large File Creation Via Fsutil.EXE
+// Pull request: #6777 new: Potential Disk Exhaustion From Large File Operation Via Fsutil.EXE
 // Pull request URL: https://github.com/SigmaHQ/sigma/pull/6777
 // Pull request author: SarveshKomarraju
 // Change: new rule
-// Title: Potential Disk Exhaustion From Large File Creation Via Fsutil.EXE
+// Title: Potential Disk Exhaustion From Large File Operation Via Fsutil.EXE
 // Sigma ID: 658d2cdf-e222-44d5-84cc-efbd0821f029
 // Status: experimental | Level: high
 // Author: Sarvesh Komarraju (@SarveshKomarraju)
 // Date: 2026-12-15 | Modified: -
 // ATT&CK: defense-impairment, T1685
-// Description: Detects a large file creation that is over 10GB when the fsutil file createnew command is
-//   executed. When an attacker fills too much of a disk, it can stop logs from functioning
-//   correctly, allowing the attacker to remain unnoticed and stop defender tools from operating.
+// Description: Detects a large file creation or extension that is over 10GB when the fsutil file createnew or
+//   seteof command is executed. When an attacker fills too much of a disk, it can stop logs from
+//   functioning correctly, allowing the attacker to remain unnoticed and stop defender tools from
+//   operating.
 // False positives:
 //   - Admin creation of a test file
 //   - Scripts and tools used in a testing environment
@@ -20,11 +21,11 @@
 //   - https://twitter.com/0gtweet/status/1720724516324704404
 //   - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/fsutil-file
 //   - https://github.com/MSNightmare/BigDiskBuster
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/900eb17108474f270b26a2cf895fd526895ff061/rules/windows/process_creation/proc_creation_win_fsutil_createnew_large_file.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/e922abb84176fbad3a6b961d0acc82ff11a4d842/rules/windows/process_creation/proc_creation_win_fsutil_createnew_large_file.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)
 // Machine-generated and not tested against real telemetry. Verify before use as a detection.
 
 DeviceProcessEvents
-| where (FolderPath endswith "\\fsutil.exe" or ProcessVersionInfoOriginalFileName =~ "fsutil.exe") and ProcessCommandLine contains "createnew" and (ProcessCommandLine matches regex "(?i) \"?\\d{11,}\"?\\s*$" or ProcessCommandLine matches regex "(?i) \"?0x2[5-9a-f][0-9a-f]{7}\"?\\s*$" or ProcessCommandLine matches regex "(?i) \"?0x[3-9a-f][0-9a-f]{8}\"?\\s*$" or ProcessCommandLine matches regex "(?i) \"?0x[0-9a-f]{10,}\"?\\s*$")
+| where (FolderPath endswith "\\fsutil.exe" or ProcessVersionInfoOriginalFileName =~ "fsutil.exe") and (ProcessCommandLine contains "createnew" or ProcessCommandLine contains "seteof") and (ProcessCommandLine matches regex "(?i)\\s\"?\\+?\\d{11,}\"?\\s*$" or ProcessCommandLine matches regex "(?i)\\s\"?\\+?0x2[5-9a-f][0-9a-f]{7}\"?\\s*$" or ProcessCommandLine matches regex "(?i)\\s\"?\\+?0x[3-9a-f][0-9a-f]{8}\"?\\s*$" or ProcessCommandLine matches regex "(?i)\\s\"?\\+?0x[0-9a-f]{10,}\"?\\s*$")

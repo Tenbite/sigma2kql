@@ -7,10 +7,10 @@
  },
  "fingerprint": "757fa5aaf6317649737db725add6cdc75fb5a83f3fb5f5b98c783393a7d0830c",
  "last_mode": "incremental",
- "last_run": "2026-12-21 15:32 UTC",
+ "last_run": "2026-12-23 13:54 UTC",
  "schema_fail_streak": 0,
  "schema_source": "downloaded from https://xdrinternals.com/FullSchema-latest.json (218 tables)",
- "sigma_sha": "f76bd016a2a63de3c87ac88324b4a875ae137435",
+ "sigma_sha": "7e5653f48a85fd2e12f79f2ead7451776e49dce0",
  "target": "microsoft_xdr",
  "versions": {
   "kusto-language": "12.4.1",

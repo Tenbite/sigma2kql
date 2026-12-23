@@ -15,9 +15,9 @@
 // False positives:
 //   - Unlikely
 // References:
-//   - https://github.com/diaomaonoble/mgbot-endpoint-audit-kit/blob/main/threat-intel/MGBOT_2025_PUBLIC_IOCS.md
+//   - https://github.com/diaomaonoble/mgbot-endpoint-audit-kit/blob/365d2e6a4a861405fee4269cf3c7accbeb41be0d/threat-intel/MGBOT_2025_PUBLIC_IOCS.md
 //   - https://hybrid-analysis.com/sample/a2dd3f4547fbe3cec7b8d5800cf20cad88848480e75d7a0c6a4a6650e8f9ce5f
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/4e84b77cf9c4e595557b4b1f0a1a61d7f0093798/rules/windows/file/file_event/file_event_win_apt_evasive_panda_mgbot_plugin_staging.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/1df80cb6bdef98ea68e5223cff31dd254eb2ec43/rules/windows/file/file_event/file_event_win_apt_evasive_panda_mgbot_plugin_staging.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)
