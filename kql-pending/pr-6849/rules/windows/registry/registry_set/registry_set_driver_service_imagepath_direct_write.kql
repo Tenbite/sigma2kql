@@ -1,0 +1,32 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: Driver Service ImagePath Written By Uncommon Process
+// Sigma ID: 5a7be9ae-9a36-4062-b72e-1ea9d702d885
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-22 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1543.003
+// Description: Detects the direct registry modification of the "ImagePath" value of a service that points to a
+//   kernel driver file by a process other than the service control manager. The rule matches if the
+//   value is written by a scripting or registry utility or if the driver file is located outside of
+//   the driver directories of Windows. Drivers are usually registered through the service control
+//   manager or the setup APIs. A direct write to the registry is used by rootkits, vulnerable driver
+//   loaders and tools that try to avoid the service installation events.
+// False positives:
+//   - Installers and low level system tools that write the service key of a driver outside of the Windows driver directories directly
+//   - Administrative scripts that register or repair driver services
+// References:
+//   - https://github.com/redcanaryco/atomic-red-team/blob/a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6/atomics/T1205.002/T1205.002.md
+//   - https://learn.microsoft.com/en-us/windows-hardware/drivers/install/hklm-system-currentcontrolset-services-registry-tree
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/registry/registry_set/registry_set_driver_service_imagepath_direct_write.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 1 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where (RegistryKey matches regex @"(?i)\\Services.*$" and RegistryKey endswith "\\ImagePath" and RegistryValueData endswith ".sys") and ((InitiatingProcessFolderPath endswith "\\cscript.exe" or InitiatingProcessFolderPath endswith "\\mshta.exe" or InitiatingProcessFolderPath endswith "\\powershell.exe" or InitiatingProcessFolderPath endswith "\\powershell_ise.exe" or InitiatingProcessFolderPath endswith "\\pwsh.exe" or InitiatingProcessFolderPath endswith "\\reg.exe" or InitiatingProcessFolderPath endswith "\\regedit.exe" or InitiatingProcessFolderPath endswith "\\regini.exe" or InitiatingProcessFolderPath endswith "\\WmiPrvSE.exe" or InitiatingProcessFolderPath endswith "\\wscript.exe") or (not((RegistryValueData startswith "%SystemRoot%\\System32\\drivers\\" or RegistryValueData startswith "%SystemRoot%\\System32\\DriverStore\\FileRepository\\" or RegistryValueData startswith "\\SystemRoot\\System32\\drivers\\" or RegistryValueData startswith "\\SystemRoot\\System32\\DriverStore\\FileRepository\\" or RegistryValueData startswith "C:\\Windows\\System32\\drivers\\" or RegistryValueData startswith "C:\\Windows\\System32\\DriverStore\\FileRepository\\" or RegistryValueData startswith "System32\\drivers\\" or RegistryValueData startswith "System32\\DriverStore\\FileRepository\\" or (RegistryValueData contains "\\C:\\Windows\\System32\\drivers\\") or (RegistryValueData contains "\\C:\\Windows\\System32\\DriverStore\\FileRepository\\"))))) and (not(((InitiatingProcessFolderPath in~ ("C:\\Windows\\System32\\services.exe", "C:\\Windows\\System32\\drvinst.exe", "C:\\Windows\\System32\\svchost.exe", "C:\\Windows\\System32\\msiexec.exe", "C:\\Windows\\System32\\poqexec.exe", "System")) or (InitiatingProcessFolderPath startswith "C:\\Windows\\WinSxS\\" and InitiatingProcessFolderPath endswith "\\TiWorker.exe"))))

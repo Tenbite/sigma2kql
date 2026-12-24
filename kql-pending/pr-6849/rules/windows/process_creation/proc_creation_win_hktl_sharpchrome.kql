@@ -1,0 +1,26 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: HackTool - SharpChrome Execution
+// Sigma ID: d10d67be-caf4-47dd-9751-6e11eb10ee52
+// Status: experimental | Level: high
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: credential-access, T1539, T1555.003
+// Description: Detects the execution of SharpChrome, a tool of the SharpDPAPI project that decrypts cookies and
+//   saved logins of Chromium based browsers.
+// False positives:
+//   - Unlikely
+// References:
+//   - https://github.com/GhostPack/SharpDPAPI
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1543.003/snapattack/snapattack.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/process_creation/proc_creation_win_hktl_sharpchrome.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "\\SharpChrome.exe" or ProcessVersionInfoOriginalFileName =~ "SharpChrome.exe") or (ProcessCommandLine contains " cookies /showall" or ProcessCommandLine contains " logins /showall" or ProcessCommandLine contains " cookies /unprotect" or ProcessCommandLine contains " logins /unprotect" or ProcessCommandLine contains "SharpChrome.exe")

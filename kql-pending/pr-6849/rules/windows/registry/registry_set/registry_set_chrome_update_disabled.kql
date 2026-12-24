@@ -1,0 +1,27 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: Google Chrome Automatic Update Disabled Via Registry
+// Sigma ID: c332d1dd-4359-4e34-89f2-601a27452ccf
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: defense-impairment, persistence, T1112, T1685
+// Description: Detects that the automatic update of Google Chrome is disabled with policy values in the
+//   registry by a process other than the group policy client. Attackers disable updates to keep a
+//   vulnerable browser version or to prevent that malicious extensions are removed.
+// False positives:
+//   - Environments with centrally managed browser updates
+// References:
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1185/disable_chrome_update/disable_chrome_update.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/registry/registry_set/registry_set_chrome_update_disabled.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 1 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where RegistryKey matches regex @"(?i)\\Policies\\Google\\Update.*$" and (((RegistryKey contains "\\UpdateDefault" or RegistryKey contains "\\AutoUpdateCheckPeriodMinutes" or RegistryKey contains "\\Update{") and RegistryValueData =~ "DWORD (0x00000000)") or (RegistryKey endswith "\\DisableAutoUpdateChecksCheckboxValue" and RegistryValueData =~ "DWORD (0x00000001)")) and (not(InitiatingProcessFolderPath =~ "C:\\Windows\\System32\\svchost.exe"))

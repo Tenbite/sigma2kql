@@ -1,0 +1,43 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: Potential Shell Escape Via GTFOBins Binaries - Linux
+// Sigma ID: 6fb057af-0448-4bb4-bd4b-4d4eea4589a8
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: execution, privilege-escalation, T1059.004, T1548.003
+// Description: Detects command lines of interpreters, build tools and utilities that are used to spawn a shell
+//   or to execute commands, as documented in GTFOBins. Attackers use these when the binary can be
+//   executed with sudo or has the SUID bit set.
+// False positives:
+//   - Administrators and developers that use these features legitimately
+// References:
+//   - https://gtfobins.github.io/
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1548/busybox/sysmon_linux.log
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1548/composer/sysmon_linux.log
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1548/cpulimit/sysmon_linux.log
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1548/csvtool/sysmon_linux.log
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1548/emacs/sysmon_linux.log
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1548/gdb/sysmon_linux.log
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1548/gem/sysmon_linux.log
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1548/make/sysmon_linux.log
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1548/mysql/sysmon_linux.log
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1548/node/sysmon_linux.log
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1548/octave/sysmon_linux.log
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1548/openvpn/sysmon_linux.log
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1548/php/sysmon_linux.log
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1548/puppet/sysmon_linux.log
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1548/rpm/sysmon_linux.log
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1548/ruby/sysmon_linux.log
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1548/sqlite3/sysmon_linux.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/linux/process_creation/proc_creation_lnx_susp_gtfobins_shell_escape.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (InitiatingProcessFolderPath endswith "/sudo" and FolderPath endswith "/busybox" and (ProcessCommandLine endswith " ash" or ProcessCommandLine endswith " bash" or ProcessCommandLine endswith " sh")) or ((ProcessCommandLine contains "composer" and ProcessCommandLine contains "run-script") and (ProcessCommandLine contains "--working-dir=/tmp/" or ProcessCommandLine contains "sudo ")) or (FolderPath endswith "/cpulimit" and (ProcessCommandLine contains " -b " or ProcessCommandLine contains " -f ") and (ProcessCommandLine endswith "/bash" or ProcessCommandLine endswith "/dash" or ProcessCommandLine endswith "/sh" or ProcessCommandLine endswith "/zsh")) or (FolderPath endswith "/csvtool" and ProcessCommandLine contains " call ") or (FolderPath contains "/emacs" and (ProcessCommandLine contains "--eval" and ProcessCommandLine contains "(term ")) or (FolderPath endswith "/gdb" and (ProcessCommandLine contains " -ex " and ProcessCommandLine contains "sh") and (ProcessCommandLine contains "!/bin/" or ProcessCommandLine contains "!bash" or ProcessCommandLine contains "!dash" or ProcessCommandLine contains "!sh" or ProcessCommandLine contains "!zsh" or ProcessCommandLine contains "python import os")) or (FolderPath contains "/ruby" and (ProcessCommandLine contains "gem open" and ProcessCommandLine contains " -e " and ProcessCommandLine contains "/bin/")) or (FolderPath endswith "/make" and ProcessCommandLine matches regex "--eval=[^:\\s]+:\\s+-") or (FolderPath endswith "/mysql" and (ProcessCommandLine contains " -e " and ProcessCommandLine contains "\\!")) or ((FolderPath endswith "/node" or FolderPath endswith "/nodejs") and (ProcessCommandLine contains " -e " and ProcessCommandLine contains "child_process" and ProcessCommandLine contains "/bin/")) or (FolderPath contains "/octave" and (ProcessCommandLine contains "--eval" and ProcessCommandLine contains "system(")) or (FolderPath endswith "/openvpn" and (ProcessCommandLine contains "--script-security" and ProcessCommandLine contains "--up ") and (ProcessCommandLine contains " bash" or ProcessCommandLine contains " sh" or ProcessCommandLine contains "/bash" or ProcessCommandLine contains "/sh")) or (FolderPath contains "/php" and (ProcessCommandLine contains " -r " and ProcessCommandLine contains "(") and (ProcessCommandLine contains "exec(" or ProcessCommandLine contains "passthru(" or ProcessCommandLine contains "pcntl_exec(" or ProcessCommandLine contains "popen(" or ProcessCommandLine contains "system(") and (ProcessCommandLine endswith "/bash');" or ProcessCommandLine endswith "/bash\");" or ProcessCommandLine endswith "/sh')" or ProcessCommandLine endswith "/sh');" or ProcessCommandLine endswith "/sh\")" or ProcessCommandLine endswith "/sh\");")) or (FolderPath contains "/ruby" and (ProcessCommandLine contains "puppet apply" and ProcessCommandLine contains " -e " and ProcessCommandLine contains "exec" and ProcessCommandLine contains "/bin/")) or (ProcessCommandLine contains "rpm" and ProcessCommandLine contains "--eval" and ProcessCommandLine contains "lua:os.execute") or (FolderPath contains "/ruby" and (ProcessCommandLine contains " -e " and ProcessCommandLine contains "exec ") and (ProcessCommandLine contains "/bin/bash" or ProcessCommandLine contains "/bin/sh")) or (FolderPath endswith "/sqlite3" and ProcessCommandLine contains ".shell ")

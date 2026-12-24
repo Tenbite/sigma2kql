@@ -1,0 +1,28 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: Get-Variable.EXE Execution From WindowsApps Folder
+// Sigma ID: de6c6cfd-7517-46cc-a806-fb81930ab6dc
+// Status: experimental | Level: high
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: execution, persistence, privilege-escalation, stealth, T1546, T1574.008
+// Description: Detects the execution of a binary named Get-Variable.exe from the WindowsApps folder of a user.
+//   PowerShell resolves the command Get-Variable to this file when it exists in the search path,
+//   which is abused as persistence that triggers on every start of PowerShell, e.g. by Colibri
+//   Loader.
+// False positives:
+//   - Unlikely
+// References:
+//   - https://blog.malwarebytes.com/threat-intelligence/2022/04/colibri-loader-combines-task-scheduler-and-powershell-in-clever-persistence-technique/
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1574.008/snapattack/snapattack.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/process_creation/proc_creation_win_get_variable_windowsapps_hijack.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where FolderPath endswith "\\WindowsApps\\Get-Variable.exe"

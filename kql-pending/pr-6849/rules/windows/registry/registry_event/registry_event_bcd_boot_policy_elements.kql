@@ -1,0 +1,29 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: Boot Configuration Recovery Elements Modified In BCD Hive
+// Sigma ID: fd57be50-d173-4c68-81f4-90c82d5e16f3
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: defense-impairment, impact, T1490, T1688
+// Description: Detects the creation or modification of the BCD store elements for the boot status policy, the
+//   recovery option or the safe boot mode in the registry view of the BCD hive. Ransomware changes
+//   these settings to disable the automatic recovery and to boot into safe mode where security tools
+//   aren't loaded.
+// False positives:
+//   - Administrators changing the boot configuration
+//   - Windows setup and servicing
+// References:
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1562.009/snapattack/snapattack.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/registry/registry_event/registry_event_bcd_boot_policy_elements.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 1 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where (RegistryKey matches regex @"(?i)\\BCD00000000\\Objects.*$" and (RegistryKey endswith "\\Elements\\16000009" or RegistryKey endswith "\\Elements\\16000009\\Element" or RegistryKey endswith "\\Elements\\25000080" or RegistryKey endswith "\\Elements\\25000080\\Element" or RegistryKey endswith "\\Elements\\250000e0" or RegistryKey endswith "\\Elements\\250000e0\\Element")) and (not((ActionType in~ ("RegistryKeyDeleted", "RegistryValueDeleted", "DeleteValue"))))

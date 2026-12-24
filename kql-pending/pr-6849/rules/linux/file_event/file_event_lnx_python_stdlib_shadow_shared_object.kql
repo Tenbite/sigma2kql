@@ -1,0 +1,28 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: Shared Object With Python Standard Library Package Name Created
+// Sigma ID: 36d443a0-d3e0-43f9-9c84-90e7bb08d8f9
+// Status: experimental | Level: high
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: execution, privilege-escalation, stealth, T1068, T1574.007
+// Description: Detects the creation of a file __init__.so in a directory with the name of a Python standard
+//   library package outside of the Python installation. Such a file is loaded instead of the
+//   original package if the directory is in the module search path, which is used for privilege
+//   escalation via PYTHONPATH.
+// False positives:
+//   - Unlikely
+// References:
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1068/linux_possible_privilege_escalation_via_pythonpath/snapattack_linux.log
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1068/snapattack/snapattack_linux.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/linux/file_event/file_event_lnx_python_stdlib_shadow_shared_object.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceFileEvents
+| where (FolderPath endswith "/importlib/__init__.so" or FolderPath endswith "/encodings/__init__.so" or FolderPath endswith "/site/__init__.so" or FolderPath endswith "/os/__init__.so" or FolderPath endswith "/json/__init__.so" or FolderPath endswith "/collections/__init__.so") and (not((FolderPath startswith "/usr/lib/python" or FolderPath startswith "/usr/lib64/python" or FolderPath startswith "/usr/local/lib/python")))

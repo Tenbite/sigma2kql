@@ -1,0 +1,26 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: GitHub Workflow File Created By Script Runtime
+// Sigma ID: d98654a2-8d21-48f0-8519-140f8bc8d9b9
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: initial-access, T1195.001
+// Description: Detects the creation of a GitHub Actions workflow file by a JavaScript or Python runtime.
+//   Workflow files are normally written by editors and git. Supply chain worms executed during
+//   package installation create workflows to persist in repositories and to exfiltrate secrets.
+// False positives:
+//   - Project generators and scaffolding tools
+// References:
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1195.001/npm/windows_workflow_sysmon.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/file/file_event/file_event_win_github_workflow_created_by_script_runtime.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceFileEvents
+| where (FolderPath contains "\\.github\\workflows\\" and (FolderPath endswith ".yml" or FolderPath endswith ".yaml") and (InitiatingProcessFolderPath endswith "\\node.exe" or InitiatingProcessFolderPath endswith "\\bun.exe" or InitiatingProcessFolderPath endswith "\\deno.exe" or InitiatingProcessFolderPath endswith "\\python.exe" or InitiatingProcessFolderPath endswith "\\python3.exe")) and (not((FolderPath contains "\\.bun\\install\\cache\\" or FolderPath contains "\\node_modules\\" or FolderPath contains "\\site-packages\\")))

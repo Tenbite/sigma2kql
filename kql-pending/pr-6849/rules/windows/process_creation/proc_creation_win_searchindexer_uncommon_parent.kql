@@ -1,0 +1,26 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: SearchIndexer.EXE Started By Uncommon Parent
+// Sigma ID: ba6b10d0-67ae-4e96-b4e1-c11eb2accd58
+// Status: experimental | Level: high
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: privilege-escalation, stealth, T1055
+// Description: Detects the start of SearchIndexer.exe by a parent other than the service control manager. The
+//   indexer is a service process, malware like Qakbot starts it as a hollowing or injection target.
+// False positives:
+//   - Manual start by a user for troubleshooting
+// References:
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1055/non-service-searchindexer/seaarch-indexer-non-service.log
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1055/non-service-searchindexer/searchindexer-security.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/process_creation/proc_creation_win_searchindexer_uncommon_parent.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where FolderPath endswith "\\SearchIndexer.exe" and (not((InitiatingProcessFolderPath endswith ":\\Windows\\System32\\services.exe" or isnull(InitiatingProcessFolderPath) or (InitiatingProcessFolderPath in~ ("", "-")))))

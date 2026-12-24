@@ -1,0 +1,30 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6847 Update Potential Crypto Mining Activity
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6847
+// Pull request author: dsuyu1
+// Change: update to existing rule
+// Title: Potential Crypto Mining Activity
+// Sigma ID: 66c3b204-9f88-4d0a-a7f7-8a57d521ca55
+// Status: stable | Level: high
+// Author: Florian Roth (Nextron Systems), Damian Villarreal (VISI)
+// Date: 2021-10-26 | Modified: 2026-12-22
+// ATT&CK: impact, T1496
+// Description: Detects command line parameters or strings often used by crypto miners, such as XMRig-style
+//   Monero miners. This includes pool URLs using the stratum schemes, miner-only options (donate
+//   level, CPU priority and thread hint, RandomX huge pages and MSR options, coin and algorithm
+//   selection), and a binary named xmrig.exe started with a configuration file.
+// False positives:
+//   - Legitimate use of crypto miners
+//   - Some build frameworks
+//   - Scripts or analysts searching for these strings (e.g. 'findstr /c:"--donate-level"'), as their own command line contains the string
+// References:
+//   - https://web.archive.org/web/20220816044708/https://www.poolwatch.io/coin/monero
+//   - https://xmrig.com/docs/miner/command-line-options
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/bc5f78225296eec5c16df084eeeb2f637f31961d/rules/windows/process_creation/proc_creation_win_susp_crypto_mining_monero.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where ((ProcessCommandLine contains " --cpu-priority=" or ProcessCommandLine contains " --cpu-priority " or ProcessCommandLine contains "--cpu-max-threads-hint" or ProcessCommandLine contains "--donate-level" or ProcessCommandLine contains " -o pool." or ProcessCommandLine contains " --nicehash" or ProcessCommandLine contains " --algo=rx/0" or ProcessCommandLine contains " --algo rx/0" or ProcessCommandLine contains " -a rx/0" or ProcessCommandLine contains "--coin=monero" or ProcessCommandLine contains "--coin monero" or ProcessCommandLine contains "--randomx-1gb-pages" or ProcessCommandLine contains "--randomx-wrmsr" or ProcessCommandLine contains "--randomx-no-rdmsr" or ProcessCommandLine contains "--huge-pages-jit" or ProcessCommandLine contains "stratum+tcp://" or ProcessCommandLine contains "stratum+udp://" or ProcessCommandLine contains "stratum+ssl://" or ProcessCommandLine contains "LS1kb25hdGUtbGV2ZWw9" or ProcessCommandLine contains "0tZG9uYXRlLWxldmVsP" or ProcessCommandLine contains "tLWRvbmF0ZS1sZXZlbD" or ProcessCommandLine contains "c3RyYXR1bSt0Y3A6Ly" or ProcessCommandLine contains "N0cmF0dW0rdGNwOi8v" or ProcessCommandLine contains "zdHJhdHVtK3RjcDovL" or ProcessCommandLine contains "c3RyYXR1bSt1ZHA6Ly" or ProcessCommandLine contains "N0cmF0dW0rdWRwOi8v" or ProcessCommandLine contains "zdHJhdHVtK3VkcDovL" or ProcessCommandLine contains "c3RyYXR1bStzc2w6Ly" or ProcessCommandLine contains "N0cmF0dW0rc3NsOi8v" or ProcessCommandLine contains "zdHJhdHVtK3NzbDovL") or (FolderPath endswith "\\xmrig.exe" and (ProcessCommandLine contains " -c " or ProcessCommandLine contains " --config"))) and (not((ProcessCommandLine contains " pool.c " or ProcessCommandLine contains " pool.o " or ProcessCommandLine contains "gcc -")))

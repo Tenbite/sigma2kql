@@ -1,0 +1,28 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: Service Performance Library Changed To Uncommon Location
+// Sigma ID: 7990ac3d-a5c9-4d0e-a2dc-b584384a9894
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: defense-impairment, execution, persistence, stealth, T1112, T1574.011
+// Description: Detects that the performance counter library of a service is set to a DLL outside of the system
+//   directories. The DLL is loaded by processes that query performance data (e.g. WmiPrvSE), which
+//   can be abused for persistence and privilege escalation.
+// False positives:
+//   - Third party software registering performance counters from its installation directory
+// References:
+//   - https://itm4n.github.io/windows-registry-rpceptmapper-eop/
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1047/snapattack/snapattack.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/registry/registry_set/registry_set_service_performance_library_uncommon.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 1 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where (RegistryKey matches regex @"(?i)\\Services.*$" and RegistryKey endswith "\\Performance\\Library") and (not(((RegistryValueData contains "%systemroot%" or RegistryValueData contains "%windir%" or RegistryValueData contains ":\\Windows\\System32\\" or RegistryValueData contains ":\\Windows\\SysWOW64\\" or RegistryValueData contains ":\\Windows\\Microsoft.NET\\" or RegistryValueData contains ":\\Program Files") or RegistryValueData matches regex "^[^\\\\:]+$")))

@@ -1,0 +1,26 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: User ID Changed To Zero Via Usermod
+// Sigma ID: ba1e6d2a-29c0-42ef-89a5-627e9f59e82c
+// Status: experimental | Level: high
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1098
+// Description: Detects the use of usermod to assign the user ID 0 to an account with the option that allows non
+//   unique IDs. The account gets root privileges this way.
+// False positives:
+//   - Unlikely
+// References:
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1098/linux_usermod_root_uid_set/snapattack_linux.log
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1098/snapattack/snapattack_linux.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/linux/process_creation/proc_creation_lnx_usermod_uid_zero.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where FolderPath endswith "/usermod" and ((ProcessCommandLine contains " --uid 0 " or ProcessCommandLine contains " --uid=0 " or ProcessCommandLine contains " -ou 0 " or ProcessCommandLine contains " -ou0 " or ProcessCommandLine contains " -u 0 " or ProcessCommandLine contains " -u0 ") or (ProcessCommandLine endswith " --uid 0" or ProcessCommandLine endswith " --uid=0" or ProcessCommandLine endswith " -ou 0" or ProcessCommandLine endswith " -ou0" or ProcessCommandLine endswith " -u 0" or ProcessCommandLine endswith " -u0"))

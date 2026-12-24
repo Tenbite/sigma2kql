@@ -1,0 +1,31 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: Executable With System Binary Name Started From Temp Or Public Directory
+// Sigma ID: 718dbcf3-45c6-4e7c-999e-6ee50ba44c5a
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: stealth, T1036.003, T1036.005
+// Description: Detects the start of an executable that has the file name of a Windows system utility but is
+//   located in a temporary directory or in the public user profile. Attackers copy system binaries
+//   to other locations to evade detections that are based on the path or use the names for their own
+//   binaries.
+// False positives:
+//   - Installers that extract helper copies of system tools
+// References:
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1036.003/atomic_red_team/cisco_evm.log
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1036/cmd_lolbas_usage/cisco_evm.log
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1059/excessive_distinct_processes_from_windows_temp/cisco_evm.log
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1204.002/windows_binary_execution_from_an_archive/cisco_evm.log
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1204/rare_executables/cisco_evm.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/process_creation/proc_creation_win_system_binary_name_in_temp_or_public.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath contains "\\Windows\\Temp\\" or FolderPath contains "\\AppData\\Local\\Temp\\" or FolderPath contains "\\Users\\Public\\" or FolderPath contains "\\PerfLogs\\") and (FolderPath endswith "\\cmd.exe" or FolderPath endswith "\\expand.exe" or FolderPath endswith "\\explorer.exe" or FolderPath endswith "\\findstr.exe" or FolderPath endswith "\\installutil.exe" or FolderPath endswith "\\makecab.exe" or FolderPath endswith "\\msbuild.exe" or FolderPath endswith "\\mshta.exe" or FolderPath endswith "\\net.exe" or FolderPath endswith "\\net1.exe" or FolderPath endswith "\\notepad.exe" or FolderPath endswith "\\reg.exe" or FolderPath endswith "\\sc.exe" or FolderPath endswith "\\whoami.exe")

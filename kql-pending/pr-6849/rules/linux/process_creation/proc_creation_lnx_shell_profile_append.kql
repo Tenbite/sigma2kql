@@ -1,0 +1,26 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: Shell Startup File Modified Via Redirection
+// Sigma ID: 3b39f398-a9dc-4f97-a50c-4a5438964745
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-19 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1546.004
+// Description: Detects shells that write content to user or system shell startup files such as ~/.bashrc,
+//   ~/.profile, ~/.bash_logout or /etc/profile using output redirection. Attackers use this for
+//   persistence or to disable history logging.
+// False positives:
+//   - Software installers that add PATH entries to shell startup files
+// References:
+//   - https://github.com/redcanaryco/atomic-red-team/blob/a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6/atomics/T1546.004/T1546.004.md
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/linux/process_creation/proc_creation_lnx_shell_profile_append.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "/bash" or FolderPath endswith "/dash" or FolderPath endswith "/sh" or FolderPath endswith "/zsh" or FolderPath endswith "/ksh" or FolderPath endswith "/fish") and ProcessCommandLine matches regex ">>?\\s*\\S*(/\\.bashrc|/\\.bash_profile|/\\.bash_login|/\\.bash_logout|/\\.profile|/\\.shrc|/\\.zshrc|/\\.zshenv|/\\.zprofile|/\\.zlogin|/etc/profile|/etc/bash\\.bashrc|/etc/zsh/zshrc)\\b"

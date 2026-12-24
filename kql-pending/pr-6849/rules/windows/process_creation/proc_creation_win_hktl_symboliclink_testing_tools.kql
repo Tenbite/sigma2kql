@@ -1,0 +1,27 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: HackTool - Symboliclink-Testing-Tools Execution
+// Sigma ID: 0d3abc11-5b80-40b5-9fd9-d6406519605b
+// Status: experimental | Level: high
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: privilege-escalation, T1068
+// Description: Detects the execution of binaries of the symboliclink-testing-tools of Google Project Zero by
+//   their default names. The tools create opportunistic locks, mount points and object manager
+//   symbolic links and are used to exploit file system race conditions for privilege escalation.
+// False positives:
+//   - Security research
+// References:
+//   - https://github.com/googleprojectzero/symboliclink-testing-tools
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1222/snapattack/snapattack.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/process_creation/proc_creation_win_hktl_symboliclink_testing_tools.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where FolderPath endswith "\\SetOpLock.exe" or FolderPath endswith "\\BaitAndSwitch.exe" or FolderPath endswith "\\CreateSymlink.exe" or FolderPath endswith "\\CreateMountPoint.exe" or FolderPath endswith "\\CreateDosDeviceSymlink.exe" or FolderPath endswith "\\CreateNativeSymlink.exe" or FolderPath endswith "\\CreateObjectDirectory.exe" or FolderPath endswith "\\CreateRegSymlink.exe" or FolderPath endswith "\\DeleteMountPoint.exe" or FolderPath endswith "\\DumpReparsePoint.exe" or FolderPath endswith "\\NativeSymlink.exe" or FolderPath endswith "\\SetShortName.exe" or FolderPath endswith "\\CreateNtfsSymlink.exe"

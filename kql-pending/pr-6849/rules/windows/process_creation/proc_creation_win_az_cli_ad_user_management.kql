@@ -1,0 +1,26 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: Entra ID User Or Credential Management Via Azure CLI
+// Sigma ID: 8bdb0485-acd1-4e65-bd87-1effd219a6e1
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1098.001, T1098.003, T1136.003
+// Description: Detects the usage of the Azure CLI to create users, to reset credentials of applications and
+//   service principals or to add role assignments. Attackers with access to a workstation of an
+//   administrator use the existing session of the CLI to create persistent access to the tenant.
+// False positives:
+//   - Administrators and automation that manage Entra ID with the Azure CLI
+// References:
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1136/snapattack/snapattack.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/process_creation/proc_creation_win_az_cli_ad_user_management.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (ProcessCommandLine contains "az.cmd" or ProcessCommandLine contains "az " or ProcessCommandLine contains "azure-cli" or ProcessCommandLine contains "azure.cli" or ProcessCommandLine contains "\\CLI2\\") and (ProcessCommandLine contains " ad user create" or ProcessCommandLine contains " ad sp create" or ProcessCommandLine contains " ad sp credential reset" or ProcessCommandLine contains " ad app credential reset" or ProcessCommandLine contains " role assignment create" or ProcessCommandLine contains " ad app create")

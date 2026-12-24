@@ -1,0 +1,27 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: PUA - Non-Interactive File Transfer Via PSCP.EXE
+// Sigma ID: cb8c5562-6c53-4a78-a23f-61ce8ff1cbfb
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-22 | Modified: -
+// ATT&CK: command-and-control, exfiltration, T1048, T1105
+// Description: Detects the execution of the PuTTY secure copy client "pscp.exe" with a password or with the
+//   batch flag on the command line, which indicates a scripted file transfer. Adversaries use PSCP
+//   to copy tools to compromised systems and to exfiltrate collected data over SSH.
+// False positives:
+//   - Administrative scripts and backup jobs that copy files with PSCP
+// References:
+//   - https://github.com/redcanaryco/atomic-red-team/blob/a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6/atomics/T1105/T1105.md
+//   - https://the.earth.li/~sgtatham/putty/0.58/htmldoc/Chapter7.html
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/process_creation/proc_creation_win_pua_pscp_file_transfer.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "\\pscp.exe" or ProcessVersionInfoOriginalFileName =~ "PSCP") and (ProcessCommandLine contains " -batch" or ProcessCommandLine contains " -pw " or ProcessCommandLine contains " -pwfile ")

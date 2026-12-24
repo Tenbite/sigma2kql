@@ -1,0 +1,29 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: LogonUI Session Data Registry Key Accessed By Uncommon Process
+// Sigma ID: b95a7d66-051e-4043-bd71-56097792b69a
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: discovery, T1033
+// Description: Detects that a process outside of the Windows and program directories opens the LogonUI
+//   "SessionData" registry key with a key creation call or writes to it. The key holds information
+//   about the users logged on at the console, for example the values "LoggedOnUser" and
+//   "LoggedOnSAMUser". Post exploitation frameworks query it to find out which users are logged on.
+//   Tools that open the key with the key creation API cause a registry key creation event although
+//   they only read data.
+// False positives:
+//   - Unknown
+// References:
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1589.001/snapattack/snapattack.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/registry/registry_event/registry_event_logonui_sessiondata_uncommon_process.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceRegistryEvents
+| where RegistryKey contains "\\Authentication\\LogonUI\\SessionData" and (not(((InitiatingProcessFolderPath startswith "C:\\Windows\\" or InitiatingProcessFolderPath startswith "C:\\Program Files\\" or InitiatingProcessFolderPath startswith "C:\\Program Files (x86)\\") or InitiatingProcessFolderPath =~ "System")))

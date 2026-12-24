@@ -1,0 +1,28 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: Microsoft Defender ASR Rules Removed From Registry
+// Sigma ID: 6ea3cde8-52d6-4d89-8569-b36222923765
+// Status: experimental | Level: high
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-22 | Modified: -
+// ATT&CK: defense-impairment, T1685
+// Description: Detects the deletion of Microsoft Defender Attack Surface Reduction (ASR) rules from the
+//   registry. The rules are stored below the key "ASR\Rules" when they are set by Group Policy and
+//   in the value "ASRRules" when they are set by Intune. An attacker with administrative rights can
+//   delete them to turn the protection off without touching the Defender service.
+// False positives:
+//   - Administrators that remove ASR rules by hand while they troubleshoot a blocked application
+// References:
+//   - https://github.com/redcanaryco/atomic-red-team/blob/a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6/atomics/T1685/T1685.md
+//   - https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/registry/registry_delete/registry_delete_defender_asr_rules_removed.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceRegistryEvents
+| where (ActionType in~ ("RegistryKeyDeleted", "RegistryValueDeleted")) and (((ActionType in~ ("DeleteValue", "RegistryKeyDeleted", "RegistryValueDeleted")) and (RegistryKey contains "\\Windows Defender\\Windows Defender Exploit Guard\\ASR\\Rules" or RegistryKey endswith "\\Windows Defender\\Policy Manager\\ASRRules")) and (not(((InitiatingProcessFolderPath in~ ("C:\\Windows\\System32\\svchost.exe", "C:\\Windows\\System32\\omadmclient.exe")) or (InitiatingProcessFolderPath contains ":\\ProgramData\\Microsoft\\Windows Defender\\Platform\\" and InitiatingProcessFolderPath endswith "\\MsMpEng.exe")))))

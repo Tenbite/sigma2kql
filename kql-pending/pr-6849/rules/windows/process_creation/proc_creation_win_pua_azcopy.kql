@@ -1,0 +1,27 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: PUA - AzCopy Execution
+// Sigma ID: caea6e75-2258-4545-bfb3-7c82c1ed3fba
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: exfiltration, T1567.002
+// Description: Detects the execution of AzCopy, the command line client for the transfer of data to and from
+//   Azure storage accounts. The tool is used by ransomware groups for the exfiltration of data to
+//   storage accounts under their control.
+// False positives:
+//   - Legitimate backups and data transfers by administrators
+// References:
+//   - https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azcopy-v10
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1567.002/snapattack/cisco_evm.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/process_creation/proc_creation_win_pua_azcopy.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where FolderPath endswith "\\azcopy.exe" or ((ProcessCommandLine contains " copy " or ProcessCommandLine contains " cp " or ProcessCommandLine contains " sync ") and (ProcessCommandLine contains ".blob.core.windows.net" or ProcessCommandLine contains ".dfs.core.windows.net" or ProcessCommandLine contains ".file.core.windows.net"))

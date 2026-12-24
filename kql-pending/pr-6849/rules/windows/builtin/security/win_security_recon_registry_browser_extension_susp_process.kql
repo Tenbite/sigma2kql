@@ -1,0 +1,28 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: Browser List Or Extension Data Accessed By Process In Suspicious Location
+// Sigma ID: ec6644ef-38e3-4d9a-947f-ed6b702ba468
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: credential-access, discovery, T1012, T1518, T1555.003
+// Description: Detects audited access to the list of installed browsers or the extension data of Chrome by a
+//   process located in a temporary or user writable directory. Information stealers like RedLine
+//   enumerate these objects to find browsers, wallets and security products.
+// False positives:
+//   - Browser installers and updaters executed from the download or temporary folder
+// References:
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/malware/redline/browser_ext_access/security-ext-raw.log
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/malware/redline/browser_list/ar3_4663_redline_reg.log
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/malware/redline/recon_registry/recon-reg-redline-security-xml.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/builtin/security/win_security_recon_registry_browser_extension_susp_process.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceRegistryEvents
+| where (RegistryKey contains "\\SOFTWARE\\Clients\\StartMenuInternet" or RegistryKey contains "\\User Data\\Default\\Extension" or RegistryKey contains "\\User Data\\Default\\Local Extension Settings") and (InitiatingProcessFolderPath contains ":\\Users\\Public\\" or InitiatingProcessFolderPath contains "\\AppData\\Local\\Temp\\" or InitiatingProcessFolderPath contains ":\\Temp\\" or InitiatingProcessFolderPath contains ":\\Windows\\Temp\\" or InitiatingProcessFolderPath contains "\\Downloads\\" or InitiatingProcessFolderPath contains "\\Desktop\\" or InitiatingProcessFolderPath contains ":\\Perflogs\\")

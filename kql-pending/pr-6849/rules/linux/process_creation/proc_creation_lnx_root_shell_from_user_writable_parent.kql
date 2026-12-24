@@ -1,0 +1,26 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: Root Shell Spawned By Binary In User Writable Directory
+// Sigma ID: eda100b7-da86-4ab4-a392-30dd46b4d59b
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: privilege-escalation, T1068
+// Description: Detects a shell that runs as root and whose parent process image is located in a home directory
+//   or in /var/tmp or /dev/shm. This is the typical result of a local privilege escalation exploit,
+//   e.g. Dirty Frag, Dirty Pipe or PwnKit proofs of concept.
+// False positives:
+//   - Administrators that run self-built tools as root from their home directory
+// References:
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1068/linux_dirtyfrag/linux_sysmon.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/linux/process_creation/proc_creation_lnx_root_shell_from_user_writable_parent.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (AccountName =~ "root" and (FolderPath endswith "/sh" or FolderPath endswith "/bash" or FolderPath endswith "/dash" or FolderPath endswith "/zsh") and (InitiatingProcessFolderPath startswith "/dev/shm/" or InitiatingProcessFolderPath startswith "/home/" or InitiatingProcessFolderPath startswith "/var/tmp/")) and (not(((InitiatingProcessFolderPath endswith "/code" or InitiatingProcessFolderPath endswith "/node" or InitiatingProcessFolderPath endswith "/python" or InitiatingProcessFolderPath endswith "/python3") or (InitiatingProcessFolderPath contains "/.vscode-server/" or InitiatingProcessFolderPath contains "/.nvm/" or InitiatingProcessFolderPath contains "/.cargo/" or InitiatingProcessFolderPath contains "/.local/share/" or InitiatingProcessFolderPath contains "/go/bin/" or InitiatingProcessFolderPath contains "/snap/"))))

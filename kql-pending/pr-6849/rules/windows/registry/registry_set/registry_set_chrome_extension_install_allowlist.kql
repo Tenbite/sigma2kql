@@ -1,0 +1,28 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: Browser Extension Allowed Or Force Installed Via Registry
+// Sigma ID: 6557cfee-9683-444f-a29c-d7e470f26c14
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: defense-impairment, persistence, T1112, T1176.001
+// Description: Detects that an extension is added to the extension installation allowlist or forcelist policy
+//   of Chrome, Edge or Brave by a process other than the group policy client. Attackers add their
+//   malicious extension to these policies to bypass extension restrictions or to install it without
+//   user interaction.
+// False positives:
+//   - Device management software
+// References:
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1185/chrome_allow_list/chrome_extension_allow_list.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/registry/registry_set/registry_set_chrome_extension_install_allowlist.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 6 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where (RegistryKey matches regex @"(?i)\\Policies\\BraveSoftware\\Brave\\ExtensionInstallAllowlist.*$" or RegistryKey matches regex @"(?i)\\Policies\\BraveSoftware\\Brave\\ExtensionInstallForcelist.*$" or RegistryKey matches regex @"(?i)\\Policies\\Google\\Chrome\\ExtensionInstallAllowlist.*$" or RegistryKey matches regex @"(?i)\\Policies\\Google\\Chrome\\ExtensionInstallForcelist.*$" or RegistryKey matches regex @"(?i)\\Policies\\Microsoft\\Edge\\ExtensionInstallAllowlist.*$" or RegistryKey matches regex @"(?i)\\Policies\\Microsoft\\Edge\\ExtensionInstallForcelist.*$") and (not((InitiatingProcessFolderPath =~ "C:\\Windows\\System32\\svchost.exe" or RegistryKey endswith "\\(Default)")))

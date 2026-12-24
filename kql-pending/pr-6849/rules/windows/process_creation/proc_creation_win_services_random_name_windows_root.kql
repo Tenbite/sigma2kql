@@ -1,0 +1,26 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: Service Binary With Random Name In Windows Directory
+// Sigma ID: 7b41f728-303b-4048-b8fd-cd88719f88bf
+// Status: experimental | Level: high
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: execution, lateral-movement, T1021.002, T1569.002
+// Description: Detects a process started by the service control manager from an executable with a random eight
+//   letter name directly in the Windows directory. Remote execution tools like Metasploit PsExec,
+//   Impacket and CrackMapExec drop their service binaries with such names.
+// False positives:
+//   - Legitimate services with eight letter binary names installed in the Windows directory
+// References:
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1059/suspiciously_named_executables/windows-sysmon.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/process_creation/proc_creation_win_services_random_name_windows_root.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (InitiatingProcessFolderPath endswith "\\services.exe" and FolderPath matches regex "(?i)^[a-z]:\\\\Windows\\\\[a-z]{8}\\.exe$") and (not((FolderPath endswith "\\explorer.exe" or FolderPath endswith "\\HelpPane.exe"))) and (not(FolderPath endswith "\\PSEXESVC.exe"))

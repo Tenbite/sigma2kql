@@ -1,0 +1,29 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: Windows Security Center Settings Modified By Uncommon Process
+// Sigma ID: c3062d5c-c709-44a2-92b6-2c682c2b293d
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-22 | Modified: -
+// ATT&CK: defense-impairment, T1685
+// Description: Detects changes of values below the registry key of the Windows Security Center by a process
+//   other than the Security Center services. The values control the monitoring and the notifications
+//   of the Security Center, for example "AntiVirusDisableNotify", "FirewallDisableNotify" or
+//   "UpdatesDisableNotify". Malware changes them so that the user is not warned when the antivirus
+//   software or the firewall is turned off.
+// False positives:
+//   - Antivirus products that register with the Security Center during installation
+// References:
+//   - https://github.com/redcanaryco/atomic-red-team/blob/a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6/atomics/T1685.003/T1685.003.md
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/registry/registry_set/registry_set_security_center_settings_tamper.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 2 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where RegistryKey matches regex @"(?i)\\Microsoft\\Security Center.*$" and (not((RegistryKey matches regex @"(?i)\\Security Center\\Provider.*$" or (InitiatingProcessFolderPath in~ ("C:\\Windows\\System32\\svchost.exe", "C:\\Windows\\System32\\SecurityHealthService.exe")) or RegistryKey endswith "\\UACDisableNotify")))

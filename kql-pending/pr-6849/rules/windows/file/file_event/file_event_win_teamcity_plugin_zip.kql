@@ -1,0 +1,27 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: TeamCity Plugin Archive Created
+// Sigma ID: 1f67c4f1-20d4-4eeb-838d-422932dc3767
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: initial-access, persistence, T1190, T1505
+// Tags: cve.2024-27198
+// Description: Detects the creation of a ZIP archive in the plugin directory of JetBrains TeamCity. The upload
+//   of a malicious plugin is the usual way to execute code after an authentication bypass like
+//   CVE-2024-27198.
+// False positives:
+//   - Administrators that install plugins
+// References:
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1505.003/snapattack/cisco_evm.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/file/file_event/file_event_win_teamcity_plugin_zip.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceFileEvents
+| where FolderPath contains "\\JetBrains\\TeamCity\\plugins\\" and FolderPath endswith ".zip"

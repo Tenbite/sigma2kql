@@ -8,7 +8,7 @@
 // Status: experimental | Level: medium
 // Author: h4sec
 // Date: 2026-12-22 | Modified: -
-// ATT&CK: persistence, execution, T1546, T1059
+// ATT&CK: persistence, privilege-escalation, execution, T1546, T1059
 // Description: Detects execution of "git config" or inline "git -c" configuring keys that invoke arbitrary
 //   commands or hook directories (such as core.fsmonitor, core.sshCommand, core.hooksPath,
 //   core.pager, or credential.helper), excluding common benign built-in values. Adversaries and
@@ -19,8 +19,7 @@
 //   - CI/CD pipelines configuring repository-local hook directories such as Husky or pre-commit
 // References:
 //   - https://git-scm.com/docs/git-config
-//   - https://attack.mitre.org/techniques/T1546/
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/0066ac0fdc67e19d132fe2205b3f09397e73cb20/rules/linux/process_creation/proc_creation_lnx_git_config_exec_persistence.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/0414df9ae59dbc3e15fb6bdc9efab7e14352d4f6/rules/linux/process_creation/proc_creation_lnx_git_config_exec_persistence.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)

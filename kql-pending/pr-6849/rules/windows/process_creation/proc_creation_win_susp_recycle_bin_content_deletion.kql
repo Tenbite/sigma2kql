@@ -1,0 +1,25 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: Recycle Bin Content Deleted Via Command Line
+// Sigma ID: c2e279a6-712f-422d-a665-0fcdee56ee91
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-22 | Modified: -
+// ATT&CK: impact, stealth, T1070.004, T1490
+// Description: Detects command lines that delete the folder "$Recycle.Bin" of a drive. This empties the Recycle
+//   Bin of every user. Attackers use it to make deleted tools and files unrecoverable.
+// False positives:
+//   - Clean-up scripts and disk clean-up tools
+// References:
+//   - https://github.com/redcanaryco/atomic-red-team/blob/a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6/atomics/T1070.004/T1070.004.md
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/process_creation/proc_creation_win_susp_recycle_bin_content_deletion.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where ProcessCommandLine contains "$Recycle.Bin" and (ProcessCommandLine contains "rd " or ProcessCommandLine contains "rmdir " or ProcessCommandLine contains "del " or ProcessCommandLine contains "erase " or ProcessCommandLine contains "Remove-Item ")

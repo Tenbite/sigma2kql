@@ -1,0 +1,25 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: Service Started Or Created On Remote Host Via Sc.EXE
+// Sigma ID: a9f5e30f-962d-4918-a9ce-7ffa04678ba4
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: execution, lateral-movement, persistence, privilege-escalation, T1021.002, T1543.003, T1569.002
+// Description: Detects sc.exe with a remote computer name and a command that creates, configures or starts a
+//   service.
+// False positives:
+//   - Administrators that manage services remotely
+// References:
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1543.003/lateral_movement/cisco_evm_windows_service_initiation_on_remote_endpoint.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/process_creation/proc_creation_win_sc_remote_service_control.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "\\sc.exe" or ProcessVersionInfoOriginalFileName =~ "sc.exe") and ProcessCommandLine contains " \\\\" and (ProcessCommandLine contains " config " or ProcessCommandLine contains " create " or ProcessCommandLine contains " start ")

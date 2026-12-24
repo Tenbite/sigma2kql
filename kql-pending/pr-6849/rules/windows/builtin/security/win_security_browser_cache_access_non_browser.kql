@@ -1,0 +1,27 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: Browser Cache Accessed By Script Interpreter
+// Sigma ID: 7c499b2e-9c45-4c16-be16-0ceb6be60253
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: collection, stealth, T1005, T1027.006
+// Description: Detects audited access to files in the cache directories of Chrome, Edge and Firefox by script
+//   interpreters and LOLBins. In the cache smuggling technique a payload is delivered as cached web
+//   resource and then extracted from the cache by a script.
+// False positives:
+//   - Cleanup scripts
+// References:
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1005/cache_smuggling/windows-security.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/builtin/security/win_security_browser_cache_access_non_browser.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 4 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where (InitiatingProcessFolderPath endswith "\\powershell.exe" or InitiatingProcessFolderPath endswith "\\pwsh.exe" or InitiatingProcessFolderPath endswith "\\cmd.exe" or InitiatingProcessFolderPath endswith "\\wscript.exe" or InitiatingProcessFolderPath endswith "\\cscript.exe" or InitiatingProcessFolderPath endswith "\\mshta.exe" or InitiatingProcessFolderPath endswith "\\rundll32.exe" or InitiatingProcessFolderPath endswith "\\certutil.exe" or InitiatingProcessFolderPath endswith "\\python.exe" or InitiatingProcessFolderPath endswith "\\findstr.exe" or InitiatingProcessFolderPath endswith "\\robocopy.exe" or InitiatingProcessFolderPath endswith "\\xcopy.exe") and ((RegistryKey matches regex @"(?i)\\User Data\\Default\\Cache.*$" or RegistryKey matches regex @"(?i)\\Cache\\Cache_Data.*$") or (RegistryKey matches regex @"(?i)\\Mozilla\\Firefox\\Profiles.*$" and RegistryKey matches regex @"(?i)\\cache2.*$"))

@@ -1,0 +1,26 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: Screenshot File Created In Temp Folder By Script Interpreter
+// Sigma ID: b8102b4e-d4f5-453a-bb70-0a0280cefe88
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: collection, T1113
+// Description: Detects the creation of an image file with a typical screenshot name in a temp folder by a
+//   script interpreter. Information stealers save screenshots to the temp folder before they are
+//   exfiltrated.
+// False positives:
+//   - Test automation and monitoring scripts that save screenshots to the temp folder
+// References:
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1113/braodo_screenshot/braodo_screenshot.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/file/file_event/file_event_win_screenshot_in_temp.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceFileEvents
+| where (InitiatingProcessFolderPath endswith "\\cscript.exe" or InitiatingProcessFolderPath endswith "\\mshta.exe" or InitiatingProcessFolderPath endswith "\\node.exe" or InitiatingProcessFolderPath endswith "\\powershell.exe" or InitiatingProcessFolderPath endswith "\\pwsh.exe" or InitiatingProcessFolderPath endswith "\\python.exe" or InitiatingProcessFolderPath endswith "\\pythonw.exe" or InitiatingProcessFolderPath endswith "\\wscript.exe") and (FolderPath contains "\\AppData\\Local\\Temp\\" or FolderPath contains "\\Windows\\Temp\\") and (FolderPath endswith "\\screenshot.png" or FolderPath endswith "\\screenshot.jpg" or FolderPath endswith "\\screenshot.jpeg" or FolderPath endswith "\\screenshot.bmp" or FolderPath endswith "\\screen.png" or FolderPath endswith "\\screen.jpg" or FolderPath endswith "\\screen.bmp" or FolderPath endswith "\\capture.png" or FolderPath endswith "\\capture.jpg")

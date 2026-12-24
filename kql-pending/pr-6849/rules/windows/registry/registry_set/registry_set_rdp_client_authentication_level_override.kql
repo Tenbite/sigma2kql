@@ -1,0 +1,29 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: RDP Client Server Authentication Disabled Via Registry
+// Sigma ID: f8a8e6e6-3c84-4398-964a-3b4b450aa61d
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-22 | Modified: -
+// ATT&CK: defense-impairment, lateral-movement, persistence, T1021.001, T1112
+// Description: Detects the registry modification that sets "AuthenticationLevelOverride" of the Remote Desktop
+//   client to 0. With this value the client connects without a warning even if the identity of the
+//   remote computer cannot be verified, which helps adversaries to hide man-in-the-middle attacks or
+//   connections to rogue systems.
+// False positives:
+//   - Administrators that disable the server authentication warning of the Remote Desktop client
+// References:
+//   - https://github.com/redcanaryco/atomic-red-team/blob/a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6/atomics/T1112/T1112.md
+//   - https://research.splunk.com/endpoint/6410a403-36bb-490f-a06a-11c3be7d2a41/
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1112/AuthenticationLevelOverride/auth_sys.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/registry/registry_set/registry_set_rdp_client_authentication_level_override.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceRegistryEvents
+| where RegistryKey endswith "\\Microsoft\\Terminal Server Client\\AuthenticationLevelOverride" and RegistryValueData =~ "DWORD (0x00000000)"

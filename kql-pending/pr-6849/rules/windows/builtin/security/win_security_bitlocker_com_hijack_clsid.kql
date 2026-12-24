@@ -1,0 +1,29 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: BitLocker COM Class Registered In User Classes
+// Sigma ID: 8fefb500-4c3a-4676-bce5-d800ea9f9532
+// Status: experimental | Level: high
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: lateral-movement, persistence, privilege-escalation, T1021.003, T1546.015
+// Description: Detects audited access or changes to the InProcServer32 key of the BitLocker network unlock COM
+//   class below the classes key of a user. Registering this class in the user hive hijacks its
+//   instantiation by the elevated BitLocker helper process baaupdate.exe, which is used for lateral
+//   movement in the BitLockMove technique.
+// False positives:
+//   - Unlikely
+// References:
+//   - https://github.com/rtecCyberSec/BitlockMove
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1546.015/bitlocker_com_hijacking/windows-security.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/builtin/security/win_security_bitlocker_com_hijack_clsid.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 1 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where RegistryKey matches regex @"(?i)_Classes\\CLSID.*$" and RegistryKey contains "{A7A63E5C-3877-4840-8727-C1EA9D7A4D50}"

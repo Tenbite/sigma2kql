@@ -1,0 +1,25 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: Non-Interactive SSH Session With Disabled Host Key Check And Script Download
+// Sigma ID: 1d594809-20ae-4d7c-b2c9-d7ae07e05715
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: execution, lateral-movement, T1021.004, T1059.004
+// Description: Detects ssh that is started in batch mode with disabled host key checking and a remote command
+//   that contains a URL or a download tool. This is used by worms and scripts that spread via SSH.
+// False positives:
+//   - Deployment and orchestration scripts
+// References:
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1021.004/atomic_red_team/linux-sysmon.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/linux/process_creation/proc_creation_lnx_ssh_batch_remote_script.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "/ssh" and (ProcessCommandLine contains "StrictHostKeyChecking=no" and ProcessCommandLine contains "BatchMode=yes")) and (ProcessCommandLine contains "http://" or ProcessCommandLine contains "https://" or ProcessCommandLine contains "curl " or ProcessCommandLine contains "wget " or ProcessCommandLine contains "| bash" or ProcessCommandLine contains "|bash" or ProcessCommandLine contains "| sh" or ProcessCommandLine contains "|sh")

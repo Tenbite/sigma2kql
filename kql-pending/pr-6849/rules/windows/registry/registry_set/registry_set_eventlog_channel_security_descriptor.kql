@@ -1,0 +1,28 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: Event Log Channel Security Descriptor Modified
+// Sigma ID: d8ba4495-7c86-4e44-be93-29a446525465
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: defense-impairment, T1685.001
+// Description: Detects modifications of the access control of event log channels via the values ChannelAccess
+//   and CustomSD. A changed descriptor can prevent the reading of or writing to the log. Writes of
+//   ChannelAccess by "wevtutil.exe" are excluded, because the installation of event manifests causes
+//   the same events.
+// False positives:
+//   - Installation of event manifests by software installers
+// References:
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1562.002/eventlog_sddl_tampering/cisco_evm_windows_new_custom_security_descriptor_set_on_eventlog_channel.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/registry/registry_set/registry_set_eventlog_channel_security_descriptor.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 3 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where ((RegistryKey matches regex @"(?i)\\Microsoft\\Windows\\CurrentVersion\\WINEVT\\Channels.*$" and RegistryKey endswith "\\ChannelAccess") or (RegistryKey matches regex @"(?i)\\Services\\EventLog.*$" and RegistryKey endswith "\\CustomSD")) and (not(((InitiatingProcessFolderPath in~ ("C:\\Windows\\servicing\\TrustedInstaller.exe", "C:\\Windows\\System32\\msiexec.exe", "C:\\Windows\\System32\\poqexec.exe", "C:\\Windows\\System32\\services.exe", "C:\\Windows\\System32\\svchost.exe", "C:\\Windows\\SysWOW64\\msiexec.exe")) or (InitiatingProcessFolderPath startswith "C:\\Windows\\WinSxS\\" and InitiatingProcessFolderPath endswith "\\TiWorker.exe") or ((InitiatingProcessFolderPath in~ ("C:\\Windows\\System32\\wevtutil.exe", "C:\\Windows\\SysWOW64\\wevtutil.exe")) and RegistryKey matches regex @"(?i)\\Microsoft\\Windows\\CurrentVersion\\WINEVT\\Channels.*$"))))

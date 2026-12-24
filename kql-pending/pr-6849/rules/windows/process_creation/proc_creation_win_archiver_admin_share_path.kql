@@ -1,0 +1,27 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: Archive Creation With Administrative Share Path
+// Sigma ID: 7d3692e2-5e4e-4b60-be41-c74f3a4dae4e
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: collection, T1039, T1560.001
+// Description: Detects the usage of 7-Zip or WinRAR to add files to an archive where the source files or the
+//   archive are addressed via an administrative share of a host. This was described in the leaked
+//   Conti playbooks for the collection of data from remote systems.
+// False positives:
+//   - Backup scripts of administrators
+// References:
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/malware/conti/conti_leak/cisco_evm.log
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/malware/conti/conti_leak/windows-security.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/process_creation/proc_creation_win_archiver_admin_share_path.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where ((FolderPath endswith "\\7z.exe" or FolderPath endswith "\\7za.exe" or FolderPath endswith "\\7zr.exe" or FolderPath endswith "\\rar.exe" or FolderPath endswith "\\winrar.exe") or (ProcessVersionInfoOriginalFileName in~ ("7z.exe", "7za.exe", "7zr.exe")) or ProcessVersionInfoFileDescription contains "7-Zip") and (ProcessCommandLine contains " a " and ProcessCommandLine matches regex "(?i)\\\\\\\\[^\\\\\\s]+\\\\(?:[a-z]|admin)\\$\\\\")

@@ -1,0 +1,28 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: Process Started Via Special Administration Console
+// Sigma ID: be250bcf-1f11-42e5-a798-284811a55b75
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: execution, lateral-movement, T1021.008, T1059.003
+// Description: Detects processes started by sacsess.exe, the session process of the Special Administration
+//   Console (SAC) of the Emergency Management Services. A command prompt channel of the SAC is
+//   reachable via the serial console, e.g. the serial console of cloud virtual machines, and gives
+//   SYSTEM level access outside of the usual remote access paths.
+// False positives:
+//   - Legitimate emergency administration via the serial console
+// References:
+//   - https://cloud.google.com/blog/topics/threat-intelligence/sim-swapping-abuse-azure-serial
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1505/snapattack/snapattack.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/process_creation/proc_creation_win_sacsess_child_process.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where InitiatingProcessFolderPath endswith "\\sacsess.exe"

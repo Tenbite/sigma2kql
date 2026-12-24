@@ -1,0 +1,28 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: Shell History File Cleared Or Redirected To Null
+// Sigma ID: b9c8940e-be60-4fee-8a82-a583fa9b7286
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-19 | Modified: -
+// ATT&CK: stealth, T1070.003
+// Description: Detects attempts to empty a shell history file or to replace it with a link to /dev/null, e.g.
+//   'cat /dev/null > ~/.bash_history', 'echo "" > ~/.bash_history', 'truncate -s0 ~/.bash_history'
+//   or 'ln -sf /dev/null ~/.bash_history'. Attackers do this to remove evidence of executed
+//   commands.
+// False positives:
+//   - Users intentionally clearing their own history
+// References:
+//   - https://github.com/redcanaryco/atomic-red-team/blob/a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6/atomics/T1070.003/T1070.003.md
+//   - https://github.com/redcanaryco/atomic-red-team/blob/a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6/atomics/T1690/T1690.md
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/linux/process_creation/proc_creation_lnx_history_file_cleared.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (((FolderPath endswith "/ln" and ProcessCommandLine contains "/dev/null") or FolderPath endswith "/truncate") and (ProcessCommandLine contains ".history" or ProcessCommandLine contains "_history" or ProcessCommandLine contains "zhistory")) or ((FolderPath endswith "/bash" or FolderPath endswith "/dash" or FolderPath endswith "/sh" or FolderPath endswith "/zsh" or FolderPath endswith "/ksh" or FolderPath endswith "/fish") and ProcessCommandLine matches regex "(?:^|[^>])>\\s*\\S*(?:_history|\\.history|zhistory|\\$HISTFILE)")

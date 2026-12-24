@@ -1,0 +1,27 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: PUA - RemCom Execution
+// Sigma ID: f11e31d0-236e-4a79-bd2a-d1b8f2b0b9bc
+// Status: experimental | Level: high
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: execution, lateral-movement, T1021.002, T1569.002
+// Description: Detects the execution of RemCom, an open source replacement of PsExec that is used for remote
+//   command execution and lateral movement.
+// False positives:
+//   - Legitimate administrative use of RemCom
+// References:
+//   - https://github.com/kavika13/RemCom
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1569.002/remcom/remcom_windows-sysmon.log
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1570/remcom/remcom_windows-sysmon.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/process_creation/proc_creation_win_pua_remcom.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "\\RemCom.exe" or FolderPath endswith "\\RemComSvc.exe") or (ProcessVersionInfoOriginalFileName in~ ("RemCom.exe", "RemComSvc.exe"))

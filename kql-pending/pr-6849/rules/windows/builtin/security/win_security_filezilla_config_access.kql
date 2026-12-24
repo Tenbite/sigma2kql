@@ -1,0 +1,25 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: FileZilla Configuration Accessed By Other Process
+// Sigma ID: 871d3a90-cd1c-4183-b5f1-4f55153cf655
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: credential-access, T1552.001
+// Description: Detects audited access to the configuration files of FileZilla, which contain saved servers and
+//   credentials, by a process other than FileZilla.
+// False positives:
+//   - Backup software
+// References:
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1552.001/file_xml_config/filezilla_obj.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/builtin/security/win_security_filezilla_config_access.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceRegistryEvents
+| where (RegistryKey endswith "\\FileZilla\\recentservers.xml" or RegistryKey endswith "\\FileZilla\\sitemanager.xml" or RegistryKey endswith "\\FileZilla\\filezilla.xml") and (not(((InitiatingProcessFolderPath endswith "\\filezilla.exe" or InitiatingProcessFolderPath endswith "\\fzsftp.exe") or (InitiatingProcessFolderPath in~ ("C:\\Windows\\explorer.exe", "C:\\Windows\\System32\\SearchIndexer.exe", "C:\\Windows\\System32\\SearchProtocolHost.exe")) or ((InitiatingProcessFolderPath startswith "C:\\Program Files\\Windows Defender\\" or InitiatingProcessFolderPath startswith "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\") and InitiatingProcessFolderPath endswith "\\MsMpEng.exe"))))

@@ -1,0 +1,26 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: System Binary Written By Shell Process
+// Sigma ID: b4588390-a1b9-4ba9-81e9-60d99cf7983b
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: persistence, stealth, T1036.005, T1554
+// Description: Detects that a shell process creates or overwrites a file in a system binary directory. Binaries
+//   are usually installed by package managers. A shell that writes to these directories indicates a
+//   backdoored or replaced system binary.
+// False positives:
+//   - Installation scripts that create wrapper scripts with output redirection
+// References:
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1036/linux_possible_system_binary_backdoor/snapattack_linux.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/linux/file_event/file_event_lnx_system_binary_written_by_shell.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceFileEvents
+| where (InitiatingProcessFolderPath endswith "/bash" or InitiatingProcessFolderPath endswith "/sh" or InitiatingProcessFolderPath endswith "/dash" or InitiatingProcessFolderPath endswith "/zsh" or InitiatingProcessFolderPath endswith "/ksh") and (FolderPath startswith "/usr/bin/" or FolderPath startswith "/bin/" or FolderPath startswith "/usr/sbin/" or FolderPath startswith "/sbin/")

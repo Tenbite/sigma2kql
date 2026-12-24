@@ -3,7 +3,265 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-12-23 13:58 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-12-24 14:05 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+
+## [#6851](https://github.com/SigmaHQ/sigma/pull/6851) fix: wrong cve references in seven rules
+
+| Rule | Change | Level |
+|---|---|---|
+| [CVE-2023-38831 Exploitation Attempt - Suspicious Double Extension File](pr-6851/rules-emerging-threats/2023/Exploits/CVE-2023-38831/file_event_win_exploit_cve_2023_38831_winrar_susp_double_ext.kql) | new rule | high |
+| [CVE-2023-38831 Exploitation Attempt - Suspicious WinRAR Child Process](pr-6851/rules-emerging-threats/2023/Exploits/CVE-2023-38831/proc_creation_win_exploit_cve_2023_38831_winrar_child_proc.kql) | update to existing rule | high |
+
+## [#6850](https://github.com/SigmaHQ/sigma/pull/6850) fix: map ParentImage in Windows process creation regression tests
+
+| Rule | Change | Level |
+|---|---|---|
+| [Suspicious Processes Spawned by WinRM](pr-6850/rules/windows/process_creation/proc_creation_win_winrm_susp_child_process.kql) | update to existing rule | high |
+
+## [#6849](https://github.com/SigmaHQ/sigma/pull/6849) Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+
+| Rule | Change | Level |
+|---|---|---|
+| [Remcos Control Panel Or Agent Execution](pr-6849/rules-emerging-threats/2017/Malware/Remcos/proc_creation_win_malware_remcos_control_panel.kql) | new rule | high |
+| [Turla Mosquito Backdoor OneDriveUpdate Registry Key](pr-6849/rules-emerging-threats/2018/TA/Turla/registry_set_apt_turla_mosquito_onedriveupdate_key.kql) | new rule | high |
+| [Potential PwnKit Exploitation - Pkexec Started Without Arguments](pr-6849/rules-emerging-threats/2021/Exploits/CVE-2021-4034/proc_creation_lnx_exploit_cve_2021_4034_pkexec_empty_cmdline.kql) | new rule | high |
+| [Potential GoldFinder Log File Creation](pr-6849/rules-emerging-threats/2021/Malware/GoldFinder/file_event_win_malware_goldfinder_log_file.kql) | new rule | medium |
+| [Potential Nimbuspwn Exploitation Via Directory Traversal](pr-6849/rules-emerging-threats/2022/Exploits/CVE-2022-29799/proc_creation_lnx_exploit_cve_2022_29799_nimbuspwn.kql) | new rule | high |
+| [BPFDoor Runtime File Creation](pr-6849/rules-emerging-threats/2022/Malware/BPFDoor/file_event_lnx_malware_bpfdoor_files.kql) | new rule | critical |
+| [Medusa Rootkit File Creation](pr-6849/rules-emerging-threats/2022/Malware/Medusa-Rootkit/file_event_lnx_malware_medusa_rootkit_files.kql) | new rule | critical |
+| [SNAKE Malware Queue File Creation](pr-6849/rules-emerging-threats/2023/Malware/SNAKE/file_event_win_malware_snake_queue_file.kql) | new rule | high |
+| [Potential Encrypted Registry Blob Related To SNAKE Malware](pr-6849/rules-emerging-threats/2023/Malware/SNAKE/registry_set_malware_snake_encrypted_key.kql) | update to existing rule | medium |
+| [Potential Sapphire Stealer Staging Directory](pr-6849/rules-emerging-threats/2023/Malware/SapphireStealer/file_event_win_malware_sapphire_stealer_staging.kql) | new rule | medium |
+| [Potential Exploitation of CVE-2024-8260 - OPA Bundle Loaded From UNC Path](pr-6849/rules-emerging-threats/2024/Exploits/CVE-2024-8260/proc_creation_win_exploit_cve_2024_8260_opa_unc_path.kql) | new rule | medium |
+| [Potential SnappyBee Malware Registry Key](pr-6849/rules-emerging-threats/2024/Malware/SnappyBee/registry_set_malware_snappybee_test_key.kql) | new rule | medium |
+| [Potential ValleyRAT Configuration In Registry](pr-6849/rules-emerging-threats/2024/Malware/ValleyRAT/registry_set_malware_valleyrat_c2_config.kql) | new rule | high |
+| [Shai-Hulud NPM Worm Workflow And Exfiltration Files](pr-6849/rules-emerging-threats/2025/Malware/Shai-Hulud/file_event_win_mal_shai_hulud_workflow.kql) | new rule | high |
+| [Telnetd Authentication Bypass Exploitation Attempt - CVE-2026-24061](pr-6849/rules-emerging-threats/2026/Exploits/CVE-2026-24061/proc_creation_lnx_exploit_cve_2026_24061_telnetd_auth_bypass.kql) | new rule | critical |
+| [ShieldCrash Exploit Artifact Directory](pr-6849/rules-emerging-threats/2026/Exploits/ShieldCrash/file_event_win_exploit_shieldcrash_artifact.kql) | new rule | high |
+| [Python Path Configuration File Creation - Windows](pr-6849/rules-threat-hunting/windows/file/file_event/file_event_win_python_path_configuration_files.kql) | update to existing rule | medium |
+| [File or Folder Permissions Modifications](pr-6849/rules-threat-hunting/windows/process_creation/proc_creation_win_susp_file_permission_modifications.kql) | update to existing rule | medium |
+| [EFI Bootloader File Deleted](pr-6849/rules/linux/file_delete/file_delete_lnx_efi_bootloader.kql) | new rule | high |
+| [MOTD Script Created](pr-6849/rules/linux/file_event/file_event_lnx_motd_script_created.kql) | new rule | medium |
+| [Shared Object With Python Standard Library Package Name Created](pr-6849/rules/linux/file_event/file_event_lnx_python_stdlib_shadow_shared_object.kql) | new rule | high |
+| [SSH Authorized Keys File Written](pr-6849/rules/linux/file_event/file_event_lnx_ssh_authorized_keys_modified.kql) | new rule | medium |
+| [Alternate System Configuration File Staged In Temporary Directory](pr-6849/rules/linux/file_event/file_event_lnx_staged_system_config_in_tmp.kql) | new rule | high |
+| [System Binary Written By Shell Process](pr-6849/rules/linux/file_event/file_event_lnx_system_binary_written_by_shell.kql) | new rule | medium |
+| [Systemd Generator Created](pr-6849/rules/linux/file_event/file_event_lnx_systemd_generator_created.kql) | new rule | medium |
+| [Udev Rule Created](pr-6849/rules/linux/file_event/file_event_lnx_udev_rule_created.kql) | new rule | medium |
+| [XDG Autostart Entry Created](pr-6849/rules/linux/file_event/file_event_lnx_xdg_autostart_created.kql) | new rule | medium |
+| [Outbound Network Connection By Netcat](pr-6849/rules/linux/network_connection/net_connection_lnx_netcat_outbound.kql) | new rule | medium |
+| [Network Connection By Ngrok Binary - Linux](pr-6849/rules/linux/network_connection/net_connection_lnx_ngrok_binary.kql) | new rule | medium |
+| [AppArmor Profile Switch Via Aa-exec](pr-6849/rules/linux/process_creation/proc_creation_lnx_aa_exec_profile_switch.kql) | new rule | medium |
+| [Auditd Disabled Via Auditctl](pr-6849/rules/linux/process_creation/proc_creation_lnx_auditctl_disable_auditing.kql) | new rule | high |
+| [Shell Redirection To Network Pseudo Device](pr-6849/rules/linux/process_creation/proc_creation_lnx_bash_dev_tcp_reverse_shell.kql) | new rule | medium |
+| [DNS Query With Base64 Encoded Subdomain Via CLI Tool](pr-6849/rules/linux/process_creation/proc_creation_lnx_dns_exfil_base64_subdomain.kql) | new rule | medium |
+| [Docker Image Built From Dockerfile In Temporary Directory](pr-6849/rules/linux/process_creation/proc_creation_lnx_docker_build_tmp_dockerfile.kql) | new rule | medium |
+| [Privileged Container Started With Host Namespace](pr-6849/rules/linux/process_creation/proc_creation_lnx_docker_run_privileged_host_namespace.kql) | new rule | medium |
+| [Shared Object Built With Custom Init Function](pr-6849/rules/linux/process_creation/proc_creation_lnx_gcc_shared_object_init.kql) | new rule | medium |
+| [Shell Execution GCC  - Linux](pr-6849/rules/linux/process_creation/proc_creation_lnx_gcc_shell_execution.kql) | update to existing rule | high |
+| [Google Drive CLI Client Execution](pr-6849/rules/linux/process_creation/proc_creation_lnx_gdrive_cli.kql) | new rule | medium |
+| [Shell Spawned By Ghostscript](pr-6849/rules/linux/process_creation/proc_creation_lnx_ghostscript_shell_child.kql) | new rule | high |
+| [Shell History Disabled Via Environment Variables Or Shell Options](pr-6849/rules/linux/process_creation/proc_creation_lnx_history_disabled_via_env.kql) | new rule | medium |
+| [Shell History File Cleared Or Redirected To Null](pr-6849/rules/linux/process_creation/proc_creation_lnx_history_file_cleared.kql) | new rule | medium |
+| [Log Or Mail Spool File Emptied Via Command Line](pr-6849/rules/linux/process_creation/proc_creation_lnx_log_overwrite_via_redirection.kql) | new rule | medium |
+| [Audit Or Syslog Configuration Modified Via Redirection](pr-6849/rules/linux/process_creation/proc_creation_lnx_logging_config_append.kql) | new rule | medium |
+| [Potential Exploit Cleanup Via N_gsm Kernel Module Removal](pr-6849/rules/linux/process_creation/proc_creation_lnx_n_gsm_module_exploit_cleanup.kql) | new rule | medium |
+| [PAM Authentication Bypass Rule Added Via Command Line](pr-6849/rules/linux/process_creation/proc_creation_lnx_pam_auth_bypass_rule.kql) | new rule | high |
+| [PAM Configuration Modified Via Command Line](pr-6849/rules/linux/process_creation/proc_creation_lnx_pam_config_modification.kql) | new rule | medium |
+| [Ping Sweep Via Shell Loop](pr-6849/rules/linux/process_creation/proc_creation_lnx_ping_sweep.kql) | new rule | medium |
+| [Interactive Shell Started By Postgres User](pr-6849/rules/linux/process_creation/proc_creation_lnx_postgres_interactive_shell.kql) | new rule | medium |
+| [Shell Command Logging Via PROMPT_COMMAND](pr-6849/rules/linux/process_creation/proc_creation_lnx_prompt_command_history_logging.kql) | new rule | medium |
+| [PUA - Ngrok Execution - Linux](pr-6849/rules/linux/process_creation/proc_creation_lnx_pua_ngrok.kql) | new rule | medium |
+| [Shell Spawned By Redis Server](pr-6849/rules/linux/process_creation/proc_creation_lnx_redis_shell_child.kql) | new rule | high |
+| [Root Shell Spawned By Binary In User Writable Directory](pr-6849/rules/linux/process_creation/proc_creation_lnx_root_shell_from_user_writable_parent.kql) | new rule | medium |
+| [Shell Startup File Modified Via Redirection](pr-6849/rules/linux/process_creation/proc_creation_lnx_shell_profile_append.kql) | new rule | medium |
+| [SSH Authorized Keys File Written Via Shell Redirection](pr-6849/rules/linux/process_creation/proc_creation_lnx_ssh_authorized_keys_write.kql) | new rule | medium |
+| [Non-Interactive SSH Session With Disabled Host Key Check And Script Download](pr-6849/rules/linux/process_creation/proc_creation_lnx_ssh_batch_remote_script.kql) | new rule | medium |
+| [Sudo Credential Caching Weakened Via tty_tickets](pr-6849/rules/linux/process_creation/proc_creation_lnx_sudoers_tty_tickets_disabled.kql) | new rule | high |
+| [Potential Shell Escape Via GTFOBins Binaries - Linux](pr-6849/rules/linux/process_creation/proc_creation_lnx_susp_gtfobins_shell_escape.kql) | new rule | medium |
+| [User ID Changed To Zero Via Usermod](pr-6849/rules/linux/process_creation/proc_creation_lnx_usermod_uid_zero.kql) | new rule | high |
+| [WireGuard Configuration Dump Via CLI](pr-6849/rules/linux/process_creation/proc_creation_lnx_wireguard_showconf.kql) | new rule | medium |
+| [BitLocker COM Class Registered In User Classes](pr-6849/rules/windows/builtin/security/win_security_bitlocker_com_hijack_clsid.kql) | new rule | high |
+| [Browser Cache Accessed By Script Interpreter](pr-6849/rules/windows/builtin/security/win_security_browser_cache_access_non_browser.kql) | new rule | medium |
+| [Cloud Credential File Accessed By Process In Suspicious Location](pr-6849/rules/windows/builtin/security/win_security_cloud_credential_files_susp_process.kql) | new rule | high |
+| [FileZilla Configuration Accessed By Other Process](pr-6849/rules/windows/builtin/security/win_security_filezilla_config_access.kql) | new rule | medium |
+| [Internet Explorer IntelliForms Storage Accessed By Other Process](pr-6849/rules/windows/builtin/security/win_security_intelliforms_storage_access.kql) | new rule | medium |
+| [Windows Recall Data Accessed By Uncommon Process](pr-6849/rules/windows/builtin/security/win_security_recall_directory_access.kql) | new rule | high |
+| [Browser List Or Extension Data Accessed By Process In Suspicious Location](pr-6849/rules/windows/builtin/security/win_security_recon_registry_browser_extension_susp_process.kql) | new rule | medium |
+| [SAM Hive Object Access Audited](pr-6849/rules/windows/builtin/security/win_security_sam_hive_object_access.kql) | new rule | medium |
+| [WinSCP Session Configuration Accessed By Other Process](pr-6849/rules/windows/builtin/security/win_security_winscp_config_access.kql) | new rule | medium |
+| [EFI Boot File Deleted By Uncommon Process](pr-6849/rules/windows/file/file_delete/file_delete_win_efi_boot_file.kql) | new rule | high |
+| [Jump List Files Deleted By Command Line Tool](pr-6849/rules/windows/file/file_delete/file_delete_win_jumplist_shell.kql) | new rule | medium |
+| [MSI Rollback Script Deleted By Non-Msiexec Process](pr-6849/rules/windows/file/file_delete/file_delete_win_msi_rollback_script_non_msiexec.kql) | new rule | high |
+| [RDP Client Artifacts Deleted By Uncommon Process](pr-6849/rules/windows/file/file_delete/file_delete_win_rdp_client_artifacts.kql) | new rule | medium |
+| [Browser Credential Store Copied To Temp Folder](pr-6849/rules/windows/file/file_event/file_event_win_browser_credential_files_in_temp.kql) | new rule | medium |
+| [Creation Of Non-Existent System DLL](pr-6849/rules/windows/file/file_event/file_event_win_create_non_existent_dlls.kql) | update to existing rule | medium |
+| [File Written To EFI System Partition By Uncommon Process](pr-6849/rules/windows/file/file_event/file_event_win_efi_boot_file_modification.kql) | new rule | high |
+| [GitHub Workflow File Created By Script Runtime](pr-6849/rules/windows/file/file_event/file_event_win_github_workflow_created_by_script_runtime.kql) | new rule | medium |
+| [HackTool - Gogo Scanner Lock File Creation](pr-6849/rules/windows/file/file_event/file_event_win_hktl_gogo_scanner_lock_file.kql) | new rule | medium |
+| [Key File Created In Root Of Drive](pr-6849/rules/windows/file/file_event/file_event_win_key_file_in_root_directory.kql) | new rule | medium |
+| [Shortcut File Created In Root Of Non-System Drive](pr-6849/rules/windows/file/file_event/file_event_win_lnk_in_drive_root.kql) | new rule | medium |
+| [Shortcut File Created In Temp Directory By Script Interpreter](pr-6849/rules/windows/file/file_event/file_event_win_lnk_in_temp_by_script.kql) | new rule | medium |
+| [File Created In Mock Trusted Windows Directory](pr-6849/rules/windows/file/file_event/file_event_win_mock_trusted_directory.kql) | new rule | high |
+| [Potential NjRAT Admin Check File Creation](pr-6849/rules/windows/file/file_event/file_event_win_njrat_admin_check_win_dat.kql) | new rule | medium |
+| [NTDS Snapshot Mount Point Created By Ntdsutil](pr-6849/rules/windows/file/file_event/file_event_win_ntdsutil_snapshot_mount.kql) | new rule | medium |
+| [Shortcut File Created By Office Application](pr-6849/rules/windows/file/file_event/file_event_win_office_lnk_creation.kql) | new rule | high |
+| [Outlook Data File Created Outside Of Outlook Directories](pr-6849/rules/windows/file/file_event/file_event_win_outlook_data_file_uncommon_location.kql) | new rule | medium |
+| [PUA - DefenderController Tool File Activity](pr-6849/rules/windows/file/file_event/file_event_win_pua_defender_controller.kql) | new rule | high |
+| [PUA - NirSoft Tool Archive Created](pr-6849/rules/windows/file/file_event/file_event_win_pua_nirsoft_tool_archives.kql) | new rule | medium |
+| [Python Site Customization Hook Created](pr-6849/rules/windows/file/file_event/file_event_win_python_site_hooks.kql) | new rule | medium |
+| [File With Known Ransomware Extension Created](pr-6849/rules/windows/file/file_event/file_event_win_ransomware_file_extensions.kql) | new rule | medium |
+| [Potential Ransom Note File Creation](pr-6849/rules/windows/file/file_event/file_event_win_ransomware_note_filenames.kql) | new rule | medium |
+| [SCCM Adsource DLL Created In Configuration Manager Binary Directory](pr-6849/rules/windows/file/file_event/file_event_win_sccm_adsource_dll_planted.kql) | new rule | high |
+| [Screenshot File Created In Temp Folder By Script Interpreter](pr-6849/rules/windows/file/file_event/file_event_win_screenshot_in_temp.kql) | new rule | medium |
+| [TeamCity Plugin Archive Created](pr-6849/rules/windows/file/file_event/file_event_win_teamcity_plugin_zip.kql) | new rule | medium |
+| [Error Report Created In WER Report Queue By Uncommon Process](pr-6849/rules/windows/file/file_event/file_event_win_wer_report_queue_manual_creation.kql) | new rule | medium |
+| [Executable File Created By Wermgr.EXE](pr-6849/rules/windows/file/file_event/file_event_win_wermgr_executable_drop.kql) | new rule | high |
+| [MSYS2 Runtime DLL Loaded From Uncommon Location](pr-6849/rules/windows/image_load/image_load_dll_msys2_uncommon_location.kql) | new rule | medium |
+| [Mozilla NSS Library Loaded By LOLBin Or Script Host](pr-6849/rules/windows/image_load/image_load_mozilla_nss_by_lolbin.kql) | new rule | high |
+| [NetSupport Manager DLL Loaded From Uncommon Location](pr-6849/rules/windows/image_load/image_load_remote_access_tools_netsupport_uncommon_location.kql) | new rule | high |
+| [Archive Creation With Administrative Share Path](pr-6849/rules/windows/process_creation/proc_creation_win_archiver_admin_share_path.kql) | new rule | medium |
+| [RDP Client Artifacts Unhidden Via Attrib.EXE](pr-6849/rules/windows/process_creation/proc_creation_win_attrib_rdp_artifacts_unhide.kql) | new rule | medium |
+| [Audit Policy Tampering Via Auditpol](pr-6849/rules/windows/process_creation/proc_creation_win_auditpol_susp_execution.kql) | update to existing rule | high |
+| [Entra ID User Or Credential Management Via Azure CLI](pr-6849/rules/windows/process_creation/proc_creation_win_az_cli_ad_user_management.kql) | new rule | medium |
+| [Chromium Browser Started With Off-Screen Or Tiny Window](pr-6849/rules/windows/process_creation/proc_creation_win_browser_chromium_offscreen_window.kql) | new rule | medium |
+| [Chromium Browser Session Restored With Suppressed Crash Bubble](pr-6849/rules/windows/process_creation/proc_creation_win_browser_chromium_restore_session_hide_bubble.kql) | new rule | medium |
+| [Chromium Browser Started With Security Reducing Flags By Shell](pr-6849/rules/windows/process_creation/proc_creation_win_browser_chromium_susp_flags_shell_parent.kql) | new rule | medium |
+| [File Access Removed Or Reduced Via Cacls](pr-6849/rules/windows/process_creation/proc_creation_win_cacls_deny_or_readonly.kql) | new rule | medium |
+| [Cisco Secure Endpoint Tampering Via Sfc.EXE](pr-6849/rules/windows/process_creation/proc_creation_win_cisco_amp_sfc_tampering.kql) | new rule | high |
+| [File Type Open Command Changed Via Ftype](pr-6849/rules/windows/process_creation/proc_creation_win_cmd_ftype_change.kql) | new rule | medium |
+| [Control Panel Item Loaded From User Writable Directory](pr-6849/rules/windows/process_creation/proc_creation_win_control_cpl_user_writable.kql) | new rule | high |
+| [Debugger Executed From Uncommon Location](pr-6849/rules/windows/process_creation/proc_creation_win_debugger_uncommon_location.kql) | new rule | medium |
+| [Dev Tunnels CLI Execution](pr-6849/rules/windows/process_creation/proc_creation_win_devtunnel_execution.kql) | new rule | medium |
+| [Dllhost.EXE Execution Anomaly](pr-6849/rules/windows/process_creation/proc_creation_win_dllhost_no_cli_execution.kql) | update to existing rule | high |
+| [Webcam Or Audio Device Access Via FFmpeg](pr-6849/rules/windows/process_creation/proc_creation_win_ffmpeg_dshow_capture.kql) | new rule | medium |
+| [Potentially Suspicious NTFS Symlink Behavior Modification](pr-6849/rules/windows/process_creation/proc_creation_win_fsutil_symlinkevaluation.kql) | update to existing rule | medium |
+| [Assembly Installed To Global Assembly Cache Via Gacutil](pr-6849/rules/windows/process_creation/proc_creation_win_gacutil_install.kql) | new rule | medium |
+| [Get-Variable.EXE Execution From WindowsApps Folder](pr-6849/rules/windows/process_creation/proc_creation_win_get_variable_windowsapps_hijack.kql) | new rule | high |
+| [HackTool - Fgdump Or Cachedump Execution](pr-6849/rules/windows/process_creation/proc_creation_win_hktl_fgdump_cachedump.kql) | new rule | high |
+| [HackTool - Kerbrute Execution](pr-6849/rules/windows/process_creation/proc_creation_win_hktl_kerbrute.kql) | new rule | high |
+| [HackTool - Netspy Network Scanner Execution](pr-6849/rules/windows/process_creation/proc_creation_win_hktl_netspy.kql) | new rule | high |
+| [HackTool - PVEFindADUser Execution](pr-6849/rules/windows/process_creation/proc_creation_win_hktl_pvefindaduser.kql) | new rule | high |
+| [HackTool - SharpChrome Execution](pr-6849/rules/windows/process_creation/proc_creation_win_hktl_sharpchrome.kql) | new rule | high |
+| [HackTool - SharpDecryptPwd Execution](pr-6849/rules/windows/process_creation/proc_creation_win_hktl_sharpdecryptpwd.kql) | new rule | high |
+| [HackTool - Symboliclink-Testing-Tools Execution](pr-6849/rules/windows/process_creation/proc_creation_win_hktl_symboliclink_testing_tools.kql) | new rule | high |
+| [Internet Explorer Started With Disabled Add-Ons](pr-6849/rules/windows/process_creation/proc_creation_win_iexplore_extoff.kql) | new rule | medium |
+| [Disable Windows IIS HTTP Logging](pr-6849/rules/windows/process_creation/proc_creation_win_iis_appcmd_http_logging.kql) | update to existing rule | high |
+| [Potentially Suspicious InstallUtil.EXE Execution](pr-6849/rules/windows/process_creation/proc_creation_win_installutil_susp_execution.kql) | new rule | medium |
+| [Sensitive File Compression Via Makecab.EXE](pr-6849/rules/windows/process_creation/proc_creation_win_makecab_sensitive_file_compression.kql) | new rule | medium |
+| [BitLocker Protection Tampering Via Manage-Bde](pr-6849/rules/windows/process_creation/proc_creation_win_manage_bde_protection_tamper.kql) | new rule | medium |
+| [BitLocker Key Protectors Deleted Via Manage-Bde](pr-6849/rules/windows/process_creation/proc_creation_win_manage_bde_protectors_delete.kql) | new rule | high |
+| [Executable Started From Metasploit Style Temp Directory](pr-6849/rules/windows/process_creation/proc_creation_win_metasploit_rad_tmp_exe.kql) | new rule | high |
+| [MMC Loading Console File From Suspicious Location](pr-6849/rules/windows/process_creation/proc_creation_win_mmc_msc_file_susp_location.kql) | new rule | medium |
+| [Windows Backup Deletion Attempt Via Wbadmin.MSC](pr-6849/rules/windows/process_creation/proc_creation_win_mmc_wbadmin_msc_backup_deletion.kql) | new rule | medium |
+| [Mock Trusted Windows Directory In Command Line](pr-6849/rules/windows/process_creation/proc_creation_win_mock_trusted_directory_cli.kql) | new rule | high |
+| [EFI System Partition Mounted Via Mountvol](pr-6849/rules/windows/process_creation/proc_creation_win_mountvol_efi_partition.kql) | new rule | high |
+| [Windows Defender Exclusions Enumerated Via MpCmdRun.EXE](pr-6849/rules/windows/process_creation/proc_creation_win_mpcmdrun_exclusion_enumeration.kql) | new rule | high |
+| [MSBuild Project File With Uncommon Extension In Staging Directory](pr-6849/rules/windows/process_creation/proc_creation_win_msbuild_project_uncommon_extension.kql) | new rule | high |
+| [Msdtc.EXE Execution With Uncommon Parameter](pr-6849/rules/windows/process_creation/proc_creation_win_msdtc_susp_parameter.kql) | new rule | high |
+| [Rundll32 Started Hidden Via MSI Temporary File](pr-6849/rules/windows/process_creation/proc_creation_win_msi_tmp_hidewindow_rundll32.kql) | new rule | high |
+| [Potential Process Injection Via Msra.EXE](pr-6849/rules/windows/process_creation/proc_creation_win_msra_process_injection.kql) | update to existing rule | high |
+| [Execution Delay Via Ping To Address Zero](pr-6849/rules/windows/process_creation/proc_creation_win_ping_delay_zero_address.kql) | new rule | medium |
+| [Suspicious Powercfg Execution To Change Lock Screen Timeout](pr-6849/rules/windows/process_creation/proc_creation_win_powercfg_execution.kql) | update to existing rule | medium |
+| [PUA - AzCopy Execution](pr-6849/rules/windows/process_creation/proc_creation_win_pua_azcopy.kql) | new rule | medium |
+| [PUA - DiskCryptor Execution](pr-6849/rules/windows/process_creation/proc_creation_win_pua_diskcryptor.kql) | new rule | medium |
+| [PUA - Gdrive CLI Execution](pr-6849/rules/windows/process_creation/proc_creation_win_pua_gdrive_cli.kql) | new rule | medium |
+| [PUA - IObit Unlocker Execution](pr-6849/rules/windows/process_creation/proc_creation_win_pua_iobit_unlocker.kql) | new rule | medium |
+| [PUA - Non-Interactive File Transfer Via PSCP.EXE](pr-6849/rules/windows/process_creation/proc_creation_win_pua_pscp_file_transfer.kql) | new rule | medium |
+| [PUA - RemCom Execution](pr-6849/rules/windows/process_creation/proc_creation_win_pua_remcom.kql) | new rule | high |
+| [PUA - RustScan Port Scanner Execution](pr-6849/rules/windows/process_creation/proc_creation_win_pua_rustscan.kql) | new rule | medium |
+| [PUA - SQLULDR2 Oracle Data Export Tool Execution](pr-6849/rules/windows/process_creation/proc_creation_win_pua_sqluldr_export.kql) | new rule | medium |
+| [PuTTY Suite Tool Executed From Suspicious Location](pr-6849/rules/windows/process_creation/proc_creation_win_putty_suite_susp_location.kql) | new rule | medium |
+| [AppCertDlls Value Added Via Reg.EXE](pr-6849/rules/windows/process_creation/proc_creation_win_reg_appcertdlls.kql) | new rule | high |
+| [COM Class InprocServer32 Registered In User Hive Via Reg.EXE](pr-6849/rules/windows/process_creation/proc_creation_win_reg_com_inprocserver_hkcu.kql) | new rule | medium |
+| [AlwaysInstallElevated Policy Query Via Reg.EXE](pr-6849/rules/windows/process_creation/proc_creation_win_reg_query_alwaysinstallelevated.kql) | new rule | medium |
+| [LSA Protection Settings Queried Via Reg.EXE](pr-6849/rules/windows/process_creation/proc_creation_win_reg_query_lsa_protection.kql) | new rule | medium |
+| [Remote Access Tool - Splashtop Execution](pr-6849/rules/windows/process_creation/proc_creation_win_remote_access_tools_splashtop.kql) | new rule | medium |
+| [Remote Access Tool - TeamViewer Executed From Temp Folder](pr-6849/rules/windows/process_creation/proc_creation_win_remote_access_tools_teamviewer_temp.kql) | new rule | medium |
+| [Renamed ApacheBench Execution](pr-6849/rules/windows/process_creation/proc_creation_win_renamed_apache_benchmark.kql) | new rule | high |
+| [Renamed Cabinet Utility Execution](pr-6849/rules/windows/process_creation/proc_creation_win_renamed_makecab.kql) | new rule | medium |
+| [Renamed Python Interpreter Execution](pr-6849/rules/windows/process_creation/proc_creation_win_renamed_python.kql) | new rule | medium |
+| [Child Process Of Rundll32 Opening A Theme File](pr-6849/rules/windows/process_creation/proc_creation_win_rundll32_themecpl_child_process.kql) | new rule | high |
+| [User Settings Reloaded Via Rundll32](pr-6849/rules/windows/process_creation/proc_creation_win_rundll32_update_per_user_system_parameters.kql) | new rule | medium |
+| [Process Started Via Special Administration Console](pr-6849/rules/windows/process_creation/proc_creation_win_sacsess_child_process.kql) | new rule | medium |
+| [Service Started Or Created On Remote Host Via Sc.EXE](pr-6849/rules/windows/process_creation/proc_creation_win_sc_remote_service_control.kql) | new rule | medium |
+| [Potentially Suspicious Child Process Of SCCM Smsexec.EXE](pr-6849/rules/windows/process_creation/proc_creation_win_sccm_smsexec_susp_child.kql) | new rule | medium |
+| [SearchIndexer.EXE Started By Uncommon Parent](pr-6849/rules/windows/process_creation/proc_creation_win_searchindexer_uncommon_parent.kql) | new rule | high |
+| [Suspicious SearchProtocolHost.EXE Execution Without Arguments](pr-6849/rules/windows/process_creation/proc_creation_win_searchprotocolhost_no_cli_execution.kql) | new rule | high |
+| [Service Binary With Random Name In Windows Directory](pr-6849/rules/windows/process_creation/proc_creation_win_services_random_name_windows_root.kql) | new rule | high |
+| [File Download Via Sqlcmd.EXE](pr-6849/rules/windows/process_creation/proc_creation_win_sqlcmd_file_download.kql) | new rule | medium |
+| [SubInAcl Execution](pr-6849/rules/windows/process_creation/proc_creation_win_subinacl_execution.kql) | new rule | medium |
+| [Command Line With Long Sequence Of Decimal Character Codes](pr-6849/rules/windows/process_creation/proc_creation_win_susp_decimal_char_code_sequence.kql) | new rule | medium |
+| [Process Execution From User Media Folder](pr-6849/rules/windows/process_creation/proc_creation_win_susp_exec_user_media_folder.kql) | new rule | medium |
+| [Process Started From Public User Profile](pr-6849/rules/windows/process_creation/proc_creation_win_susp_execution_from_public_folder.kql) | new rule | medium |
+| [Process Started By Executable In Users Public Folder](pr-6849/rules/windows/process_creation/proc_creation_win_susp_parent_users_public.kql) | new rule | medium |
+| [Recycle Bin Content Deleted Via Command Line](pr-6849/rules/windows/process_creation/proc_creation_win_susp_recycle_bin_content_deletion.kql) | new rule | medium |
+| [Unattended Installation File Access Via Command Line](pr-6849/rules/windows/process_creation/proc_creation_win_susp_unattend_file_access.kql) | new rule | medium |
+| [Executable With System Binary Name Started From Temp Or Public Directory](pr-6849/rules/windows/process_creation/proc_creation_win_system_binary_name_in_temp_or_public.kql) | new rule | medium |
+| [Suspicious Child Process Of Wermgr.EXE](pr-6849/rules/windows/process_creation/proc_creation_win_wermgr_susp_child_process.kql) | update to existing rule | high |
+| [AutoIt Interpreter Started By Debugger](pr-6849/rules/windows/process_creation/proc_creation_win_windbg_spawns_autoit.kql) | new rule | high |
+| [Potential Document Collection Via Xcopy Or Robocopy With Wildcards](pr-6849/rules/windows/process_creation/proc_creation_win_xcopy_document_collection.kql) | new rule | medium |
+| [Microsoft Defender ASR Rules Removed From Registry](pr-6849/rules/windows/registry/registry_delete/registry_delete_defender_asr_rules_removed.kql) | new rule | high |
+| [LSA Protection Registry Value Deleted](pr-6849/rules/windows/registry/registry_delete/registry_delete_lsa_runasppl.kql) | new rule | high |
+| [Boot Configuration Recovery Elements Modified In BCD Hive](pr-6849/rules/windows/registry/registry_event/registry_event_bcd_boot_policy_elements.kql) | new rule | medium |
+| [LogonUI Session Data Registry Key Accessed By Uncommon Process](pr-6849/rules/windows/registry/registry_event/registry_event_logonui_sessiondata_uncommon_process.kql) | new rule | medium |
+| [BitLocker Startup Policy Tampering Via Registry](pr-6849/rules/windows/registry/registry_set/registry_set_bitlocker_policy_tampering.kql) | new rule | medium |
+| [Browser Native Messaging Host Registered From Suspicious Location](pr-6849/rules/windows/registry/registry_set/registry_set_browser_native_messaging_host_susp_location.kql) | new rule | medium |
+| [Browser Extension Allowed Or Force Installed Via Registry](pr-6849/rules/windows/registry/registry_set/registry_set_chrome_extension_install_allowlist.kql) | new rule | medium |
+| [Google Chrome Automatic Update Disabled Via Registry](pr-6849/rules/windows/registry/registry_set/registry_set_chrome_update_disabled.kql) | new rule | medium |
+| [Disable Privacy Settings Experience in Registry](pr-6849/rules/windows/registry/registry_set/registry_set_disable_privacy_settings_experience.kql) | update to existing rule | medium |
+| [Driver Service ImagePath Written By Uncommon Process](pr-6849/rules/windows/registry/registry_set/registry_set_driver_service_imagepath_direct_write.kql) | new rule | medium |
+| [Legacy AT Scheduled Jobs Enabled Via Registry](pr-6849/rules/windows/registry/registry_set/registry_set_enable_at_scheduled_job.kql) | new rule | medium |
+| [Event Log Channel Security Descriptor Modified](pr-6849/rules/windows/registry/registry_set/registry_set_eventlog_channel_security_descriptor.kql) | new rule | medium |
+| [Kingsoft Antivirus Settings Tampering Via Registry](pr-6849/rules/windows/registry/registry_set/registry_set_kingsoft_av_tampering.kql) | new rule | medium |
+| [Network Profile Category Changed By Uncommon Process](pr-6849/rules/windows/registry/registry_set/registry_set_network_profile_category_change.kql) | new rule | medium |
+| [Registry Value With MD5 Like Name Below MD5 Like Software Key](pr-6849/rules/windows/registry/registry_set/registry_set_njrat_md5_key_name.kql) | new rule | high |
+| [Microsoft Word Startup Folder Changed Via Registry](pr-6849/rules/windows/registry/registry_set/registry_set_office_word_startup_path.kql) | new rule | medium |
+| [Outlook Warning Dialogs Disabled By Uncommon Process](pr-6849/rules/windows/registry/registry_set/registry_set_outlook_dialogs_disabled.kql) | new rule | high |
+| [Potential Persistence Via Mstsc ClxDllPath Registry Value](pr-6849/rules/windows/registry/registry_set/registry_set_persistence_mstsc_clxdllpath.kql) | new rule | high |
+| [RDP Virtual Channel Add-In DLL Registered Via Registry](pr-6849/rules/windows/registry/registry_set/registry_set_persistence_rdp_virtual_channel_addin.kql) | new rule | medium |
+| [Windows Prefetcher Disabled Via Registry](pr-6849/rules/windows/registry/registry_set/registry_set_prefetch_disabled.kql) | new rule | medium |
+| [New Print Processor Registered Via Registry](pr-6849/rules/windows/registry/registry_set/registry_set_print_processor_driver_path.kql) | new rule | medium |
+| [Process Creation Command Line Auditing Disabled Via Registry](pr-6849/rules/windows/registry/registry_set/registry_set_process_creation_cmdline_audit_disabled.kql) | new rule | high |
+| [RDP Client Server Authentication Disabled Via Registry](pr-6849/rules/windows/registry/registry_set/registry_set_rdp_client_authentication_level_override.kql) | new rule | medium |
+| [Recycle Bin Disabled Via Registry By Uncommon Process](pr-6849/rules/windows/registry/registry_set/registry_set_recycle_bin_nukeondelete.kql) | new rule | medium |
+| [Routing And Remote Access Router Manager DLL Changed](pr-6849/rules/windows/registry/registry_set/registry_set_remoteaccess_router_manager_dll.kql) | new rule | high |
+| [Windows Security Center Settings Modified By Uncommon Process](pr-6849/rules/windows/registry/registry_set/registry_set_security_center_settings_tamper.kql) | new rule | medium |
+| [Service Performance Library Changed To Uncommon Location](pr-6849/rules/windows/registry/registry_set/registry_set_service_performance_library_uncommon.kql) | new rule | medium |
+| [Smart Card Logon Enforced Via Registry](pr-6849/rules/windows/registry/registry_set/registry_set_smart_card_logon_enforced.kql) | new rule | medium |
+| [Remote Symbolic Link Evaluation Enabled Via Registry](pr-6849/rules/windows/registry/registry_set/registry_set_symlink_remote_evaluation_enabled.kql) | new rule | medium |
+| [Disable Windows Defender Functionalities Via Registry Keys](pr-6849/rules/windows/registry/registry_set/registry_set_windows_defender_tamper.kql) | update to existing rule | high |
+| [Windows Update Policy Tampering Via Registry](pr-6849/rules/windows/registry/registry_set/registry_set_windows_update_policy_tampering.kql) | new rule | medium |
+
+## [#6847](https://github.com/SigmaHQ/sigma/pull/6847) Update Potential Crypto Mining Activity
+
+| Rule | Change | Level |
+|---|---|---|
+| [Potential Crypto Mining Activity](pr-6847/rules/windows/process_creation/proc_creation_win_susp_crypto_mining_monero.kql) | update to existing rule | high |
+
+## [#6846](https://github.com/SigmaHQ/sigma/pull/6846) New rule: Python Running an Extensionless Hidden Script From a Home Directory
+
+| Rule | Change | Level |
+|---|---|---|
+| [Python Running an Extensionless Hidden Script From a Home Directory](pr-6846/rules/linux/process_creation/proc_creation_lnx_python_hidden_extensionless_script.kql) | new rule | medium |
+
+## [#6845](https://github.com/SigmaHQ/sigma/pull/6845) New rule: Competing Cryptominer Purge on Linux
+
+| Rule | Change | Level |
+|---|---|---|
+| [Competing Cryptominer Purge on Linux](pr-6845/rules/linux/process_creation/proc_creation_lnx_competing_cryptominer_purge.kql) | new rule | high |
+
+## [#6843](https://github.com/SigmaHQ/sigma/pull/6843) fix: HackTool - CrackMapExec Execution - match any hash instead of the NTHASH placeholder
+
+| Rule | Change | Level |
+|---|---|---|
+| [HackTool - CrackMapExec Execution](pr-6843/rules/windows/process_creation/proc_creation_win_hktl_crackmapexec_execution.kql) | update to existing rule | high |
+
+## [#6841](https://github.com/SigmaHQ/sigma/pull/6841) fix: Hidden User Creation - only match a UniqueID below 500
+
+| Rule | Change | Level |
+|---|---|---|
+| [Hidden User Creation](pr-6841/rules/macos/process_creation/proc_creation_macos_create_hidden_account.kql) | update to existing rule | medium |
 
 ## [#6836](https://github.com/SigmaHQ/sigma/pull/6836) fix: scope React2Shell Linux command-line list to sh -c children
 
@@ -325,14 +583,6 @@ Rebuilt 2026-12-23 13:58 UTC from 300 open pull requests. When a pull request is
 | Rule | Change | Level |
 |---|---|---|
 | [PowerShell Logging Policy Weakened Via Invalid Registry Value Or Redirect](pr-6707/rules/windows/registry/registry_set/registry_set_powershell_logging_policy_weakened.kql) | new rule | high |
-
-## [#6699](https://github.com/SigmaHQ/sigma/pull/6699) Fix/coverage rule gaps
-
-| Rule | Change | Level |
-|---|---|---|
-| [Audit Policy Tampering Via Auditpol](pr-6699/rules/windows/process_creation/proc_creation_win_auditpol_susp_execution.kql) | update to existing rule | high |
-| [Potentially Suspicious NTFS Symlink Behavior Modification](pr-6699/rules/windows/process_creation/proc_creation_win_fsutil_symlinkevaluation.kql) | update to existing rule | medium |
-| [Disable Windows IIS HTTP Logging](pr-6699/rules/windows/process_creation/proc_creation_win_iis_appcmd_http_logging.kql) | update to existing rule | high |
 
 ## [#6696](https://github.com/SigmaHQ/sigma/pull/6696) Fix '-Encoding' filter evasion in proc_creation_win_powershell_encode
 
@@ -1354,49 +1604,4 @@ Rebuilt 2026-12-23 13:58 UTC from 300 open pull requests. When a pull request is
 | Rule | Change | Level |
 |---|---|---|
 | [OpenAI Codex CLI Approval and Sandbox Bypass Mode](pr-6335/rules/windows/process_creation/proc_creation_win_codex_approval_sandbox_bypass.kql) | new rule | medium |
-
-## [#6329](https://github.com/SigmaHQ/sigma/pull/6329) Add dotnet-counters proxy execution detection
-
-| Rule | Change | Level |
-|---|---|---|
-| [Binary Proxy Execution Via Dotnet-Counters.EXE](pr-6329/rules/windows/process_creation/proc_creation_win_dotnet_counters_lolbin_execution.kql) | new rule | medium |
-
-## [#6326](https://github.com/SigmaHQ/sigma/pull/6326) feat(macos): detect MacSync Stealer chunked upload
-
-| Rule | Change | Level |
-|---|---|---|
-| [MacSync Stealer Chunked Upload Via Curl](pr-6326/rules-emerging-threats/2026/Malware/MacSync-Stealer/proc_creation_macos_malware_macsync_curl_upload.kql) | new rule | high |
-
-## [#6322](https://github.com/SigmaHQ/sigma/pull/6322) Add detection rule for insecure SMBv1 enablement
-
-| Rule | Change | Level |
-|---|---|---|
-| [Insecure SMBv1 Protocol Enablement](pr-6322/rules/windows/process_creation/proc_creation_win_insecure_smbv1_enablement.kql) | new rule | high |
-
-## [#6320](https://github.com/SigmaHQ/sigma/pull/6320) feat: add Sonoma Stealer (SONOMAC1) macOS detection rules
-
-| Rule | Change | Level |
-|---|---|---|
-| [Sonoma Stealer Staging File Creation - macOS](pr-6320/rules-emerging-threats/2026/Malware/Sonoma-Stealer/file_event_macos_sonoma_stealer_staging_files.kql) | new rule | high |
-| [Sonoma Stealer Staging Script Fetch From C2 - macOS](pr-6320/rules-emerging-threats/2026/Malware/Sonoma-Stealer/proc_creation_macos_sonoma_stealer_agent_script.kql) | new rule | high |
-| [Sonoma Stealer Loader Execution Chain - macOS](pr-6320/rules-emerging-threats/2026/Malware/Sonoma-Stealer/proc_creation_macos_sonoma_stealer_loader_chain.kql) | new rule | high |
-
-## [#6319](https://github.com/SigmaHQ/sigma/pull/6319) new: Rundll32 Execution of DLL Masquerading as Non-Executable File Type
-
-| Rule | Change | Level |
-|---|---|---|
-| [Rundll32 Execution With Module In User-Writable Staging Directory](pr-6319/rules-threat-hunting/windows/process_creation/proc_creation_win_rundll32_susp_module_staging_dir.kql) | new rule | medium |
-| [Rundll32 Export Call Against Document Or Data File Extension](pr-6319/rules/windows/process_creation/proc_creation_win_rundll32_doc_or_data_extension.kql) | new rule | high |
-
-## [#6317](https://github.com/SigmaHQ/sigma/pull/6317) new: Potential Local Credential Testing via dscl -authonly
-
-| Rule | Change | Level |
-|---|---|---|
-| [Local Credential Validation Via Dscl Authonly By Non-Root User](pr-6317/rules/macos/process_creation/proc_creation_macos_dscl_authonly.kql) | new rule | medium |
-
-## [#6316](https://github.com/SigmaHQ/sigma/pull/6316) Add detection rule for containerd systemd hijacking. Tag The Gentlemen.
-
-| Rule | Change | Level |
-|---|---|---|
-| [Masqueraded Containerd Systemd Hijacking and Shadow X11 Persistence](pr-6316/rules/linux/process_creation/the_gentlemen_containerd_injector.kql) | new rule | critical |
 

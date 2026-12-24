@@ -1,0 +1,26 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: File Created In Mock Trusted Windows Directory
+// Sigma ID: d4d4bdd4-85a0-4e53-a4a1-4f4a133f7f54
+// Status: experimental | Level: high
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: privilege-escalation, stealth, T1036.005, T1548.002
+// Description: Detects the creation of files in a directory named like the Windows or program files directory
+//   with a trailing space (e.g. "C:\Windows \"). Such mock trusted directories are used to bypass
+//   UAC and to load manipulated files with auto-elevating binaries.
+// False positives:
+//   - Unlikely
+// References:
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1218.014/snapattack/snapattack.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/file/file_event/file_event_win_mock_trusted_directory.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceFileEvents
+| where FolderPath contains ":\\Program Files (x86) \\" or FolderPath contains ":\\Program Files \\" or FolderPath contains ":\\Windows \\"

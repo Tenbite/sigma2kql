@@ -1,0 +1,27 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: MSI Rollback Script Deleted By Non-Msiexec Process
+// Sigma ID: 47c6f616-39f6-47e4-b9a0-94f9e0a95c6f
+// Status: experimental | Level: high
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: privilege-escalation, T1068
+// Description: Detects the deletion of Windows Installer rollback files in the "Config.Msi" directory by a
+//   process other than msiexec. This is part of privilege escalation techniques that turn an
+//   arbitrary file or folder delete primitive into code execution as SYSTEM.
+// False positives:
+//   - Disk cleanup tools
+// References:
+//   - https://www.zerodayinitiative.com/blog/2022/3/16/abusing-arbitrary-file-deletes-to-escalate-privilege-and-other-great-tricks
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1218.007/snapattack/snapattack.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/file/file_delete/file_delete_win_msi_rollback_script_non_msiexec.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceFileEvents
+| where ActionType =~ "FileDeleted" and ((FolderPath contains ":\\Config.Msi\\" and (FolderPath endswith ".rbs" or FolderPath endswith ".rbf")) and (not(((InitiatingProcessFolderPath endswith ":\\Windows\\System32\\msiexec.exe" or InitiatingProcessFolderPath endswith ":\\Windows\\SysWOW64\\msiexec.exe") or InitiatingProcessFolderPath =~ "System"))))

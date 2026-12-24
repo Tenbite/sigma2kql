@@ -1,0 +1,29 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: New Print Processor Registered Via Registry
+// Sigma ID: 9351902c-9e76-4be2-98fe-cb34de48a8d9
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1547.012
+// Description: Detects the registration of a print processor DLL through a direct write of the "Driver" value
+//   below the print processors key by a process other than the spooler service. The spooler loads
+//   the configured DLL from the print processor directory with SYSTEM privileges, which is abused
+//   for persistence and privilege escalation.
+// False positives:
+//   - Installation of printer drivers that register a print processor without the spooler API
+// References:
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1547.012/print_reg/sysmon_print.log
+//   - https://github.com/redcanaryco/atomic-red-team/blob/a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6/atomics/T1547.012/T1547.012.md
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/registry/registry_set/registry_set_print_processor_driver_path.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 2 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where ((RegistryKey matches regex @"(?i)\\Control\\Print\\Environments.*$" and RegistryKey matches regex @"(?i)\\Print Processors.*$") and RegistryKey endswith "\\Driver") and (not((InitiatingProcessFolderPath =~ "C:\\Windows\\System32\\spoolsv.exe" or RegistryValueData =~ "winprint.dll")))

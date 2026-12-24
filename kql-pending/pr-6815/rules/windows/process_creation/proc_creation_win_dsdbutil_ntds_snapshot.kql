@@ -16,8 +16,7 @@
 //   - Legitimate Active Directory backup or maintenance performed by a domain administrator
 // References:
 //   - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc753242(v=ws.11)
-//   - https://attack.mitre.org/techniques/T1003/003/
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/a179842218906485bf680dd55eaae3c1c9fb3e9c/rules/windows/process_creation/proc_creation_win_dsdbutil_ntds_snapshot.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/776411b245a6fe36369809de9aadc132707961ab/rules/windows/process_creation/proc_creation_win_dsdbutil_ntds_snapshot.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)

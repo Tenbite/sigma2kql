@@ -1,0 +1,27 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: Outlook Warning Dialogs Disabled By Uncommon Process
+// Sigma ID: 075a5603-fa12-47d6-952a-93a453175654
+// Status: experimental | Level: high
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: defense-impairment, persistence, T1112, T1137, T1685
+// Description: Detects that the value "PONT_STRING" of the Outlook options, which stores the dialogs that the
+//   user chose not to be shown again, is written by a process other than Outlook. The NotDoor
+//   backdoor sets this value to suppress the warning dialogs that would reveal its macro.
+// False positives:
+//   - Unlikely
+// References:
+//   - https://lab52.io/blog/analyzing-notdoor-inside-apt28s-expanding-arsenal/
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/malware/notdoor/disable_dialogs/windows-sysmon.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/registry/registry_set/registry_set_outlook_dialogs_disabled.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceRegistryEvents
+| where RegistryKey contains "\\Outlook\\Options\\General\\PONT_STRING" and (not((((InitiatingProcessFolderPath startswith "C:\\Program Files\\Microsoft Office\\" or InitiatingProcessFolderPath startswith "C:\\Program Files (x86)\\Microsoft Office\\") and InitiatingProcessFolderPath endswith "\\OUTLOOK.EXE") or InitiatingProcessFolderPath =~ "C:\\Windows\\System32\\svchost.exe")))

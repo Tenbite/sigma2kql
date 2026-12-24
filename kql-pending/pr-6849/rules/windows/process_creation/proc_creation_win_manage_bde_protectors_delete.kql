@@ -1,0 +1,26 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6849 Add rules for Atomic Red Team tests and Splunk Attack Data datasets without detection coverage
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6849
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: BitLocker Key Protectors Deleted Via Manage-Bde
+// Sigma ID: 76e72831-6e6d-4630-aaaa-66ee478c9f91
+// Status: experimental | Level: high
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-17 | Modified: -
+// ATT&CK: impact, T1486, T1490
+// Description: Detects the deletion of the key protectors of a BitLocker protected volume with manage-bde.
+//   Ransomware like ShrinkLocker deletes the protectors after it enabled BitLocker with its own key
+//   so that the victim can't recover the data.
+// False positives:
+//   - Rare administrative maintenance of BitLocker protectors
+// References:
+//   - https://github.com/splunk/attack_data/blob/9eeb7b54cba8d8b79988f8c9f9ce505d1eadcd76/datasets/attack_techniques/T1486/bitlocker_sus_commands/bitlocker_sus_commands.log
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c78bb9efa4b0c870545f0a8d5a9dd308f8251fed/rules/windows/process_creation/proc_creation_win_manage_bde_protectors_delete.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "\\manage-bde.exe" or ProcessVersionInfoOriginalFileName =~ "manage-bde.exe") and (ProcessCommandLine contains "-protectors" and ProcessCommandLine contains "-delete")
