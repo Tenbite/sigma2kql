@@ -1,0 +1,29 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6855 new: HackTool - Ligolo-ng Tunneling Tool Execution - Linux
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6855
+// Pull request author: mayafalharbi
+// Change: new rule
+// Title: HackTool - Ligolo-ng Tunneling Tool Execution - Linux
+// Sigma ID: 305c5ed6-be1f-49f3-958e-df45b6e891f7
+// Status: experimental | Level: high
+// Author: Maya Alharbi
+// Date: 2026-12-24 | Modified: -
+// ATT&CK: command-and-control, T1572
+// Description: Detects execution of the Ligolo-ng agent or proxy on Linux, based on the image name or on
+//   characteristic command line arguments when the binary has been renamed. Attackers run the agent
+//   on a compromised host to tunnel traffic back to their proxy and pivot into internal networks.
+// False positives:
+//   - Legitimate use of Ligolo-ng by administrators
+//   - Other tools with similar command line arguments
+// References:
+//   - https://github.com/nicocha30/ligolo-ng
+//   - https://securelist.com/esxi-ransomware/121959/
+//   - https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-201a
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/3ea52465d20baac3439bf2bfe3491cfc6aed8fe7/rules/linux/process_creation/proc_creation_lnx_hktl_ligolo_ng.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where FolderPath contains "/ligolo" or ((ProcessCommandLine contains " -bind " or ProcessCommandLine contains " -bind=" or ProcessCommandLine contains " -connect " or ProcessCommandLine contains " -connect=" or ProcessCommandLine contains " --bind " or ProcessCommandLine contains " --bind=" or ProcessCommandLine contains " --connect " or ProcessCommandLine contains " --connect=") and (ProcessCommandLine contains " -accept-fingerprint" or ProcessCommandLine contains " -ignore-cert" or ProcessCommandLine contains " --accept-fingerprint" or ProcessCommandLine contains " --ignore-cert"))

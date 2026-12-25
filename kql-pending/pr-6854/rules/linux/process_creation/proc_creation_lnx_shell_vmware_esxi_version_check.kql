@@ -1,0 +1,32 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6854 New rule: Linux VMware ESXi Version Check Through a Shell (Akira-Style Host Discovery)
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6854
+// Pull request author: dsuyu1
+// Change: new rule
+// Title: Linux VMware ESXi Version Check Through a Shell (Akira-Style Host Discovery)
+// Sigma ID: a8cc4f25-519d-455c-96a5-23883e64e169
+// Status: experimental | Level: medium
+// Author: Damian Villarreal (VISI)
+// Date: 2026-12-24 | Modified: -
+// ATT&CK: discovery, T1082
+// Description: Detects the VMware ESXi version check 'vmware -v' (or -vl) on a Linux host. The Akira Linux
+//   locker ran it from VISI's sandbox as 'sh -c vmware -v 2>/dev/null' to learn whether it was on
+//   ESXi before encrypting. Two branches: (1) a shell (sh, dash, bash, busybox) whose command line
+//   runs 'vmware -v'; (2) any binary whose image ends in /vmware started with -v or -vl. 'vmware'
+//   must be a whole word, so open-vm-tools commands such as 'vmware-toolbox-cmd -v' and 'vmware-
+//   checkvm' do not match. Not covered: lockers that read /etc/vmware-release, call esxcli or uname,
+//   or skip the shell and the binary name. Tune by excluding inventory agents that probe for ESXi on
+//   purpose.
+// False positives:
+//   - Inventory or backup agents that probe a host for ESXi with 'vmware -v' through a shell
+//   - Analysts running the command by hand while triaging an ESXi locker
+// References:
+//   - https://visiutrgv.org/research/sandbox/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/4c8db9e0959494201402fc5a71c407addb0e8886/rules/linux/process_creation/proc_creation_lnx_shell_vmware_esxi_version_check.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where ((FolderPath endswith "/sh" or FolderPath endswith "/dash" or FolderPath endswith "/bash" or FolderPath endswith "/busybox") and ProcessCommandLine matches regex "(^|[\\s/;&|])vmware -vl?(\\s|;|$)") or (FolderPath endswith "/vmware" and ProcessCommandLine matches regex "\\s-vl?(\\s|$)")

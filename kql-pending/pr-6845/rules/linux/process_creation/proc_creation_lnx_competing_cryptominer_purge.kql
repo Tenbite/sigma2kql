@@ -7,32 +7,33 @@
 // Sigma ID: 73c90bb8-da66-42b3-9959-519cc21e17f1
 // Status: experimental | Level: high
 // Author: Damian Villarreal (VISI)
-// Date: 2026-12-15 | Modified: 2026-12-23
+// Date: 2026-12-15 | Modified: 2026-12-24
 // ATT&CK: impact, T1496.001, T1489
 // Description: Detects a process kill aimed at a rival cryptominer by name, the clean-up step that Linux
 //   cryptojacking droppers run before starting their own XMRig. The Langflow CVE-2026-33017 campaign
 //   ran dozens of separate "sh -c pkill ..." commands against names such as kdevtmpfsi, kinsing,
 //   kthreaddi, dbused, xmrig, moneroocean, supportxmr, nanopool and c3pool, and stopped
-//   c3pool_miner.service. The rule fires on pkill, killall or kill (or a sh, bash or dash command
-//   line that runs one of them, the shell's own kill included) whose command line names a known
-//   rival miner, and on systemctl stopping, disabling, masking or killing a c3pool unit. pkill is
-//   also matched when it is reported under the pgrep binary it links to on Debian, and pkill, kill
-//   or killall when they run as BusyBox applets. The bare words "miner" and "monero" are left out on
-//   purpose because they appear in ordinary process names (for example a Monero wallet);
-//   "moneroocean" stays in.
+//   c3pool_miner.service. The rule fires on pkill, killall or kill (or a sh, bash, dash or BusyBox
+//   shell command line that runs one of them, the shell's own kill included) whose command line
+//   names a known rival miner, and on systemctl stopping, disabling, masking or killing a c3pool
+//   unit. pkill is also matched when it is reported under the pgrep binary it links to on Debian,
+//   and pkill, kill or killall when they run as BusyBox applets. The bare words "miner" and "monero"
+//   are left out on purpose because they appear in ordinary process names (for example a Monero
+//   wallet); "moneroocean" stays in.
 // False positives:
 //   - Incident response or clean-up scripts that remove miners (real miner activity, but authorized); allow-list them by script path or parent process
 //   - An administrator stopping a miner that was installed on purpose (hobby mining rigs, research hosts running XMRig or cpuminer/minerd)
 //   - Cloud security agents and hardening scripts that kill known cryptojacking names such as kdevtmpfsi or kinsing; allow-list them by parent process or path
+//   - A shell line that signals another process and also names a listed miner or pool, for example one that reloads a service with kill -HUP and then greps a log for xmrig
 // References:
 //   - https://www.trendmicro.com/en_us/research/26/f/from-langflow-to-monero-inside-cve-2026-33017-cryptominer.html
 //   - https://www.group-ib.com/blog/xmrig-covert-linux-pam-abuse/
 //   - https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules-threat-hunting/linux/process_creation/proc_creation_lnx_susp_process_termination_via_kill.yml
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/7373cdf18f64a2237abb9200b06166eb95ea4f76/rules/linux/process_creation/proc_creation_lnx_competing_cryptominer_purge.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/ee58a6f7b5b71277896432927c5b8f44416cb5d1/rules/linux/process_creation/proc_creation_lnx_competing_cryptominer_purge.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)
 // Machine-generated and not tested against real telemetry. Verify before use as a detection.
 
 DeviceProcessEvents
-| where (((FolderPath endswith "/pkill" or FolderPath endswith "/killall" or FolderPath endswith "/kill") or ((FolderPath endswith "/pgrep" or FolderPath endswith "/busybox") and ProcessCommandLine matches regex "^(\\S*/)?(busybox\\s+)?(pkill|killall|kill)\\s") or ((FolderPath endswith "/sh" or FolderPath endswith "/bash" or FolderPath endswith "/dash") and ProcessCommandLine matches regex "(^\\S+(\\s+-\\S+)*\\s+-[a-z]*c|[;&|(\\x60{]|\\s(sudo|xargs|then|do|else|nohup|exec))(\\s+-\\S+)*\\s*[\\x22\\x27]?\\s*(/\\S*/)?(pkill|killall|kill)\\s")) and (ProcessCommandLine contains "kdevtmpfsi" or ProcessCommandLine contains "kingsin" or ProcessCommandLine contains "kinsin" or ProcessCommandLine contains "kthreaddi" or ProcessCommandLine contains "dbused" or ProcessCommandLine contains "pdefenderd" or ProcessCommandLine contains "updatecheckerd" or ProcessCommandLine contains "phpguard" or ProcessCommandLine contains "xmrig" or ProcessCommandLine contains "xmr-stak" or ProcessCommandLine contains "minerd" or ProcessCommandLine contains "c3pool" or ProcessCommandLine contains "supportxmr" or ProcessCommandLine contains "nanopool" or ProcessCommandLine contains "moneroocean" or ProcessCommandLine contains "stratum" or ProcessCommandLine contains "meminitsrv" or ProcessCommandLine contains "hezb" or ProcessCommandLine contains "bashirc" or ProcessCommandLine contains "crypto-pool")) or (FolderPath endswith "/systemctl" and ProcessCommandLine contains "c3pool" and (ProcessCommandLine contains " stop " or ProcessCommandLine contains " disable " or ProcessCommandLine contains " mask " or ProcessCommandLine contains " kill "))
+| where (((FolderPath endswith "/pkill" or FolderPath endswith "/killall" or FolderPath endswith "/kill") or ((FolderPath endswith "/pgrep" or FolderPath endswith "/busybox") and ProcessCommandLine matches regex "^(\\S*/)?(busybox\\s+)?(pkill|killall|kill)\\s") or ((FolderPath endswith "/sh" or FolderPath endswith "/bash" or FolderPath endswith "/dash" or FolderPath endswith "/busybox") and ProcessCommandLine matches regex "(^(\\S*busybox\\s+)?\\S+(\\s+-[a-z]*o\\s+[a-z]+|\\s+-\\S+)*\\s+-[a-z]*c|[;&|(\\x60{]|[\\s;&|(\\x60{\\x22\\x27](sudo|then|do|else|nohup|exec|command|!|xargs(\\s+-[IEdLnPs]\\s+[^\\s-]\\S*|\\s+-\\S+)*))(\\s+-\\S+)*\\s*[\\x22\\x27]?\\s*(/\\S*/)?(pkill|killall|kill)([\\s;&|)<>\\x60\\x22\\x27]|$)")) and (ProcessCommandLine contains "kdevtmpfsi" or ProcessCommandLine contains "kingsin" or ProcessCommandLine contains "kinsin" or ProcessCommandLine contains "kthreaddi" or ProcessCommandLine contains "dbused" or ProcessCommandLine contains "pdefenderd" or ProcessCommandLine contains "updatecheckerd" or ProcessCommandLine contains "phpguard" or ProcessCommandLine contains "xmrig" or ProcessCommandLine contains "xmr-stak" or ProcessCommandLine contains "minerd" or ProcessCommandLine contains "c3pool" or ProcessCommandLine contains "supportxmr" or ProcessCommandLine contains "nanopool" or ProcessCommandLine contains "moneroocean" or ProcessCommandLine contains "stratum" or ProcessCommandLine contains "meminitsrv" or ProcessCommandLine contains "hezb" or ProcessCommandLine contains "bashirc" or ProcessCommandLine contains "crypto-pool")) or (FolderPath endswith "/systemctl" and ProcessCommandLine contains "c3pool" and (ProcessCommandLine contains " stop " or ProcessCommandLine contains " disable " or ProcessCommandLine contains " mask " or ProcessCommandLine contains " kill "))

@@ -3,7 +3,32 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-12-24 14:05 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-12-25 14:05 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+
+## [#6856](https://github.com/SigmaHQ/sigma/pull/6856) update: New Connection Initiated To Potential Dead Drop Resolver Domain - add telegra.ph
+
+| Rule | Change | Level |
+|---|---|---|
+| [New Connection Initiated To Potential Dead Drop Resolver Domain](pr-6856/rules/windows/network_connection/net_connection_win_domain_dead_drop_resolvers.kql) | update to existing rule | high |
+
+## [#6855](https://github.com/SigmaHQ/sigma/pull/6855) new: HackTool - Ligolo-ng Tunneling Tool Execution - Linux
+
+| Rule | Change | Level |
+|---|---|---|
+| [HackTool - Ligolo-ng Tunneling Tool Execution - Linux](pr-6855/rules/linux/process_creation/proc_creation_lnx_hktl_ligolo_ng.kql) | new rule | high |
+
+## [#6854](https://github.com/SigmaHQ/sigma/pull/6854) New rule: Linux VMware ESXi Version Check Through a Shell (Akira-Style Host Discovery)
+
+| Rule | Change | Level |
+|---|---|---|
+| [Linux VMware ESXi Version Check Through a Shell (Akira-Style Host Discovery)](pr-6854/rules/linux/process_creation/proc_creation_lnx_shell_vmware_esxi_version_check.kql) | new rule | medium |
+
+## [#6853](https://github.com/SigmaHQ/sigma/pull/6853) fix: Vim and GCC shell rules - match the image on Debian and Ubuntu
+
+| Rule | Change | Level |
+|---|---|---|
+| [Shell Execution GCC  - Linux](pr-6853/rules/linux/process_creation/proc_creation_lnx_gcc_shell_execution.kql) | update to existing rule | high |
+| [Vim GTFOBin Abuse - Linux](pr-6853/rules/linux/process_creation/proc_creation_lnx_vim_shell_execution.kql) | update to existing rule | high |
 
 ## [#6851](https://github.com/SigmaHQ/sigma/pull/6851) fix: wrong cve references in seven rules
 
@@ -1574,34 +1599,4 @@ Rebuilt 2026-12-24 14:05 UTC from 300 open pull requests. When a pull request is
 | Rule | Change | Level |
 |---|---|---|
 | [TCC Permissions Reset Via Tccutil](pr-6362/rules/macos/process_creation/proc_creation_macos_tccutil_reset_permissions.kql) | new rule | medium |
-
-## [#6359](https://github.com/SigmaHQ/sigma/pull/6359) new: add self-deletion via choice/del command combination
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potential Self-Deletion Via Choice/Del Command Combination](pr-6359/rules/windows/process_creation/proc_creation_win_cmd_choice_del_combined_execution.kql) | new rule | medium |
-
-## [#6358](https://github.com/SigmaHQ/sigma/pull/6358) Detection wslc host mount shell
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potentially Suspicious WSLC Host Directory Mount With Shell](pr-6358/rules/windows/process_creation/proc_creation_win_wslc_susp_host_mount_shell.kql) | new rule | medium |
-
-## [#6357](https://github.com/SigmaHQ/sigma/pull/6357) chore: Move Certighost CDC Chase rules to placeholder and fix script interpreter rule metadat
-
-| Rule | Change | Level |
-|---|---|---|
-| [Script Interpreter CommandLine With Reference To Suspicious Directory](pr-6357/rules/windows/process_creation/proc_creation_win_script_interpreter_susp_dir_cmdline.kql) | new rule | high |
-
-## [#6354](https://github.com/SigmaHQ/sigma/pull/6354) add suspicious IEDiagCmd child process detection
-
-| Rule | Change | Level |
-|---|---|---|
-| [Suspicious Child Process From IEDiagCmd.EXE](pr-6354/rules/windows/process_creation/proc_creation_win_iediagcmd_susp_child.kql) | new rule | high |
-
-## [#6335](https://github.com/SigmaHQ/sigma/pull/6335) Add OpenAI Codex CLI approval and sandbox bypass detection
-
-| Rule | Change | Level |
-|---|---|---|
-| [OpenAI Codex CLI Approval and Sandbox Bypass Mode](pr-6335/rules/windows/process_creation/proc_creation_win_codex_approval_sandbox_bypass.kql) | new rule | medium |
 
