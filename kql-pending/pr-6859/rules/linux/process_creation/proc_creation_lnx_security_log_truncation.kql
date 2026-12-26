@@ -1,0 +1,29 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6859 Add Linux process_creation rules for kernel hardening, process hiding, kernel modules, SSH tunnels, sudoers, account files, capabilities, lo
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6859
+// Pull request author: zerotracedev
+// Change: new rule
+// Title: Linux Authentication Or Audit Log Truncated
+// Sigma ID: 6395fa5b-129b-474d-9b00-c354f8792d31
+// Status: experimental | Level: high
+// Author: zerotracedev
+// Date: 2026-12-25 | Modified: -
+// ATT&CK: stealth, T1070
+// Description: Detects authentication, login and audit logs ("auth.log", "secure", "wtmp", "btmp", "lastlog",
+//   "utmp", "audit.log", "kern.log", "messages") being emptied in place with "truncate", a shell
+//   redirect, "cp /dev/null" or a symlink to "/dev/null". Emptying the file keeps it present, so
+//   rules that look for deletion with "rm", "shred" or "unlink" do not fire. "/var/log/syslog" is
+//   covered by a separate rule.
+// False positives:
+//   - Manual cleanup on test systems
+// References:
+//   - https://github.com/redcanaryco/atomic-red-team/blob/a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6/atomics/T1070/T1070.md
+//   - https://man7.org/linux/man-pages/man1/truncate.1.html
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c0d75e361caaf433dabeb426da3d8223f80fcab2/rules/linux/process_creation/proc_creation_lnx_security_log_truncation.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where ProcessCommandLine matches regex "(^|[^>0-9&])>\\|?\\s*/var/log/(auth\\.log|secure|wtmp|btmp|lastlog|utmp|audit/audit\\.log|kern\\.log|messages)(\\s|$)" or ((ProcessCommandLine contains "/var/log/auth.log" or ProcessCommandLine contains "/var/log/secure" or ProcessCommandLine contains "/var/log/wtmp" or ProcessCommandLine contains "/var/log/btmp" or ProcessCommandLine contains "/var/log/lastlog" or ProcessCommandLine contains "/var/log/utmp" or ProcessCommandLine contains "/var/log/audit/audit.log" or ProcessCommandLine contains "/var/log/kern.log" or ProcessCommandLine contains "/var/log/messages") and ((FolderPath endswith "/truncate" and ProcessCommandLine matches regex "(-s|--size)[\\s=]*0(\\s|$)") or ((FolderPath endswith "/cp" or FolderPath endswith "/ln") and ProcessCommandLine contains "/dev/null")))

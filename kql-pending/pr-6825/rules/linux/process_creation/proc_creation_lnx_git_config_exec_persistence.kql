@@ -19,7 +19,7 @@
 //   - CI/CD pipelines configuring repository-local hook directories such as Husky or pre-commit
 // References:
 //   - https://git-scm.com/docs/git-config
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/0414df9ae59dbc3e15fb6bdc9efab7e14352d4f6/rules/linux/process_creation/proc_creation_lnx_git_config_exec_persistence.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/1600c06323aa261e681a2345b56d92d0df2fbbc3/rules/linux/process_creation/proc_creation_lnx_git_config_exec_persistence.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)

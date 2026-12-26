@@ -1,22 +1,20 @@
 # Pending rules run
 
-- Run: 2026-12-25 14:05 UTC
+- Run: 2026-12-26 13:18 UTC
 - Open pull requests checked: 300 (drafts skipped: 5)
-- Pull requests with converted rules: 147
+- Pull requests with converted rules: 148
 
 | Result | Rule files |
 |---|---|
-| Converted and valid | 860 |
+| Converted and valid | 871 |
 | Failed validation | 4 |
-| Failed conversion | 605 |
+| Failed conversion | 603 |
 | Skipped (filters) | 185 |
 
 ## Not converted
 
 - #6858 `rules-emerging-threats/2026/Malware/Remus/proxy_malware_remus_ethereum_gateway_c2_lookup.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6858 `rules-emerging-threats/2026/Malware/Remus/zeek_http_malware_remus_ethereum_contract_c2_lookup.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6857 `rules-emerging-threats/2026/Exploits/CVE-2026-136858/teamcity_exploit_cve_2026_136858_agent_takeover_attempt.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6857 `rules-emerging-threats/2026/Exploits/CVE-2026-63077/teamcity_exploit_cve_2026_63077_xstream_deserialization_attempt.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6852 `rules/cloud/aws/cloudtrail/aws_cloudtrail_imds_malicious_usage.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6851 `rules-emerging-threats/2021/Exploits/CVE-2021-26084/web_cve_2021_26084_confluence_rce_exploit.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6851 `rules-emerging-threats/2021/Exploits/CVE-2021-26814/web_cve_2021_26814_wzuh_rce.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:

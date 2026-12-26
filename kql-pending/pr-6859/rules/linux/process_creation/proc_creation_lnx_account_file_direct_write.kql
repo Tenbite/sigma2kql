@@ -1,0 +1,30 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6859 Add Linux process_creation rules for kernel hardening, process hiding, kernel modules, SSH tunnels, sudoers, account files, capabilities, lo
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6859
+// Pull request author: zerotracedev
+// Change: new rule
+// Title: Direct Write To Passwd Shadow Or Group File Via Command Line
+// Sigma ID: 35931bde-bcf6-4623-a393-ae5dfcb03497
+// Status: experimental | Level: medium
+// Author: zerotracedev
+// Date: 2026-12-25 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1136.001, T1098
+// Description: Detects command lines that append to or overwrite "/etc/passwd", "/etc/shadow", "/etc/group" or
+//   "/etc/gshadow" without the account management tools: shell redirects, "tee", "cp", "mv",
+//   "install" and in-place "sed" edits. Attackers use this to add a second UID 0 account or to blank
+//   the root password in a single command, which leaves no "useradd" or "passwd" trace.
+// False positives:
+//   - Container image builds and package scripts that edit account files with sed
+//   - Restoring account files from a backup
+// References:
+//   - https://github.com/redcanaryco/atomic-red-team/blob/a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6/atomics/T1136.001/T1136.001.md
+//   - https://man7.org/linux/man-pages/man5/passwd.5.html
+//   - https://man7.org/linux/man-pages/man5/shadow.5.html
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c0d75e361caaf433dabeb426da3d8223f80fcab2/rules/linux/process_creation/proc_creation_lnx_account_file_direct_write.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where ProcessCommandLine matches regex ">\\s*/etc/(passwd|shadow|group|gshadow)(\\s|$)" or ((FolderPath endswith "/tee" or FolderPath endswith "/cp" or FolderPath endswith "/mv" or FolderPath endswith "/install") and ProcessCommandLine matches regex "\\s/etc/(passwd|shadow|group|gshadow)$") or (FolderPath endswith "/sed" and ProcessCommandLine matches regex "\\s-i.*\\s/etc/(passwd|shadow|group|gshadow)(\\s|$)")

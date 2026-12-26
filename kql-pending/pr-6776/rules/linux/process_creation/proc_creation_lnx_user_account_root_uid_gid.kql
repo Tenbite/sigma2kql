@@ -19,7 +19,7 @@
 // References:
 //   - https://github.com/redcanaryco/atomic-red-team/blob/3c62c9701d1009b991ad0224606c762fa02ba513/atomics/T1136.001/T1136.001.md
 //   - https://man7.org/linux/man-pages/man8/useradd.8.html
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/83cfa3ec7a73376d695523328ddced1daacf22dd/rules/linux/process_creation/proc_creation_lnx_user_account_root_uid_gid.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/da7cfd0dd462b5687e661061a0a781264bff0f8b/rules/linux/process_creation/proc_creation_lnx_user_account_root_uid_gid.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)

@@ -1,0 +1,30 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6859 Add Linux process_creation rules for kernel hardening, process hiding, kernel modules, SSH tunnels, sudoers, account files, capabilities, lo
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6859
+// Pull request author: zerotracedev
+// Change: new rule
+// Title: Dangerous Linux Capability Set On A Binary Via Setcap
+// Sigma ID: 56d121ad-8836-47c6-9231-4e08775237b1
+// Status: experimental | Level: medium
+// Author: zerotracedev
+// Date: 2026-12-25 | Modified: -
+// ATT&CK: privilege-escalation, persistence, T1548
+// Description: Detects "setcap" granting file capabilities that lead to root or bypass file permissions:
+//   "cap_dac_read_search" and "cap_dac_override" (read or write any file, including "/etc/shadow"),
+//   "cap_sys_admin", "cap_sys_ptrace" (inject into other processes), "cap_sys_module" (load kernel
+//   modules), "cap_fowner" and "cap_chown". "cap_setuid" and "cap_setgid" are covered by separate
+//   rules.
+// False positives:
+//   - Packaging scripts of tools that need these capabilities, such as some backup or monitoring agents
+// References:
+//   - https://github.com/redcanaryco/atomic-red-team/blob/a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6/atomics/T1548.001/T1548.001.md
+//   - https://man7.org/linux/man-pages/man7/capabilities.7.html
+//   - https://gtfobins.github.io/#+capabilities
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c0d75e361caaf433dabeb426da3d8223f80fcab2/rules/linux/process_creation/proc_creation_lnx_setcap_dangerous_capability.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where FolderPath endswith "/setcap" and (ProcessCommandLine contains "cap_dac_read_search" or ProcessCommandLine contains "cap_dac_override" or ProcessCommandLine contains "cap_sys_admin" or ProcessCommandLine contains "cap_sys_ptrace" or ProcessCommandLine contains "cap_sys_module" or ProcessCommandLine contains "cap_fowner" or ProcessCommandLine contains "cap_chown")

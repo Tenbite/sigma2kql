@@ -3,7 +3,23 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-12-25 14:05 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-12-26 13:18 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+
+## [#6859](https://github.com/SigmaHQ/sigma/pull/6859) Add Linux process_creation rules for kernel hardening, process hiding, kernel modules, SSH tunnels, sudoers, account files, capabilities, lo
+
+| Rule | Change | Level |
+|---|---|---|
+| [Direct Write To Passwd Shadow Or Group File Via Command Line](pr-6859/rules/linux/process_creation/proc_creation_lnx_account_file_direct_write.kql) | new rule | medium |
+| [Linux Audit Daemon Or Kernel Auditing Disabled](pr-6859/rules/linux/process_creation/proc_creation_lnx_auditd_disabled.kql) | new rule | high |
+| [Shell History File Emptied Or Linked To Dev Null](pr-6859/rules/linux/process_creation/proc_creation_lnx_history_file_truncated.kql) | new rule | high |
+| [Suspicious Kernel Module Load Via Insmod Or From Temporary Path](pr-6859/rules/linux/process_creation/proc_creation_lnx_kernel_module_load_insmod_tmp.kql) | new rule | medium |
+| [Linker Preload File Written Via Command Line](pr-6859/rules/linux/process_creation/proc_creation_lnx_ld_so_preload_write.kql) | new rule | high |
+| [Potential Process Hiding Via Mount Over Proc PID Directory](pr-6859/rules/linux/process_creation/proc_creation_lnx_mount_over_proc_pid_hiding.kql) | new rule | high |
+| [Linux Authentication Or Audit Log Truncated](pr-6859/rules/linux/process_creation/proc_creation_lnx_security_log_truncation.kql) | new rule | high |
+| [Dangerous Linux Capability Set On A Binary Via Setcap](pr-6859/rules/linux/process_creation/proc_creation_lnx_setcap_dangerous_capability.kql) | new rule | medium |
+| [SSH Remote Or Dynamic Port Forwarding Via Command Line](pr-6859/rules/linux/process_creation/proc_creation_lnx_ssh_remote_dynamic_port_forwarding.kql) | new rule | medium |
+| [Sudoers File Modified Via Command Line](pr-6859/rules/linux/process_creation/proc_creation_lnx_sudoers_modification.kql) | new rule | medium |
+| [Kernel Hardening Setting Disabled Via Sysctl Or Procfs](pr-6859/rules/linux/process_creation/proc_creation_lnx_sysctl_kernel_hardening_disabled.kql) | new rule | high |
 
 ## [#6856](https://github.com/SigmaHQ/sigma/pull/6856) update: New Connection Initiated To Potential Dead Drop Resolver Domain - add telegra.ph
 

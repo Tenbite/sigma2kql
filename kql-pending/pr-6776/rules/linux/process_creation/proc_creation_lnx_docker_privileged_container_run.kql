@@ -24,7 +24,7 @@
 //   - https://github.com/redcanaryco/atomic-red-team/blob/517da55ea71bf17295a5efa7c93a4beee2bb4099/atomics/T1611/T1611.md
 //   - https://blog.trailofbits.com/2019/07/19/understanding-docker-container-escapes/
 //   - https://docs.docker.com/engine/containers/run/#runtime-privilege-and-linux-capabilities
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/83cfa3ec7a73376d695523328ddced1daacf22dd/rules/linux/process_creation/proc_creation_lnx_docker_privileged_container_run.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/da7cfd0dd462b5687e661061a0a781264bff0f8b/rules/linux/process_creation/proc_creation_lnx_docker_privileged_container_run.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)
