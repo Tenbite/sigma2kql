@@ -1,15 +1,15 @@
 # Pending rules run
 
-- Run: 2026-12-26 13:18 UTC
+- Run: 2026-12-27 13:36 UTC
 - Open pull requests checked: 300 (drafts skipped: 5)
 - Pull requests with converted rules: 148
 
 | Result | Rule files |
 |---|---|
-| Converted and valid | 871 |
+| Converted and valid | 880 |
 | Failed validation | 4 |
-| Failed conversion | 603 |
-| Skipped (filters) | 185 |
+| Failed conversion | 601 |
+| Skipped (filters) | 187 |
 
 ## Not converted
 
@@ -618,5 +618,3 @@
 - #6439 `rules/cloud/azure/signin_logs/azure_signin_spray_tooling_failed_auth.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6432 `rules/web/webserver_generic/web_path_traversal_exploitation_attempt.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6421 `rules/web/proxy_generic/proxy_ua_hacktool.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6416 `rules/windows/powershell/powershell_module/posh_pm_clear_powershell_history.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6416 `rules/windows/powershell/powershell_script/posh_ps_clear_powershell_history.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:

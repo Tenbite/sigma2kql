@@ -34,11 +34,11 @@
 //   - https://any.run/cybersecurity-blog/invisibleferret-malware-analysis/
 //   - https://unit42.paloaltonetworks.com/north-korean-threat-actors-lure-tech-job-seekers-as-fake-recruiters/
 //   - https://blog.talosintelligence.com/beavertail-and-ottercookie/
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/0356220645e61d87534f4bf09db5a269e1bb47ab/rules/linux/process_creation/proc_creation_lnx_python_hidden_extensionless_script.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c2eef3639be61742b13a29997ea1677634e716cb/rules/linux/process_creation/proc_creation_lnx_python_hidden_extensionless_script.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)
 // Machine-generated and not tested against real telemetry. Verify before use as a detection.
 
 DeviceProcessEvents
-| where FolderPath matches regex "/python[23]?(\\.[0-9]+)?$" and ProcessCommandLine matches regex "^\\S+\\s+((-[bBdEiIOPqRsStuvx]+|-[bBdEiIOPqRsStuvx]*[WX]\\s*[^\\s/-]\\S*)\\s+)*\\x22?(/home/[^/\\s]+|/root)/\\.[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)?\\x22?\\s*$"
+| where FolderPath matches regex "/python[23]?(\\.[0-9]+)?$" and ProcessCommandLine matches regex "^\\S+\\s+((-[bBdEiIOPqRsStuvx]+|-[bBdEiIOPqRsStuvx]*[WX]\\s*[^\\s/-]\\S*)\\s+)*\"?(/home/[^/\\s]+|/root)/\\.[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)?\"?\\s*$"

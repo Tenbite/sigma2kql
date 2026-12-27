@@ -3,7 +3,43 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-12-26 13:18 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-12-27 13:36 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+
+## [#6865](https://github.com/SigmaHQ/sigma/pull/6865) new: Shell Authenticity Check By SSH Honeypot Filter Script
+
+| Rule | Change | Level |
+|---|---|---|
+| [Shell Authenticity Check By SSH Honeypot Filter Script](pr-6865/rules/linux/process_creation/proc_creation_lnx_susp_ssh_honeypot_filter_script.kql) | new rule | high |
+
+## [#6864](https://github.com/SigmaHQ/sigma/pull/6864) fix: Add Debugger Entry To AeDebug For Persistence - match the debugger command line
+
+| Rule | Change | Level |
+|---|---|---|
+| [Add Debugger Entry To AeDebug For Persistence](pr-6864/rules/windows/registry/registry_set/registry_set_aedebug_persistence.kql) | update to existing rule | medium |
+
+## [#6863](https://github.com/SigmaHQ/sigma/pull/6863) new: Ollama Configured To Listen On All Network Interfaces
+
+| Rule | Change | Level |
+|---|---|---|
+| [Ollama Configured To Listen On All Network Interfaces Via Launchctl](pr-6863/rules/macos/process_creation/proc_creation_macos_launchctl_ollama_host_all_interfaces.kql) | new rule | medium |
+| [Ollama Configured To Listen On All Network Interfaces](pr-6863/rules/windows/registry/registry_set/registry_set_ollama_host_all_interfaces.kql) | new rule | medium |
+
+## [#6862](https://github.com/SigmaHQ/sigma/pull/6862) fix: 14 rules - match the doubled percent sign that Sysmon writes
+
+| Rule | Change | Level |
+|---|---|---|
+| [Potential Devil Bait Malware Reconnaissance](pr-6862/rules-emerging-threats/2021/Malware/Devil-Bait/proc_creation_win_malware_devil_bait_output_redirect.kql) | update to existing rule | high |
+| [Potential Goofy Guineapig Backdoor Activity](pr-6862/rules-emerging-threats/2021/Malware/Goofy-Guineapig/proc_creation_win_malware_goofy_guineapig_broken_cmd.kql) | update to existing rule | high |
+| [NtdllPipe Like Activity Execution](pr-6862/rules/windows/process_creation/proc_creation_win_cmd_ntdllpipe_redirect.kql) | update to existing rule | high |
+| [Potentially Suspicious CMD Shell Output Redirect](pr-6862/rules/windows/process_creation/proc_creation_win_cmd_redirection_susp_folder.kql) | update to existing rule | medium |
+| [Bypass UAC Using SilentCleanup Task](pr-6862/rules/windows/registry/registry_set/registry_set_bypass_uac_using_silentcleanup_task.kql) | update to existing rule | high |
+| [Potential Registry Persistence Attempt Via DbgManagedDebugger](pr-6862/rules/windows/registry/registry_set/registry_set_dbgmanageddebugger_persistence.kql) | update to existing rule | medium |
+| [Change the Fax Dll](pr-6862/rules/windows/registry/registry_set/registry_set_fax_dll_persistance.kql) | update to existing rule | high |
+| [Registry Modification for OCI DLL Redirection](pr-6862/rules/windows/registry/registry_set/registry_set_potential_oci_dll_redirection.kql) | update to existing rule | high |
+| [Modify User Shell Folders Startup Value](pr-6862/rules/windows/registry/registry_set/registry_set_susp_user_shell_folders.kql) | update to existing rule | high |
+| [New TimeProviders Registered With Uncommon DLL Name](pr-6862/rules/windows/registry/registry_set/registry_set_timeproviders_dllname.kql) | update to existing rule | high |
+| [Execution DLL of Choice Using WAB.EXE](pr-6862/rules/windows/registry/registry_set/registry_set_wab_dllpath_reg_change.kql) | update to existing rule | high |
+| [Potential WSL InstallLocation Registry Key Modification](pr-6862/rules/windows/registry/registry_set/registry_set_wsl_installlocation_registry_key_modification.kql) | update to existing rule | medium |
 
 ## [#6859](https://github.com/SigmaHQ/sigma/pull/6859) Add Linux process_creation rules for kernel hardening, process hiding, kernel modules, SSH tunnels, sudoers, account files, capabilities, lo
 
@@ -1588,31 +1624,4 @@ Rebuilt 2026-12-26 13:18 UTC from 300 open pull requests. When a pull request is
 | Rule | Change | Level |
 |---|---|---|
 | [Potentially Suspicious Child Process Of VSLaunchBrowser](pr-6422/rules/windows/process_creation/proc_creation_win_vslaunchbrowser_susp_child.kql) | new rule | medium |
-
-## [#6419](https://github.com/SigmaHQ/sigma/pull/6419) Detection testwindowremoteagent uncommon location
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potentially Suspicious TestWindowRemoteAgent Execution From Uncommon Location](pr-6419/rules/windows/process_creation/proc_creation_win_testwindowremoteagent_uncommon_location.kql) | new rule | medium |
-
-## [#6418](https://github.com/SigmaHQ/sigma/pull/6418) Detection texttransform suspicious child
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potentially Suspicious Child Process Of TextTransform](pr-6418/rules/windows/process_creation/proc_creation_win_texttransform_susp_child_process.kql) | new rule | medium |
-
-## [#6416](https://github.com/SigmaHQ/sigma/pull/6416) Add PS history/restore point rules; fix backslash escaping, typos, filter naming; expand service tamper
-
-| Rule | Change | Level |
-|---|---|---|
-| [Clear PowerShell History via CommandLine](pr-6416/rules/windows/process_creation/proc_creation_win_powershell_clear_history.kql) | new rule | high |
-| [Potential PowerShell Console History Access Attempt via History File](pr-6416/rules/windows/process_creation/proc_creation_win_powershell_console_history_file_access.kql) | update to existing rule | medium |
-| [System Restore Point Disabling or Removal Attempt via PowerShell](pr-6416/rules/windows/process_creation/proc_creation_win_powershell_restore_point_disable.kql) | new rule | medium |
-| [Suspicious Windows Service Tampering](pr-6416/rules/windows/process_creation/proc_creation_win_susp_service_tamper.kql) | update to existing rule | high |
-
-## [#6362](https://github.com/SigmaHQ/sigma/pull/6362) new: TCC Permissions Reset Via Tccutil
-
-| Rule | Change | Level |
-|---|---|---|
-| [TCC Permissions Reset Via Tccutil](pr-6362/rules/macos/process_creation/proc_creation_macos_tccutil_reset_permissions.kql) | new rule | medium |
 

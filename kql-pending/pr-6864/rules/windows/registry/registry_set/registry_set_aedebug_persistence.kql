@@ -1,0 +1,27 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6864 fix: Add Debugger Entry To AeDebug For Persistence - match the debugger command line
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6864
+// Pull request author: SICG1
+// Change: update to existing rule
+// Title: Add Debugger Entry To AeDebug For Persistence
+// Sigma ID: 092af964-4233-4373-b4ba-d86ea2890288
+// Status: test | Level: medium
+// Author: Nasreddine Bencherchali (Nextron Systems)
+// Date: 2022-07-21 | Modified: 2026-12-26
+// ATT&CK: persistence
+// Description: Detects when an attacker adds a new "Debugger" value to the "AeDebug" key in order to achieve
+//   persistence which will get invoked when an application crashes
+// False positives:
+//   - Legitimate use of the key to setup a debugger. Which is often the case on developers machines
+// References:
+//   - https://persistence-info.github.io/Data/aedebug.html
+//   - https://learn.microsoft.com/en-us/windows/win32/debug/configuring-automatic-debugging
+//   - https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/enabling-postmortem-debugging
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/4a64cb302d8101c0ae5128bec93e34a186942c6b/rules/windows/registry/registry_set/registry_set_aedebug_persistence.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceRegistryEvents
+| where (RegistryKey contains "\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\AeDebug\\Debugger" or RegistryKey contains "\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows NT\\CurrentVersion\\AeDebug\\Debugger") and (not(RegistryValueData =~ "(Empty)")) and (not(RegistryValueData startswith "\"C:\\WINDOWS\\system32\\vsjitdebugger.exe\" -p %"))

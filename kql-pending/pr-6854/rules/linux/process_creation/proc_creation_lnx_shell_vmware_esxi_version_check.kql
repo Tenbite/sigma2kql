@@ -11,22 +11,26 @@
 // ATT&CK: discovery, T1082
 // Description: Detects the VMware ESXi version check 'vmware -v' (or -vl) on a Linux host. The Akira Linux
 //   locker ran it from VISI's sandbox as 'sh -c vmware -v 2>/dev/null' to learn whether it was on
-//   ESXi before encrypting. Two branches: (1) a shell (sh, dash, bash, busybox) whose command line
-//   runs 'vmware -v'; (2) any binary whose image ends in /vmware started with -v or -vl. 'vmware'
+//   ESXi before encrypting. Two branches: (1) a shell (sh, dash, bash, busybox) with 'vmware -v' in
+//   its command line, also inside $(...) or backticks, in quotes, behind a launcher, or next to a
+//   pipe, ';' or '&&'; (2) any binary whose image ends in /vmware started with -v or -vl. 'vmware'
 //   must be a whole word, so open-vm-tools commands such as 'vmware-toolbox-cmd -v' and 'vmware-
-//   checkvm' do not match. Not covered: lockers that read /etc/vmware-release, call esxcli or uname,
-//   or skip the shell and the binary name. Tune by excluding inventory agents that probe for ESXi on
+//   checkvm' do not match. A shell command that only mentions 'vmware -v', such as a grep for it,
+//   does match. Not covered: lockers that read /etc/vmware-release, call esxcli or uname, or skip
+//   the shell and the binary name. Tune by excluding inventory agents that probe for ESXi on
 //   purpose.
 // False positives:
 //   - Inventory or backup agents that probe a host for ESXi with 'vmware -v' through a shell
+//   - Linux desktops with VMware Workstation installed, where /usr/bin/vmware exists and someone runs 'vmware -v'
+//   - Shell commands that only mention it, such as searching scripts for 'vmware -v'
 //   - Analysts running the command by hand while triaging an ESXi locker
 // References:
-//   - https://visiutrgv.org/research/sandbox/
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/4c8db9e0959494201402fc5a71c407addb0e8886/rules/linux/process_creation/proc_creation_lnx_shell_vmware_esxi_version_check.yml
+//   - https://visiutrgv.org/research/sandbox/adef929e7c44596ed1cb4c1300826874fc48d6adc9edde45f0cfa45e9792ef42/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/8898213f42dd1861edd548acda431e531b6c6323/rules/linux/process_creation/proc_creation_lnx_shell_vmware_esxi_version_check.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)
 // Machine-generated and not tested against real telemetry. Verify before use as a detection.
 
 DeviceProcessEvents
-| where ((FolderPath endswith "/sh" or FolderPath endswith "/dash" or FolderPath endswith "/bash" or FolderPath endswith "/busybox") and ProcessCommandLine matches regex "(^|[\\s/;&|])vmware -vl?(\\s|;|$)") or (FolderPath endswith "/vmware" and ProcessCommandLine matches regex "\\s-vl?(\\s|$)")
+| where ((FolderPath endswith "/sh" or FolderPath endswith "/dash" or FolderPath endswith "/bash" or FolderPath endswith "/busybox") and ProcessCommandLine matches regex "(^|[\\s/;&|()<>`\"'])vmware[\"']?\\s+-vl?([\\s;&|()<>`\"']|$)") or (FolderPath endswith "/vmware" and ProcessCommandLine matches regex "\\s-vl?(\\s|$)")
