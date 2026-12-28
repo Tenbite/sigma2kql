@@ -3,7 +3,19 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-12-27 13:36 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-12-28 16:56 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+
+## [#6871](https://github.com/SigmaHQ/sigma/pull/6871) fix: Forest Blizzard APT - JavaScript Constrained File Creation - remove backslash before the .js extension
+
+| Rule | Change | Level |
+|---|---|---|
+| [Forest Blizzard APT - JavaScript Constrained File Creation](pr-6871/rules-emerging-threats/2024/TA/Forest-Blizzard/file_event_win_apt_forest_blizzard_constrained_js.kql) | update to existing rule | medium |
+
+## [#6866](https://github.com/SigmaHQ/sigma/pull/6866) new: NemesIIS (CVE-2026-142748) rules from lab reproduction with regression tests
+
+| Rule | Change | Level |
+|---|---|---|
+| [Windows Script Host Runtime Loaded by IIS Worker Process](pr-6866/rules-emerging-threats/2026/Exploits/CVE-2026-142748/image_load_win_exploit_cve_2026_142748_iis_worker_wshom.kql) | new rule | medium |
 
 ## [#6865](https://github.com/SigmaHQ/sigma/pull/6865) new: Shell Authenticity Check By SSH Honeypot Filter Script
 
@@ -1594,34 +1606,4 @@ Rebuilt 2026-12-27 13:36 UTC from 300 open pull requests. When a pull request is
 | Rule | Change | Level |
 |---|---|---|
 | [Potential Execution Or Persistence Via Systemd-Run](pr-6434/rules/linux/process_creation/proc_creation_lnx_susp_systemd_run_execution.kql) | new rule | medium |
-
-## [#6426](https://github.com/SigmaHQ/sigma/pull/6426) New Rule: Suspicious Child Process Spawned By IntelliTrace.EXE
-
-| Rule | Change | Level |
-|---|---|---|
-| [Suspicious Child Process Spawned By IntelliTrace.EXE](pr-6426/rules/windows/process_creation/proc_creation_win_intellitrace_susp_child.kql) | new rule | medium |
-
-## [#6425](https://github.com/SigmaHQ/sigma/pull/6425) CredUI.DLL Loaded By Uncommon Process - add Spotify filter
-
-| Rule | Change | Level |
-|---|---|---|
-| [CredUI.DLL Loaded By Uncommon Process](pr-6425/rules/windows/image_load/image_load_dll_credui_uncommon_process_load.kql) | update to existing rule | medium |
-
-## [#6424](https://github.com/SigmaHQ/sigma/pull/6424) fix: Remote Access Tool - ScreenConnect Installation Execution - remove optional '&c=' parameter
-
-| Rule | Change | Level |
-|---|---|---|
-| [Remote Access Tool - ScreenConnect Installation Execution](pr-6424/rules/windows/process_creation/proc_creation_win_remote_access_tools_screenconnect_installation_cli_param.kql) | update to existing rule | medium |
-
-## [#6423](https://github.com/SigmaHQ/sigma/pull/6423) Remote File Download Via Xsd.EXE
-
-| Rule | Change | Level |
-|---|---|---|
-| [Remote File Download Via Xsd.EXE](pr-6423/rules/windows/process_creation/proc_creation_win_xsd_remote_download.kql) | new rule | medium |
-
-## [#6422](https://github.com/SigmaHQ/sigma/pull/6422) New Rule: Potentially Suspicious Child Process Of VSLaunchBrowser
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potentially Suspicious Child Process Of VSLaunchBrowser](pr-6422/rules/windows/process_creation/proc_creation_win_vslaunchbrowser_susp_child.kql) | new rule | medium |
 
