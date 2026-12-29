@@ -3,7 +3,19 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-12-28 16:56 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-12-29 15:16 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+
+## [#6875](https://github.com/SigmaHQ/sigma/pull/6875) feat: add rules for Movable Type Data API code injection CVE-2026-139968
+
+| Rule | Change | Level |
+|---|---|---|
+| [Suspicious Child Process Of Perl Running As Web Server User](pr-6875/rules/linux/process_creation/proc_creation_lnx_susp_perl_web_user_child_process.kql) | new rule | medium |
+
+## [#6873](https://github.com/SigmaHQ/sigma/pull/6873) New rule: SELinux Context Change or Relabel Applied to a File in a Temporary Directory
+
+| Rule | Change | Level |
+|---|---|---|
+| [SELinux Context Change or Relabel Applied to a File in a Temporary Directory](pr-6873/rules/linux/process_creation/proc_creation_lnx_selinux_context_change_on_temp_path.kql) | new rule | medium |
 
 ## [#6871](https://github.com/SigmaHQ/sigma/pull/6871) fix: Forest Blizzard APT - JavaScript Constrained File Creation - remove backslash before the .js extension
 
@@ -15,7 +27,7 @@ Rebuilt 2026-12-28 16:56 UTC from 300 open pull requests. When a pull request is
 
 | Rule | Change | Level |
 |---|---|---|
-| [Windows Script Host Runtime Loaded by IIS Worker Process](pr-6866/rules-emerging-threats/2026/Exploits/CVE-2026-142748/image_load_win_exploit_cve_2026_142748_iis_worker_wshom.kql) | new rule | medium |
+| [Windows Script Host Runtime Loaded by IIS Worker Process](pr-6866/rules/windows/image_load/image_load_win_iis_worker_wshom.kql) | new rule | medium |
 
 ## [#6865](https://github.com/SigmaHQ/sigma/pull/6865) new: Shell Authenticity Check By SSH Honeypot Filter Script
 
@@ -1594,16 +1606,4 @@ Rebuilt 2026-12-28 16:56 UTC from 300 open pull requests. When a pull request is
 | Rule | Change | Level |
 |---|---|---|
 | [Potential Command Execution Via Tcpdump Postrotate Command](pr-6436/rules/linux/process_creation/proc_creation_lnx_tcpdump_postrotate_command.kql) | new rule | high |
-
-## [#6435](https://github.com/SigmaHQ/sigma/pull/6435) Add Linux rule: Potential Command Execution Via Tar Checkpoint Or To-Command
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potential Command Execution Via Tar Checkpoint Or To-Command](pr-6435/rules/linux/process_creation/proc_creation_lnx_tar_command_execution.kql) | new rule | high |
-
-## [#6434](https://github.com/SigmaHQ/sigma/pull/6434) Add Linux rule: Potential Execution Or Persistence Via Systemd-Run
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potential Execution Or Persistence Via Systemd-Run](pr-6434/rules/linux/process_creation/proc_creation_lnx_susp_systemd_run_execution.kql) | new rule | medium |
 

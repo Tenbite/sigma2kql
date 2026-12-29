@@ -1,0 +1,33 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6875 feat: add rules for Movable Type Data API code injection CVE-2026-139968
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6875
+// Pull request author: thomaspatzke
+// Change: new rule
+// Title: Suspicious Child Process Of Perl Running As Web Server User
+// Sigma ID: 10baa361-429f-463c-ab8d-2a04b23d088b
+// Status: experimental | Level: medium
+// Author: Thomas Patzke (AI assisted)
+// Date: 2026-12-29 | Modified: -
+// ATT&CK: initial-access, persistence, T1190, T1505.003
+// Tags: cve.2026-139968
+// Description: Detects a Perl process that runs under a web server account and spawns a shell with
+//   reconnaissance or download commands, or spawns such tools directly. Perl web applications that
+//   run as CGI script or PSGI application execute in a Perl interpreter and not in the web server
+//   process itself. Code execution vulnerabilities in such applications therefore show up as child
+//   processes of Perl, for example the exploitation of the Movable Type Data API code injection
+//   CVE-2026-139968.
+// False positives:
+//   - Perl web applications that invoke these command line tools as part of their regular operation
+// References:
+//   - https://movabletype.org/news/2026/12/mt-933-released.html
+//   - https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html
+//   - https://corgea.com/research/movable-type-9-3-3-cve-2026-139968-unauthenticated-perl-code-injection-december-2026/
+//   - https://nvd.nist.gov/vuln/detail/CVE-2026-139968
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/14064315adbd3e43edfe20a538ac0497c947ac99/rules/linux/process_creation/proc_creation_lnx_susp_perl_web_user_child_process.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (InitiatingProcessFolderPath endswith "/perl" and (AccountName in~ ("apache", "http", "httpd", "lighttpd", "nginx", "www", "www-data", "wwwrun"))) and (((FolderPath endswith "/ash" or FolderPath endswith "/bash" or FolderPath endswith "/busybox" or FolderPath endswith "/csh" or FolderPath endswith "/dash" or FolderPath endswith "/ksh" or FolderPath endswith "/sh" or FolderPath endswith "/tcsh" or FolderPath endswith "/zsh") and (ProcessCommandLine contains "-c id" or ProcessCommandLine contains "-c \"id" or ProcessCommandLine contains ";id" or ProcessCommandLine contains "/dev/tcp/" or ProcessCommandLine contains "base64 " or ProcessCommandLine contains "cat /etc/" or ProcessCommandLine contains "crontab" or ProcessCommandLine contains "curl " or ProcessCommandLine contains "hostname" or ProcessCommandLine contains "id;" or ProcessCommandLine contains "ifconfig" or ProcessCommandLine contains "python" or ProcessCommandLine contains "uname" or ProcessCommandLine contains "wget " or ProcessCommandLine contains "whoami")) or ((FolderPath endswith "/curl" or FolderPath endswith "/hostname" or FolderPath endswith "/id" or FolderPath endswith "/nc" or FolderPath endswith "/ncat" or FolderPath endswith "/uname" or FolderPath endswith "/wget" or FolderPath endswith "/whoami") or FolderPath contains "/python"))

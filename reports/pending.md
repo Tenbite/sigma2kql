@@ -1,6 +1,6 @@
 # Pending rules run
 
-- Run: 2026-12-28 16:56 UTC
+- Run: 2026-12-29 15:16 UTC
 - Open pull requests checked: 300 (drafts skipped: 5)
 - Pull requests with converted rules: 145
 
@@ -8,15 +8,17 @@
 |---|---|
 | Converted and valid | 877 |
 | Failed validation | 4 |
-| Failed conversion | 605 |
+| Failed conversion | 606 |
 | Skipped (filters) | 188 |
 
 ## Not converted
 
+- #6875 `rules-emerging-threats/2026/Exploits/CVE-2026-139968/web_apache_exploit_cve_2026_139968_movable_type_malformed_header.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6875 `rules-emerging-threats/2026/Exploits/CVE-2026-139968/web_exploit_cve_2026_139968_movable_type_legacy_filter.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6874 `rules/cloud/aws/cloudtrail/aws_cloudtrail_kms_key_scheduled_for_deletion.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6872 `rules/web/webserver_generic/web_sql_injection_in_access_logs.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6868 `rules/application/kubernetes/audit/kubernetes_audit_exec_into_container.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6867 `rules/web/webserver_generic/web_sqlmap_waf_check.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6866 `rules-emerging-threats/2026/Exploits/CVE-2026-142748/web_iis_exploit_cve_2026_142748_vb_injection.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6866 `rules-emerging-threats/2026/Exploits/CVE-2026-142748/win_application_aspnet_exploit_cve_2026_142748.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6858 `rules-emerging-threats/2026/Malware/Remus/proxy_malware_remus_ethereum_gateway_c2_lookup.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6858 `rules-emerging-threats/2026/Malware/Remus/zeek_http_malware_remus_ethereum_contract_c2_lookup.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
@@ -621,4 +623,3 @@
 - #6440 `rules/cloud/aws/cloudtrail/aws_delete_saml_provider.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6439 `rules/cloud/azure/signin_logs/azure_signin_risky_interactive_hosting_asn.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6439 `rules/cloud/azure/signin_logs/azure_signin_spray_tooling_failed_auth.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6432 `rules/web/webserver_generic/web_path_traversal_exploitation_attempt.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
