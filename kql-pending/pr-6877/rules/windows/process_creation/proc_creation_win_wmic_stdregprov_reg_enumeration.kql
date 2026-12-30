@@ -1,0 +1,31 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6877 Sort ATT&CK tags alphabetically
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6877
+// Pull request author: frack113
+// Change: update to existing rule
+// Title: Registry Enumeration via WMI Stdregprov
+// Sigma ID: a0e417e2-2fa1-40da-b6d2-e094cd5e1191
+// Status: experimental | Level: medium
+// Author: Swachchhanda Shrawan Poudel (Nextron Systems)
+// Date: 2025-07-30 | Modified: 2026-06-19
+// ATT&CK: discovery, execution, T1012, T1047
+// Description: Detects the usage of wmic.exe to enumerate or read Windows registry via the WMI StdRegProv class
+//   read methods (EnumKey, EnumValues, GetStringValue, etc.). While registry reads are common,
+//   attackers may use this technique to perform reconnaissance and discover sensitive configuration
+//   values, credentials, or installed software. The use of WMI as an alternative to standard tools
+//   like reg.exe can indicate an attempt to evade detection focused on traditional registry query
+//   commands.
+// False positives:
+//   - Legitimate administrative activity
+// References:
+//   - https://trustedsec.com/blog/command-line-underdog-wmic-in-action
+//   - https://trustedsec.com/blog/wmi-for-script-kiddies
+//   - https://learn.microsoft.com/en-us/previous-versions/windows/desktop/regprov/stdregprov
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/1c8a9dcb11633246474f047d9c575d03d932fb77/rules/windows/process_creation/proc_creation_win_wmic_stdregprov_reg_enumeration.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "\\wmic.exe" or ProcessVersionInfoOriginalFileName =~ "wmic.exe") and ((ProcessCommandLine contains "stdregprov" and ProcessCommandLine contains "call") and (ProcessCommandLine contains "CheckAccess" or ProcessCommandLine contains "EnumKey" or ProcessCommandLine contains "EnumValues" or ProcessCommandLine contains "GetBinaryValue" or ProcessCommandLine contains "GetDWORDValue" or ProcessCommandLine contains "GetExpandedStringValue" or ProcessCommandLine contains "GetMultiStringValue" or ProcessCommandLine contains "GetQWORDValue" or ProcessCommandLine contains "GetSecurityDescriptor" or ProcessCommandLine contains "GetStringValue"))

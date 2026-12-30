@@ -1,0 +1,26 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6877 Sort ATT&CK tags alphabetically
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6877
+// Pull request author: frack113
+// Change: update to existing rule
+// Title: HackTool - SharPersist Execution
+// Sigma ID: 26488ad0-f9fd-4536-876f-52fea846a2e4
+// Status: test | Level: high
+// Author: Florian Roth (Nextron Systems)
+// Date: 2022-09-15 | Modified: 2023-02-04
+// ATT&CK: execution, persistence, privilege-escalation, T1053
+// Description: Detects the execution of the hacktool SharPersist - used to deploy various different kinds of
+//   persistence mechanisms
+// False positives:
+//   - Unknown
+// References:
+//   - https://www.mandiant.com/resources/blog/sharpersist-windows-persistence-toolkit
+//   - https://github.com/mandiant/SharPersist
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/1c8a9dcb11633246474f047d9c575d03d932fb77/rules/windows/process_creation/proc_creation_win_hktl_sharpersist.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "\\SharPersist.exe" or ProcessVersionInfoProductName =~ "SharPersist") or (ProcessCommandLine contains " -t schtask -c " or ProcessCommandLine contains " -t startupfolder -c ") or (ProcessCommandLine contains " -t reg -c " and ProcessCommandLine contains " -m add") or (ProcessCommandLine contains " -t service -c " and ProcessCommandLine contains " -m add") or (ProcessCommandLine contains " -t schtask -c " and ProcessCommandLine contains " -m add")

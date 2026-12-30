@@ -1,0 +1,26 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6877 Sort ATT&CK tags alphabetically
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6877
+// Pull request author: frack113
+// Change: update to existing rule
+// Title: Suspicious BitLocker Access Agent Update Utility Execution
+// Sigma ID: 9f38c1db-e2ae-40bf-81d0-5b68f73fb512
+// Status: experimental | Level: high
+// Author: andrewdanis, Swachchhanda Shrawan Poudel (Nextron Systems)
+// Date: 2025-10-18 | Modified: -
+// ATT&CK: lateral-movement, stealth, T1021.003, T1218
+// Description: Detects the execution of the BitLocker Access Agent Update Utility (baaupdate.exe) which is not
+//   a common parent process for other processes. Suspicious child processes spawned by baaupdate.exe
+//   could indicate an attempt at lateral movement via BitLocker DCOM & COM Hijacking.
+// False positives:
+//   - Unknown
+// References:
+//   - https://github.com/rtecCyberSec/BitlockMove
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/1c8a9dcb11633246474f047d9c575d03d932fb77/rules/windows/process_creation/proc_creation_win_baaupdate_susp_child_process.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where InitiatingProcessFolderPath endswith "\\baaupdate.exe" and (FolderPath endswith "\\bitsadmin.exe" or FolderPath endswith "\\cmd.exe" or FolderPath endswith "\\cscript.exe" or FolderPath endswith "\\mshta.exe" or FolderPath endswith "\\powershell_ise.exe" or FolderPath endswith "\\powershell.exe" or FolderPath endswith "\\regsvr32.exe" or FolderPath endswith "\\rundll32.exe" or FolderPath endswith "\\schtasks.exe" or FolderPath endswith "\\wmic.exe" or FolderPath endswith "\\wscript.exe")

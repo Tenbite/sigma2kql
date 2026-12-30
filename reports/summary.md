@@ -1,8 +1,8 @@
 # sigma2kql run summary
 
 - Target: `microsoft_xdr`
-- SigmaHQ commit: `7e5653f48a85fd2e12f79f2ead7451776e49dce0`
-- Last run: 2026-12-23 13:54 UTC (incremental)
+- SigmaHQ commit: `7421f5e4ffa9edc630c54fcd7dd34c57203ac1c8`
+- Last run: 2026-12-30 14:26 UTC (incremental)
 - Tools: pySigma 1.5.1, pySigma-backend-kusto 1.0.1, kusto-language 12.4.1
 - Validation schema: downloaded from https://xdrinternals.com/FullSchema-latest.json (218 tables) (see schema_drift.md)
 

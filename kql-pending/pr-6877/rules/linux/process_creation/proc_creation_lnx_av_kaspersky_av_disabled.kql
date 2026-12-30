@@ -1,0 +1,27 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6877 Sort ATT&CK tags alphabetically
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6877
+// Pull request author: frack113
+// Change: update to existing rule
+// Title: Kaspersky Endpoint Security Stopped Via CommandLine - Linux
+// Sigma ID: 36388120-b3f1-4ce9-b50b-280d9a7f4c04
+// Status: experimental | Level: high
+// Author: Milad Cheraghi
+// Date: 2025-10-18 | Modified: -
+// ATT&CK: defense-impairment, execution, T1685
+// Description: Detects execution of the Kaspersky init.d stop script on Linux systems either directly or via
+//   systemctl. This activity may indicate a manual interruption of the antivirus service by an
+//   administrator, or it could be a sign of potential tampering or evasion attempts by malicious
+//   actors.
+// False positives:
+//   - System administrator manually stopping Kaspersky services
+// References:
+//   - https://support.kaspersky.com/KES4Linux/12.0.0/en-US/197929.htm
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/1c8a9dcb11633246474f047d9c575d03d932fb77/rules/linux/process_creation/proc_creation_lnx_av_kaspersky_av_disabled.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "/systemctl" or FolderPath endswith "/bash" or FolderPath endswith "/sh") and (ProcessCommandLine contains "stop" and ProcessCommandLine contains "kesl")

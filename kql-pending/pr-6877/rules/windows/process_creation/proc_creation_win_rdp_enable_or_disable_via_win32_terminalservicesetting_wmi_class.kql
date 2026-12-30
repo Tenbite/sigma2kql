@@ -1,0 +1,30 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6877 Sort ATT&CK tags alphabetically
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6877
+// Pull request author: frack113
+// Change: update to existing rule
+// Title: RDP Enable or Disable via Win32_TerminalServiceSetting WMI Class
+// Sigma ID: 4b8f6d3a-9c5e-4f2a-a7d8-6b9c3e5f2a8d
+// Status: experimental | Level: medium
+// Author: Daniel Koifman (KoifSec), Swachchhanda Shrawan Poudel (Nextron Systems)
+// Date: 2025-11-15 | Modified: -
+// ATT&CK: execution, lateral-movement, T1021.001, T1047
+// Description: Detects enabling or disabling of Remote Desktop Protocol (RDP) using alternate methods such as
+//   WMIC or PowerShell. In PowerShell one-liner commands, the "SetAllowTSConnections" method of the
+//   "Win32_TerminalServiceSetting" class may be used to enable or disable RDP. In WMIC, the
+//   "rdtoggle" alias or "Win32_TerminalServiceSetting" class may be used for the same purpose.
+// False positives:
+//   - Legitimate system administrators enabling RDP for remote support
+//   - System configuration scripts during deployment
+// References:
+//   - https://www.trendmicro.com/en_gb/research/22/e/uncovering-a-kingminer-botnet-attack-using-trend-micro-managed-x.html
+//   - https://github.com/HackTricks-wiki/hacktricks/blob/72f20a3fa26775b932bd819f1824c6377802a768/src/windows-hardening/basic-cmd-for-pentesters.md#firewall
+//   - https://github.com/Lifailon/RSA/blob/rsa/Sources/RSA-1.4.1.ps1#L1468
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/1c8a9dcb11633246474f047d9c575d03d932fb77/rules/windows/process_creation/proc_creation_win_rdp_enable_or_disable_via_win32_terminalservicesetting_wmi_class.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where ((FolderPath endswith "\\wmic.exe" or FolderPath endswith "\\powershell.exe" or FolderPath endswith "\\pwsh.exe") or (ProcessVersionInfoOriginalFileName in~ ("wmic.exe", "PowerShell.EXE", "pwsh.dll"))) and (ProcessCommandLine contains "rdtoggle" or ProcessCommandLine contains "Win32_TerminalServiceSetting") and ProcessCommandLine contains "SetAllowTSConnections"

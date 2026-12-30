@@ -1,0 +1,29 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6877 Sort ATT&CK tags alphabetically
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6877
+// Pull request author: frack113
+// Change: update to existing rule
+// Title: OpenEDR Spawning Command Shell
+// Sigma ID: 7f3a9c2d-4e8b-4a7f-9d3e-5c6f8a9b2e1d
+// Status: experimental | Level: medium
+// Author: @kostastsale
+// Date: 2026-02-19 | Modified: -
+// ATT&CK: command-and-control, execution, lateral-movement, T1021.004, T1059.003, T1219
+// Description: Detects the OpenEDR ssh-shellhost.exe spawning a command shell (cmd.exe) or PowerShell with PTY
+//   (pseudo-terminal) capabilities. This may indicate remote command execution through OpenEDR's
+//   remote management features, which could be legitimate administrative activity or potential abuse
+//   of the remote access tool. Threat actors may leverage OpenEDR's remote shell capabilities to
+//   execute commands on compromised systems, facilitating lateral movement or other command-and-
+//   control operations.
+// False positives:
+//   - Legitimate use of OpenEDR for remote command execution
+// References:
+//   - https://kostas-ts.medium.com/detecting-abuse-of-openedrs-permissive-edr-trial-a-security-researcher-s-perspective-fc55bf53972c
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/1c8a9dcb11633246474f047d9c575d03d932fb77/rules/windows/process_creation/proc_creation_win_comodo_ssh_shellhost_cmd_spawn.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (InitiatingProcessFolderPath endswith "\\ITSMService.exe" and FolderPath endswith "\\ssh-shellhost.exe" and ProcessCommandLine contains "--pty") and (ProcessCommandLine contains "bash" or ProcessCommandLine contains "cmd" or ProcessCommandLine contains "powershell" or ProcessCommandLine contains "pwsh")

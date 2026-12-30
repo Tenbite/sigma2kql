@@ -1,0 +1,32 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6877 Sort ATT&CK tags alphabetically
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6877
+// Pull request author: frack113
+// Change: update to existing rule
+// Title: Windows Event Log Access Tampering Via Registry
+// Sigma ID: ba226dcf-d390-4642-b9af-b534872f1156
+// Status: experimental | Level: high
+// Author: X__Junior
+// Date: 2025-01-16 | Modified: 2025-08-16
+// ATT&CK: defense-impairment, persistence, privilege-escalation, T1112, T1547.001
+// Description: Detects changes to the Windows EventLog channel permission values. It focuses on changes to the
+//   Security Descriptor Definition Language (SDDL) string, as modifications to these values can
+//   restrict access to specific users or groups, potentially aiding in defense evasion by
+//   controlling who can view or modify a event log channel. Upon execution, the user shouldn't be
+//   able to access the event log channel via the event viewer or via utilities such as "Get-
+//   EventLog" or "wevtutil".
+// False positives:
+//   - Administrative activity, still unlikely
+// References:
+//   - https://www.atomicredteam.io/atomic-red-team/atomics/T1562.002#atomic-test-8---modify-event-log-channel-access-permissions-via-registry---powershell
+//   - https://www.youtube.com/watch?v=uSYvHUVU8xY
+//   - https://learn.microsoft.com/en-us/windows/win32/secauthz/security-descriptor-definition-language
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/1c8a9dcb11633246474f047d9c575d03d932fb77/rules/windows/registry/registry_set/registry_set_disable_windows_event_log_access.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 2 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where ((RegistryKey matches regex @"(?i)\\SYSTEM\\CurrentControlSet\\Services\\EventLog.*$" and RegistryKey endswith "\\CustomSD") or ((RegistryKey matches regex @"(?i)\\Policies\\Microsoft\\Windows\\EventLog.*$" or RegistryKey contains "\\Microsoft\\Windows\\CurrentVersion\\WINEVT\\Channels") and RegistryKey endswith "\\ChannelAccess")) and (RegistryValueData contains "D:(D;" or (RegistryValueData contains "D:(" and RegistryValueData contains ")(D;")) and (not((InitiatingProcessFolderPath =~ "C:\\Windows\\servicing\\TrustedInstaller.exe" or (InitiatingProcessFolderPath startswith "C:\\Windows\\WinSxS\\" and InitiatingProcessFolderPath endswith "\\TiWorker.exe")))) and (not((InitiatingProcessFolderPath =~ "" or isnull(InitiatingProcessFolderPath))))

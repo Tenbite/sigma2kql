@@ -1,0 +1,28 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6877 Sort ATT&CK tags alphabetically
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6877
+// Pull request author: frack113
+// Change: update to existing rule
+// Title: HackTool - GoldenDMSA Execution
+// Sigma ID: c41ec561-872d-469b-847c-1653ad19b45d
+// Status: experimental | Level: high
+// Author: Swachchhanda Shrawan Poudel (Nextron Systems)
+// Date: 2026-10-19 | Modified: -
+// ATT&CK: credential-access, persistence, privilege-escalation, T1098, T1110.001, T1558.003
+// Description: Detects execution of GoldenDMSA hacktool used for Directory Service Account manipulation.
+// False positives:
+//   - Unknown
+// References:
+//   - https://github.com/Semperis/GoldenDMSA
+//   - https://ipurple.team/2025/09/02/golden-dmsa/
+//   - https://www.semperis.com/blog/golden-dmsa-what-is-dmsa-authentication-bypass/
+//   - https://thehackernews.com/2025/07/critical-golden-dmsa-attack-in-windows.html
+//   - https://hacktricks.wiki/en/windows-hardening/active-directory-methodology/golden-dmsa-gmsa.html
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/1c8a9dcb11633246474f047d9c575d03d932fb77/rules/windows/process_creation/proc_creation_win_hktl_goldendmsa.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where FolderPath endswith "\\GoldenDMSA.exe" or ((ProcessCommandLine contains "wordlist" or ProcessCommandLine contains "bruteforce") and (ProcessCommandLine contains " -s " and ProcessCommandLine contains "S-1-5-21-" and ProcessCommandLine contains " -d " and ProcessCommandLine contains " -k "))

@@ -1,0 +1,28 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6877 Sort ATT&CK tags alphabetically
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6877
+// Pull request author: frack113
+// Change: update to existing rule
+// Title: Remote Access Tool - TacticalRMM Agent Registration to Potentially Attacker-Controlled Server
+// Sigma ID: 2db93a3f-3249-4f73-9e68-0e77a0f8ae7e
+// Status: experimental | Level: medium
+// Author: Ahmed Nosir (@egycondor)
+// Date: 2025-05-29 | Modified: -
+// ATT&CK: command-and-control, T1105, T1219
+// Description: Detects TacticalRMM agent installations where the --api, --auth, and related flags are used on
+//   the command line. These parameters configure the agent to connect to a specific RMM server with
+//   authentication, client ID, and site ID. This technique could indicate a threat actor attempting
+//   to register the agent with an attacker-controlled RMM infrastructure silently.
+// False positives:
+//   - Legitimate system administrator deploying TacticalRMM
+// References:
+//   - https://github.com/amidaware/tacticalrmm
+//   - https://apophis133.medium.com/powershell-script-tactical-rmm-installation-45afb639eff3
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/1c8a9dcb11633246474f047d9c575d03d932fb77/rules/windows/process_creation/proc_creation_win_remote_access_tools_tacticalrmm_agent_registration_via_cli.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where FolderPath contains "\\TacticalAgent\\tacticalrmm.exe" and (ProcessCommandLine contains "--api" and ProcessCommandLine contains "--auth" and ProcessCommandLine contains "--client-id" and ProcessCommandLine contains "--site-id" and ProcessCommandLine contains "--agent-type")

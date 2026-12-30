@@ -1,0 +1,27 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6877 Sort ATT&CK tags alphabetically
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6877
+// Pull request author: frack113
+// Change: update to existing rule
+// Title: Suspicious File Created by ArcSOC.exe
+// Sigma ID: e890acee-d488-420e-8f20-d9b19b3c3d43
+// Status: experimental | Level: high
+// Author: Micah Babinski
+// Date: 2025-11-25 | Modified: -
+// ATT&CK: command-and-control, execution, initial-access, persistence, stealth, T1105, T1127, T1133
+// Description: Detects instances where the ArcGIS Server process ArcSOC.exe, which hosts REST services running
+//   on an ArcGIS server, creates a file with suspicious file type, indicating that it may be an
+//   executable, script file, or otherwise unusual.
+// False positives:
+//   - Unlikely
+// References:
+//   - https://reliaquest.com/blog/threat-spotlight-inside-flax-typhoons-arcgis-compromise/
+//   - https://enterprise.arcgis.com/en/server/12.0/administer/windows/inside-an-arcgis-server-site.htm
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/1c8a9dcb11633246474f047d9c575d03d932fb77/rules/windows/file/file_event/file_event_win_arcsoc_susp_file_created.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceFileEvents
+| where InitiatingProcessFolderPath endswith "\\ArcSOC.exe" and (FolderPath endswith ".ahk" or FolderPath endswith ".aspx" or FolderPath endswith ".au3" or FolderPath endswith ".bat" or FolderPath endswith ".cmd" or FolderPath endswith ".dll" or FolderPath endswith ".exe" or FolderPath endswith ".hta" or FolderPath endswith ".js" or FolderPath endswith ".ps1" or FolderPath endswith ".py" or FolderPath endswith ".vbe" or FolderPath endswith ".vbs" or FolderPath endswith ".wsf")

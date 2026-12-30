@@ -1,0 +1,30 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6877 Sort ATT&CK tags alphabetically
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6877
+// Pull request author: frack113
+// Change: update to existing rule
+// Title: Registry Tampering by Potentially Suspicious Processes
+// Sigma ID: 7f4c43f9-b1a5-4c7d-b24a-b41bf3a3ebf2
+// Status: experimental | Level: medium
+// Author: Swachchhanda Shrawan Poudel (Nextron Systems)
+// Date: 2025-08-13 | Modified: 2026-04-14
+// ATT&CK: defense-impairment, execution, persistence, T1059.005, T1112
+// Description: Detects suspicious registry modifications made by suspicious processes such as script engine
+//   processes such as WScript, or CScript etc. These processes are rarely used for legitimate
+//   registry modifications, and their activity may indicate an attempt to modify the registry
+//   without using standard tools like regedit.exe or reg.exe, potentially for evasion and
+//   persistence.
+// False positives:
+//   - Some legitimate admin or install scripts may use these processes for registry modifications.
+// References:
+//   - https://www.nextron-systems.com/2025/07/29/detecting-the-most-popular-mitre-persistence-method-registry-run-keys-startup-folder/
+//   - https://www.linkedin.com/posts/mauricefielenbach_livingofftheland-redteam-persistence-activity-7344801774182051843-TE00/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/1c8a9dcb11633246474f047d9c575d03d932fb77/rules/windows/registry/registry_event/registry_event_susp_process_registry_modification.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 3 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where (InitiatingProcessFolderPath endswith "\\mshta.exe" or InitiatingProcessFolderPath endswith "\\wscript.exe" or InitiatingProcessFolderPath endswith "\\cscript.exe") and (not((RegistryValueData =~ "Binary Data" or isnull(RegistryValueData) or (InitiatingProcessFolderPath endswith "\\wscript.exe" and (RegistryKey matches regex @"(?i)SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Notifications\\Data.*$" or RegistryKey contains "\\Services\\bam\\State\\UserSettings\\S-1-" or RegistryKey matches regex @"(?i)Software\\Microsoft\\Windows Script\\Settings\\Telemetry\\wscript\.exe.*$" or RegistryKey matches regex @"(?i)Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings.*$")) or (InitiatingProcessFolderPath endswith "\\wscript.exe" and RegistryKey contains "\\wscript.exe"))))

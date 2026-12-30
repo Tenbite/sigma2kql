@@ -1,0 +1,27 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6877 Sort ATT&CK tags alphabetically
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6877
+// Pull request author: frack113
+// Change: update to existing rule
+// Title: Remote Access Tool - AnyDesk Incoming Connection
+// Sigma ID: d58ba5c6-0ed7-4b9d-a433-6878379efda9
+// Status: experimental | Level: medium
+// Author: @d4ns4n_ (Wuerth-Phoenix)
+// Date: 2024-09-02 | Modified: 2025-02-24
+// ATT&CK: command-and-control, persistence, T1219.002
+// Description: Detects incoming connections to AnyDesk. This could indicate a potential remote attacker trying
+//   to connect to a listening instance of AnyDesk and use it as potential command and control
+//   channel.
+// False positives:
+//   - Legitimate incoming connections (e.g. sysadmin activity). Most of the time I would expect outgoing connections (initiated locally).
+// References:
+//   - https://github.com/redcanaryco/atomic-red-team/blob/f339e7da7d05f6057fdfcdd3742bfcf365fee2a9/atomics/T1219/T1219.md#atomic-test-2---anydesk-files-detected-test-on-windows
+//   - https://asec.ahnlab.com/en/40263/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/1c8a9dcb11633246474f047d9c575d03d932fb77/rules/windows/network_connection/net_connection_win_remote_access_tools_anydesk_incoming_connection.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceNetworkEvents
+| where InitiatingProcessFolderPath endswith "\\AnyDesk.exe" or InitiatingProcessFolderPath endswith "\\AnyDeskMSI.exe"

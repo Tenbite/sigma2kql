@@ -1,0 +1,31 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6877 Sort ATT&CK tags alphabetically
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6877
+// Pull request author: frack113
+// Change: update to existing rule
+// Title: LiteLLM / TeamPCP Supply Chain Attack Indicators
+// Sigma ID: 36603778-030c-43c4-8cbb-cd3c1d1a80c7
+// Status: experimental | Level: high
+// Author: Swachchhanda Shrawan Poudel (Nextron Systems)
+// Date: 2026-03-30 | Modified: -
+// ATT&CK: collection, initial-access, persistence, privilege-escalation, T1195.002, T1543.002, T1560.001
+// Tags: detection.emerging-threats
+// Description: Detects process executions related to the backdoored versions of LiteLLM (v1.82.7 or v1.82.8).
+//   In March 2026, a supply chain attack was discovered involving the popular open-source LLM
+//   framework LiteLLM by Threat Actor TeamPCP. The malicious package harvests every credential on
+//   the system, encrypts and exfiltrates them, and installs a persistent C2 backdoor.
+// False positives:
+//   - Unknown
+// References:
+//   - https://novasky.io/hunts/hunting-litellm-supply-chain
+//   - https://www.virustotal.com/gui/file/71e35aef03099cd1f2d6446734273025a163597de93912df321ef118bf135238/
+//   - https://huskyhacks.io/posts/litellm-cred-stealer/
+//   - https://www.wiz.io/blog/threes-a-crowd-teampcp-trojanizes-litellm-in-continuation-of-campaign
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/1c8a9dcb11633246474f047d9c575d03d932fb77/rules-emerging-threats/2026/TA/TeamPCP/proc_creation_lnx_teampcp_litellm_supply_chain_attack_indicators.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath contains "/python3" and (ProcessCommandLine contains "exec(base64.b64decode('aW1wb3J0" and ProcessCommandLine contains "kI2NF9TQ1JJUFQgPSAiYV")) or (FolderPath endswith "/tar" and (ProcessCommandLine contains "tpcp.tar.gz" and ProcessCommandLine contains "payload.enc" and ProcessCommandLine contains "session.key.enc")) or (FolderPath endswith "/curl" and (ProcessCommandLine contains "models.litellm.cloud" and ProcessCommandLine contains "X-Filename: tpcp.tar.gz")) or (InitiatingProcessFolderPath contains "/python3" and (ProcessCommandLine contains "systemctl" and ProcessCommandLine contains "--user" and ProcessCommandLine contains "sysmon"))
