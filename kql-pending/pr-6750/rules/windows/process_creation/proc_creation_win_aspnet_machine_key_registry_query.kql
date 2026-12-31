@@ -1,0 +1,30 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6750 Add ASP.NET machine key discovery and registry-access detections
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6750
+// Pull request author: 4ndr3w6
+// Change: new rule
+// Title: Potential ASP.NET Machine Key Registry Query Via Reg Or PowerShell
+// Sigma ID: befd95a2-05ca-43c5-8844-8acb247867b3
+// Status: experimental | Level: medium
+// Author: Andrew Schwartz (@4ndr3w6), Huntress Labs
+// Date: 2026-12-18 | Modified: -
+// ATT&CK: credential-access, T1552.002
+// Description: Detects "reg.exe" or PowerShell reading the ASP.NET "AutoGenKeys" registry path that holds the
+//   auto-generated machine key material. Accessing this key discloses the ViewState signing and
+//   encryption keys, which an attacker can use to forge a malicious "__VIEWSTATE" payload leading to
+//   remote code execution via deserialization.
+// False positives:
+//   - An administrator or diagnostic tooling inspecting ASP.NET machine-key configuration
+// References:
+//   - https://hexastrike.com/resources/blog/dfir/asp-net-machine-keys-why-a-patched-iis-server-can-stay-open/
+//   - https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet
+//   - https://www.slcyber.io/research/nemesiis-writeup
+//   - https://www.sophos.com/en-us/blog/nemesiis-exploitation-targets-asp-net-machine-keys
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/1697fb189af592f763b2560f511bc14c564b8971/rules/windows/process_creation/proc_creation_win_aspnet_machine_key_registry_query.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where ((FolderPath endswith "\\reg.exe" or FolderPath endswith "\\powershell.exe" or FolderPath endswith "\\pwsh.exe") or (ProcessVersionInfoOriginalFileName in~ ("reg.exe", "powershell.exe", "pwsh.dll"))) and ((ProcessCommandLine contains " query " or ProcessCommandLine contains "Get-Item " or ProcessCommandLine contains "Get-ItemProperty " or ProcessCommandLine contains "[Microsoft.Win32.Registry]::") and (ProcessCommandLine contains "ASP.NET" and ProcessCommandLine contains "AutoGenKeys"))

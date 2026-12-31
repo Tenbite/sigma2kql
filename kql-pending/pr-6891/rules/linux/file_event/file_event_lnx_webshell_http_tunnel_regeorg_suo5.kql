@@ -1,0 +1,35 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6891 new: Tunnelling Tools - 13 rules for reverse tunnels, relay networks and overlay VPN clients
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6891
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential ReGeorg Or Suo5 HTTP Tunnel Webshell File Creation - Linux
+// Sigma ID: 19437dc1-6fcf-4889-84f9-78d429c5d98b
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-13 | Modified: -
+// ATT&CK: command-and-control, persistence, T1090, T1505.003, T1572
+// Description: Detects the creation by a web server or application server process of a file carrying one of the
+//   default names of the server-side components of the reGeorg, Neo-reGeorg and suo5 HTTP tunnelling
+//   tools ("tunnel.php", "tunnel.nosocket.php", "tunnel.jsp", "tunnel.jspx", "tunnel.aspx",
+//   "tunnel.ashx", "suo5.jsp", "suo5.jspx", "suo5.php", "suo5.aspx") inside a web content directory.
+//   These web shells turn a compromised web server into a SOCKS proxy. This is the Linux counterpart
+//   of the Windows file creation rule; the web server access log rule only covers reGeorg request
+//   patterns.
+// False positives:
+//   - Web applications that legitimately ship a page named "tunnel" (some VPN or proxy management portals)
+// References:
+//   - https://github.com/LOTTunnels/LOTTunnels.github.io/blob/d6fc42602ff543595b49b6f735f1e353be66bc35/_lottunnels/Binaries/neo-regeorg.md
+//   - https://github.com/LOTTunnels/LOTTunnels.github.io/blob/d6fc42602ff543595b49b6f735f1e353be66bc35/_lottunnels/Binaries/regeorg.md
+//   - https://github.com/LOTTunnels/LOTTunnels.github.io/blob/d6fc42602ff543595b49b6f735f1e353be66bc35/_lottunnels/Binaries/suo5.md
+//   - https://github.com/L-codes/Neo-reGeorg/blob/5357264a5bdd13d50eb9d845bc6e86556b533d0b/README-en.md
+//   - https://github.com/sensepost/reGeorg/blob/1ca54c2a6ab22ded150d04cff8fdb796990b1ced/README.md
+//   - https://github.com/zema1/suo5/blob/6904c18e276c2dc36250838d68135a5893c4f66b/README.md
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/783db25f49f82c8ec444242fbb2b5293b6a80cff/rules/linux/file_event/file_event_lnx_webshell_http_tunnel_regeorg_suo5.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceFileEvents
+| where ((InitiatingProcessFolderPath endswith "/apache2" or InitiatingProcessFolderPath endswith "/httpd" or InitiatingProcessFolderPath endswith "/nginx" or InitiatingProcessFolderPath endswith "/java") or InitiatingProcessFolderPath contains "/php") and (FolderPath endswith "/tunnel.php" or FolderPath endswith "/tunnel.nosocket.php" or FolderPath endswith "/tunnel.jsp" or FolderPath endswith "/tunnel.jspx" or FolderPath endswith "/tunnel.aspx" or FolderPath endswith "/tunnel.ashx" or FolderPath endswith "/suo5.jsp" or FolderPath endswith "/suo5.jspx" or FolderPath endswith "/suo5.php" or FolderPath endswith "/suo5.aspx") and (FolderPath contains "/var/www/" or FolderPath contains "/srv/www/" or FolderPath contains "/usr/share/nginx/" or FolderPath contains "/htdocs/" or FolderPath contains "/webapps/")

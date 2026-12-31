@@ -1,0 +1,31 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6890 new: The Gentlemen Ransomware - 7 rules for affiliate tooling and pre-encryption activity
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6890
+// Pull request author: elhoim
+// Change: new rule
+// Title: Suspicious Bulk Force Stop Of Hyper-V Virtual Machines Via PowerShell
+// Sigma ID: 4340f78c-ad2c-4b66-b30c-7e039a1260cd
+// Status: experimental | Level: high
+// Author: elhoim
+// Date: 2026-11-10 | Modified: -
+// ATT&CK: impact, T1529
+// Description: Detects a PowerShell command line that pipes the Hyper-V "Get-VM" inventory into "Stop-VM", or
+//   runs "Stop-VM *", with the "-TurnOff" switch (or an abbreviation such as "-T"), which hard
+//   powers off every virtual machine on the host at once without a guest shutdown. Ransomware
+//   affiliates run this one-liner on Hyper-V hosts right before encrypting the virtual disk files,
+//   because running VMs keep their VHDX files locked. Administrators stop individual machines or use
+//   graceful shutdowns; a forced bulk power-off of all VMs is a strong pre-encryption indicator.
+// False positives:
+//   - Host maintenance scripts that hard power off all virtual machines before a planned host shutdown
+// References:
+//   - https://securelist.com/the-gentlemen-raas/120447/
+//   - https://learn.microsoft.com/en-us/powershell/module/hyper-v/stop-vm
+//   - https://github.com/ByteRay-Labs/Query-Hub/blob/a453fcb09118894840a4e00b0db0f9807ba8441d/queries/the_gentlemen_raas_custom_backdoors_and_evolving_tactics.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/e1472ebe9d7e27f18519839c4968d9e77940e9d4/rules/windows/process_creation/proc_creation_win_powershell_hyperv_bulk_vm_force_stop.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where ProcessCommandLine contains "Stop-VM" and ProcessCommandLine matches regex "(?i)\\s[-–—―]t(?:u(?:r(?:n(?:o(?:f(?:f)?)?)?)?)?)?(?:[\\s:;|)}\"']|$)" and (ProcessCommandLine contains "Get-VM" or ProcessCommandLine matches regex "(?i)Stop-VM\\s(?:.*[\\s:])?[\"']?\\*[\"']?(?:[\\s;|)}\"']|$)")

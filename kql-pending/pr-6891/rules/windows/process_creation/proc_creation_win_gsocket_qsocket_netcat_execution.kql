@@ -1,0 +1,33 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6891 new: Tunnelling Tools - 13 rules for reverse tunnels, relay networks and overlay VPN clients
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6891
+// Pull request author: elhoim
+// Change: new rule
+// Title: Suspicious Global Socket Or QSocket Netcat Execution
+// Sigma ID: 2a5742d2-0f49-4881-8cea-a94cf5c95260
+// Status: experimental | Level: high
+// Author: elhoim
+// Date: 2026-11-13 | Modified: -
+// ATT&CK: command-and-control, T1095, T1572
+// Description: Detects the execution of the Global Socket (gs-netcat) or QSocket (qs-netcat, qs-lite, qs-proxy)
+//   tools. The rule matches their default binary names. When the binary is renamed, it matches their
+//   characteristic command line: a shared secret (-s) combined with the listen (-l) and interactive
+//   (-i) options, given separately or clustered (-li, -il). These tools connect two hosts behind NAT
+//   or a firewall through a public relay network using only a shared secret, and provide interactive
+//   reverse shells, port forwarding and file transfer without any listening port.
+// False positives:
+//   - Authorised use of the Global Socket or QSocket toolkits by administrators
+//   - Other netcat-like tools or scripts using the same option letters (-s source address, -l listen, -i interval)
+// References:
+//   - https://github.com/LOTTunnels/LOTTunnels.github.io/blob/d6fc42602ff543595b49b6f735f1e353be66bc35/_lottunnels/Binaries/gsocket.md
+//   - https://github.com/LOTTunnels/LOTTunnels.github.io/blob/d6fc42602ff543595b49b6f735f1e353be66bc35/_lottunnels/Binaries/qsocket.md
+//   - https://github.com/hackerschoice/gsocket/blob/95f814d46a713c024bc79ba7a816fd4cdb0d624a/README.md
+//   - https://github.com/qsocket/qs-netcat/blob/862755ec74d1bf713b5850c7fbf545b9ec41caeb/README.md
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/783db25f49f82c8ec444242fbb2b5293b6a80cff/rules/windows/process_creation/proc_creation_win_gsocket_qsocket_netcat_execution.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "\\gs-netcat.exe" or FolderPath endswith "\\gsocket.exe" or FolderPath endswith "\\qs-netcat.exe" or FolderPath endswith "\\qs-lite.exe" or FolderPath endswith "\\qs-proxy.exe") or (ProcessCommandLine contains " -s " and (((ProcessCommandLine contains " -l " or ProcessCommandLine endswith " -l") and (ProcessCommandLine contains " -i " or ProcessCommandLine endswith " -i")) or ((ProcessCommandLine contains " -li " or ProcessCommandLine contains " -il ") or (ProcessCommandLine endswith " -li" or ProcessCommandLine endswith " -il"))) and (not((FolderPath in~ ("C:\\Windows\\System32\\curl.exe", "C:\\Windows\\System32\\OpenSSH\\ssh.exe", "C:\\Windows\\SysWOW64\\curl.exe")))))

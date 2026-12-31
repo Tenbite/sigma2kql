@@ -1,0 +1,34 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6895 Add Linux anacron backdoor detections (CVE-2026-159651)
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6895
+// Pull request author: shahzaibjanjua25
+// Change: new rule
+// Title: Unexpected Child Process Of Anacron
+// Sigma ID: f88a3e5c-77d8-43f8-9cc9-f234461f6ec7
+// Status: experimental | Level: medium
+// Author: Shah Zaib Sajid
+// Date: 2026-12-31 | Modified: -
+// ATT&CK: persistence, T1053.003
+// Tags: detection.threat-hunting
+// Description: Detects anacron spawning a child process that is not part of its documented job-execution or
+//   mail-notification path. The CVE-2026-159651 backdoor in the Debian anacron package (versions
+//   2.3-46 through 2.3-53) repurposes the mailer execution path: when a 4096-byte trigger file in
+//   /tmp matches a hardcoded SHA-256 digest, run_job forks and calls execl as root, while a modified
+//   loop condition in main.c suppresses the job from anacron's own log output. The process tree is
+//   therefore the only host-level signal that survives the log suppression, because the resulting
+//   child is still parented to anacron.
+// False positives:
+//   - Locally written anacron jobs that invoke an interpreter or binary directly rather than through a shell wrapper. Enumerate /etc/anacrontab and /etc/cron.{daily,weekly,monthly} on the fleet before deployment and add the legitimate job targets as filters; the three filters shipped here cover the distribution defaults only.
+//   - Mail transfer agents other than those listed, or a site-local mail wrapper script. Identify the configured MTA from /etc/anacrontab and the sendmail alternatives link, then extend filter_main_mailer.
+//   - Monitoring or configuration-management agents that invoke anacron directly for testing, which can produce an unusual process tree during the validation run. Correlate with the agent's own activity window.
+// References:
+//   - https://nvd.nist.gov/vuln/detail/CVE-2026-159651
+//   - https://www.openwall.com/lists/oss-security/2026/12/24/1
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/deb7c138c59d47221f996db9d2271a5068b5c573/rules/linux/process_creation/proc_creation_lnx_anacron_unexpected_child.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where InitiatingProcessFolderPath endswith "/anacron" and (not(((FolderPath endswith "/sh" or FolderPath endswith "/bash" or FolderPath endswith "/dash" or FolderPath endswith "/run-parts") or (FolderPath endswith "/sendmail" or FolderPath endswith "/sendmail.postfix" or FolderPath endswith "/exim4" or FolderPath endswith "/mail" or FolderPath endswith "/mailx" or FolderPath endswith "/msmtp") or (FolderPath endswith "/flock" or FolderPath endswith "/nice" or FolderPath endswith "/ionice"))))

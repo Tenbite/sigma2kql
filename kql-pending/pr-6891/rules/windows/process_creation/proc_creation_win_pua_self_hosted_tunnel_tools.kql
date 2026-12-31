@@ -1,0 +1,37 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6891 new: Tunnelling Tools - 13 rules for reverse tunnels, relay networks and overlay VPN clients
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6891
+// Pull request author: elhoim
+// Change: new rule
+// Title: PUA - Self-Hosted Tunnel Tool Execution
+// Sigma ID: 6ea612b9-af21-4d7f-b07d-56e55b7c4c22
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: command-and-control, T1090, T1095, T1572
+// Description: Detects the execution of self-hosted TCP, SOCKS and WebSocket tunnelling tools. Most tools are
+//   matched by their image name combined with their forwarding arguments, others by distinctive
+//   arguments alone. GOST is matched with "-L" and rtcp:// or rudp:// listeners, or "-F" and relay+
+//   or socks5+ forward chains such as relay+tls://. Wstunnel is matched with "client" or "server"
+//   and a ws:// or wss:// endpoint. Bore is matched with "local ... --to". Shootback is matched with
+//   "slaver.py -m ... -t". These tools forward internal services to a server controlled by the
+//   operator and are used by numerous intrusion sets (Cadet Blizzard, MirrorFace, Octo Tempest,
+//   MuddyWater, Volt Typhoon) to reach RDP, SMB or SSH inside the victim network.
+// False positives:
+//   - Administrators or developers using these tools for legitimate port forwarding or lab access
+// References:
+//   - https://github.com/LOTTunnels/LOTTunnels.github.io/blob/d6fc42602ff543595b49b6f735f1e353be66bc35/_lottunnels/Binaries/gost.md
+//   - https://github.com/LOTTunnels/LOTTunnels.github.io/blob/d6fc42602ff543595b49b6f735f1e353be66bc35/_lottunnels/Binaries/wstunnel.md
+//   - https://github.com/LOTTunnels/LOTTunnels.github.io/blob/d6fc42602ff543595b49b6f735f1e353be66bc35/_lottunnels/Binaries/shootback.md
+//   - https://github.com/LOTTunnels/LOTTunnels.github.io/blob/d6fc42602ff543595b49b6f735f1e353be66bc35/_lottunnels/Binaries/bore.md
+//   - https://www.microsoft.com/en-us/security/blog/2023/10/25/octo-tempest-crosses-boundaries-to-facilitate-extortion-encryption-and-destruction/
+//   - https://www.microsoft.com/en-us/security/blog/2023/06/14/cadet-blizzard-emerges-as-a-novel-and-distinct-russian-threat-actor/
+//   - https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/783db25f49f82c8ec444242fbb2b5293b6a80cff/rules/windows/process_creation/proc_creation_win_pua_self_hosted_tunnel_tools.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where ((FolderPath endswith "\\gost.exe" and (ProcessCommandLine contains " -L" or ProcessCommandLine contains " -F")) or (ProcessCommandLine contains " -L=rtcp://" or ProcessCommandLine contains " -L rtcp://" or ProcessCommandLine contains " -L=rudp://" or ProcessCommandLine contains " -L rudp://" or ProcessCommandLine contains " -F=relay+" or ProcessCommandLine contains " -F relay+" or ProcessCommandLine contains " -F=socks5+" or ProcessCommandLine contains " -F socks5+")) or (FolderPath endswith "\\wstunnel.exe" and (ProcessCommandLine contains " client " or ProcessCommandLine contains " server ")) or ((ProcessCommandLine contains " client " or ProcessCommandLine contains " server ") and (ProcessCommandLine contains " ws://" or ProcessCommandLine contains " wss://") and (ProcessCommandLine contains " -L " or ProcessCommandLine contains " -R " or ProcessCommandLine contains "--local-to-remote" or ProcessCommandLine contains "--remote-to-local" or ProcessCommandLine contains " server ws")) or (FolderPath endswith "\\bore.exe" and (ProcessCommandLine contains " local " and ProcessCommandLine contains " --to ")) or (ProcessCommandLine contains "slaver.py" and ProcessCommandLine contains " -m " and ProcessCommandLine contains " -t ")

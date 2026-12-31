@@ -3,13 +3,65 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-12-30 14:38 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2026-12-31 14:50 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
 
-## [#6885](https://github.com/SigmaHQ/sigma/pull/6885) fix: Potential System DLL Sideloading From Non System Locations - coredpus.dll typo
+## [#6895](https://github.com/SigmaHQ/sigma/pull/6895) Add Linux anacron backdoor detections (CVE-2026-159651)
 
 | Rule | Change | Level |
 |---|---|---|
-| [Potential System DLL Sideloading From Non System Locations](pr-6885/rules/windows/image_load/image_load_side_load_from_non_system_location.kql) | update to existing rule | high |
+| [Anacron Backdoor Trigger File Creation - CVE-2026-159651](pr-6895/rules/linux/file_event/file_event_lnx_anacron_backdoor_trigger_file.kql) | new rule | high |
+| [Unexpected Child Process Of Anacron](pr-6895/rules/linux/process_creation/proc_creation_lnx_anacron_unexpected_child.kql) | new rule | medium |
+
+## [#6894](https://github.com/SigmaHQ/sigma/pull/6894) Fix: Linux Logs Clearing Attempts - sysstat filter
+
+| Rule | Change | Level |
+|---|---|---|
+| [Linux Logs Clearing Attempts](pr-6894/rules/linux/process_creation/proc_creation_lnx_clear_logs.kql) | update to existing rule | medium |
+
+## [#6893](https://github.com/SigmaHQ/sigma/pull/6893) new: Potential CVE-2026-136270 Exploitation - OUTPUT_CHARSET Set to UTF-7
+
+| Rule | Change | Level |
+|---|---|---|
+| [Potential CVE-2026-136270 Exploitation - OUTPUT_CHARSET Set to UTF-7](pr-6893/rules-emerging-threats/2026/Exploits/CVE-2026-136270/proc_creation_lnx_exploit_cve_2026_136270_glibc_lpe.kql) | new rule | high |
+
+## [#6892](https://github.com/SigmaHQ/sigma/pull/6892) New Rules: ESXi VM Termination via Esxcli/Vim-Cmd & Reverse Proxy Tunneling via Chisel/Plink
+
+| Rule | Change | Level |
+|---|---|---|
+| [Forced Virtual Machine Termination via Esxcli or Vim-Cmd](pr-6892/rules/linux/process_creation/proc_creation_lnx_esxi_vm_termination.kql) | new rule | high |
+| [Reverse Proxy Tunneling via Chisel or Plink](pr-6892/rules/linux/process_creation/proc_creation_win_proxy_tunneling_chisel_plink.kql) | new rule | high |
+
+## [#6891](https://github.com/SigmaHQ/sigma/pull/6891) new: Tunnelling Tools - 13 rules for reverse tunnels, relay networks and overlay VPN clients
+
+| Rule | Change | Level |
+|---|---|---|
+| [Potential ReGeorg Or Suo5 HTTP Tunnel Webshell File Creation - Linux](pr-6891/rules/linux/file_event/file_event_lnx_webshell_http_tunnel_regeorg_suo5.kql) | new rule | medium |
+| [Suspicious Global Socket Or QSocket Netcat Execution - Linux](pr-6891/rules/linux/process_creation/proc_creation_lnx_gsocket_qsocket_netcat_execution.kql) | new rule | high |
+| [HackTool - ReGeorg, Neo-reGeorg Or Suo5 Client Execution - Linux](pr-6891/rules/linux/process_creation/proc_creation_lnx_hktl_regeorg_neoreg_suo5_client.kql) | new rule | high |
+| [Potential ReGeorg Or Suo5 HTTP Tunnel Webshell File Creation](pr-6891/rules/windows/file/file_event/file_event_win_webshell_http_tunnel_regeorg_suo5.kql) | new rule | medium |
+| [Suspicious Global Socket Or QSocket Netcat Execution](pr-6891/rules/windows/process_creation/proc_creation_win_gsocket_qsocket_netcat_execution.kql) | new rule | high |
+| [HackTool - ReGeorg, Neo-reGeorg Or Suo5 Client Execution - Windows](pr-6891/rules/windows/process_creation/proc_creation_win_hktl_regeorg_neoreg_suo5_client.kql) | new rule | high |
+| [HackTool - Yuze Tunneling Tool Execution](pr-6891/rules/windows/process_creation/proc_creation_win_hktl_yuze_tunneling_tool.kql) | new rule | high |
+| [Potential Overlay VPN Enrolment Or Service Exposure Via Command Line](pr-6891/rules/windows/process_creation/proc_creation_win_overlay_vpn_enrolment_or_exposure.kql) | new rule | medium |
+| [PUA - Self-Hosted Tunnel Tool Execution](pr-6891/rules/windows/process_creation/proc_creation_win_pua_self_hosted_tunnel_tools.kql) | new rule | medium |
+
+## [#6890](https://github.com/SigmaHQ/sigma/pull/6890) new: The Gentlemen Ransomware - 7 rules for affiliate tooling and pre-encryption activity
+
+| Rule | Change | Level |
+|---|---|---|
+| [HackTool - SharpADWS Execution](pr-6890/rules/windows/process_creation/proc_creation_win_hktl_sharpadws_execution.kql) | new rule | high |
+| [Potential Security Software Removal Via Kaspersky Removal Tool](pr-6890/rules/windows/process_creation/proc_creation_win_kavremover_execution.kql) | new rule | medium |
+| [Suspicious Bulk Force Stop Of Hyper-V Virtual Machines Via PowerShell](pr-6890/rules/windows/process_creation/proc_creation_win_powershell_hyperv_bulk_vm_force_stop.kql) | new rule | high |
+| [Potential PsExec Download From Live Sysinternals Via Command Line](pr-6890/rules/windows/process_creation/proc_creation_win_psexec_download_from_live_sysinternals.kql) | new rule | medium |
+| [PUA - OpenArk Or Windows Kernel Explorer Execution](pr-6890/rules/windows/process_creation/proc_creation_win_pua_openark_windows_kernel_explorer_execution.kql) | new rule | medium |
+| [Potential Domain Reconnaissance Preparation Via RSAT Active Directory Tools Installation](pr-6890/rules/windows/process_creation/proc_creation_win_rsat_ad_tools_installation_via_cli.kql) | new rule | medium |
+| [Suspicious Deletion Of Defender Support Or RDP Log Files Via Command Line](pr-6890/rules/windows/process_creation/proc_creation_win_susp_defender_support_rdp_log_deletion.kql) | new rule | high |
+
+## [#6887](https://github.com/SigmaHQ/sigma/pull/6887) Exclude IPv4 and IPv6 loopback destinations from Linux Reverse Shell Indicator
+
+| Rule | Change | Level |
+|---|---|---|
+| [Linux Reverse Shell Indicator](pr-6887/rules/linux/network_connection/net_connection_lnx_back_connect_shell_dev.kql) | update to existing rule | critical |
 
 ## [#6882](https://github.com/SigmaHQ/sigma/pull/6882) Fix dump file extension documentation in archive detection rules
 
@@ -17,12 +69,6 @@ Rebuilt 2026-12-30 14:38 UTC from 300 open pull requests. When a pull request is
 |---|---|---|
 | [7Zip Compressing Dump Files](pr-6882/rules/windows/process_creation/proc_creation_win_7zip_exfil_dmp_files.kql) | update to existing rule | medium |
 | [Winrar Compressing Dump Files](pr-6882/rules/windows/process_creation/proc_creation_win_winrar_exfil_dmp_files.kql) | update to existing rule | medium |
-
-## [#6879](https://github.com/SigmaHQ/sigma/pull/6879) Fix `Potential Exploitation of CVE-2024-3094 - Suspicious SSH Child Process` firing on every SSH login on Debian and Ubuntu
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potential Exploitation of CVE-2024-3094 - Suspicious SSH Child Process](pr-6879/rules-emerging-threats/2024/Exploits/CVE-2024-3094/proc_creation_lnx_exploit_cve_2024_3094_sshd_child_process.kql) | update to existing rule | high |
 
 ## [#6878](https://github.com/SigmaHQ/sigma/pull/6878) fix: Windows Suspicious Child Process from Node.js - React2Shell - correct the escaping of the node_modules path
 
@@ -799,6 +845,8 @@ Rebuilt 2026-12-30 14:38 UTC from 300 open pull requests. When a pull request is
 
 | Rule | Change | Level |
 |---|---|---|
+| [Hidden File Made Executable](pr-6865/rules/linux/process_creation/proc_creation_lnx_susp_hidden_file_made_executable.kql) | new rule | medium |
+| [Password Piped From Echo Into Sudo Reading Its Password From Stdin](pr-6865/rules/linux/process_creation/proc_creation_lnx_susp_password_piped_to_sudo.kql) | new rule | high |
 | [Shell Authenticity Check By SSH Honeypot Filter Script](pr-6865/rules/linux/process_creation/proc_creation_lnx_susp_ssh_honeypot_filter_script.kql) | new rule | high |
 
 ## [#6864](https://github.com/SigmaHQ/sigma/pull/6864) fix: Add Debugger Entry To AeDebug For Persistence - match the debugger command line
@@ -1176,15 +1224,6 @@ Rebuilt 2026-12-30 14:38 UTC from 300 open pull requests. When a pull request is
 | [Suspicious Electron Binary Execution Via ELECTRON_RUN_AS_NODE - Linux](pr-6824/rules/linux/process_creation/proc_creation_lnx_susp_electron_run_as_node.kql) | new rule | medium |
 | [Suspicious Electron Binary Execution Via ELECTRON_RUN_AS_NODE](pr-6824/rules/windows/process_creation/proc_creation_win_susp_electron_run_as_node.kql) | new rule | medium |
 
-## [#6822](https://github.com/SigmaHQ/sigma/pull/6822) new: RNSMWARE ransomware and NemesIIS Autohunt worm and loader rules
-
-| Rule | Change | Level |
-|---|---|---|
-| [NemesIIS Autohunt Loader File Indicators](pr-6822/rules-emerging-threats/2026/Malware/NemesIIS-Autohunt/file_event_win_malware_nemesiis_autohunt_loader_indicators.kql) | new rule | high |
-| [NemesIIS Autohunt Worm And Loader Scheduled Task Creation](pr-6822/rules-emerging-threats/2026/Malware/NemesIIS-Autohunt/proc_creation_win_malware_nemesiis_autohunt_schtasks_persistence.kql) | new rule | high |
-| [RNSMWARE Ransomware File Indicators](pr-6822/rules-emerging-threats/2026/Malware/RNSMWARE-Ransomware/file_event_win_malware_rnsmware_ransomware_indicators.kql) | new rule | high |
-| [RNSMWARE Ransomware Pre-Encryption Commands](pr-6822/rules-emerging-threats/2026/Malware/RNSMWARE-Ransomware/proc_creation_win_malware_rnsmware_ransomware_pre_encryption.kql) | new rule | high |
-
 ## [#6821](https://github.com/SigmaHQ/sigma/pull/6821) new: Potential Telnet Reverse Shell Execution
 
 | Rule | Change | Level |
@@ -1388,10 +1427,11 @@ Rebuilt 2026-12-30 14:38 UTC from 300 open pull requests. When a pull request is
 
 | Rule | Change | Level |
 |---|---|---|
-| [ASP.NET Machine Key Registry Access](pr-6750/rules/windows/builtin/security/win_security_aspnet_machine_key_registry_access.kql) | new rule | medium |
-| [ASP.NET Machine Key Discovery Via Admin Tooling](pr-6750/rules/windows/process_creation/proc_creation_win_aspnet_machine_key_discovery_tooling.kql) | new rule | medium |
-| [Findstr Search For ASP.NET Machine Key Values](pr-6750/rules/windows/process_creation/proc_creation_win_findstr_aspnet_machine_key.kql) | new rule | medium |
-| [Reg.EXE Query Of ASP.NET Machine Keys](pr-6750/rules/windows/process_creation/proc_creation_win_reg_query_aspnet_machine_keys.kql) | new rule | medium |
+| [Potential ASP.NET Machine Key Registry Access](pr-6750/rules/windows/builtin/security/win_security_aspnet_machine_key_registry_access.kql) | new rule | medium |
+| [ASP.NET Machine Key Discovery Via Appcmd](pr-6750/rules/windows/process_creation/proc_creation_win_appcmd_aspnet_machine_key_discovery.kql) | new rule | high |
+| [Potential ASP.NET Machine Key Discovery Via Config File Search](pr-6750/rules/windows/process_creation/proc_creation_win_aspnet_machine_key_config_file_search.kql) | new rule | medium |
+| [Potential ASP.NET Machine Key Registry Query Via Reg Or PowerShell](pr-6750/rules/windows/process_creation/proc_creation_win_aspnet_machine_key_registry_query.kql) | new rule | medium |
+| [ASP.NET Machine Key Discovery Via Aspnet_Regiis](pr-6750/rules/windows/process_creation/proc_creation_win_aspnet_regiis_machine_key_discovery.kql) | new rule | high |
 
 ## [#6749](https://github.com/SigmaHQ/sigma/pull/6749) Add Windows detection rules for credential access and lateral movement
 
@@ -2304,39 +2344,4 @@ Rebuilt 2026-12-30 14:38 UTC from 300 open pull requests. When a pull request is
 | Rule | Change | Level |
 |---|---|---|
 | [Azazel Ransom Note Creation - Linux](pr-6452/rules-emerging-threats/2026/TA/Azazel/file_event_lnx_azazel_ransom_note.kql) | new rule | high |
-
-## [#6451](https://github.com/SigmaHQ/sigma/pull/6451) Add macOS encoded payload piped to shell rule
-
-| Rule | Change | Level |
-|---|---|---|
-| [Suspicious Encoded Payload Piped To Shell - macOS](pr-6451/rules/macos/process_creation/proc_creation_macos_susp_encoded_payload_piped_to_shell.kql) | new rule | medium |
-
-## [#6450](https://github.com/SigmaHQ/sigma/pull/6450) Expand macOS keychain credential access coverage
-
-| Rule | Change | Level |
-|---|---|---|
-| [Credentials from Password Stores - Keychain](pr-6450/rules/macos/process_creation/proc_creation_macos_creds_from_keychain.kql) | update to existing rule | medium |
-
-## [#6449](https://github.com/SigmaHQ/sigma/pull/6449) Add macOS browser credential and cookie store access rule
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potential Browser Credential and Cookie Store Access - macOS](pr-6449/rules/macos/process_creation/proc_creation_macos_browser_credential_store_access.kql) | new rule | medium |
-
-## [#6444](https://github.com/SigmaHQ/sigma/pull/6444) new: papercut exploitation rules for CVE-2026-81578 and CVE-2026-82078
-
-| Rule | Change | Level |
-|---|---|---|
-| [PaperCut MF/NG Potential Exploitation for Arbitrary Code Execution](pr-6444/rules-emerging-threats/2023/TA/PaperCut-Print-Management-Exploitation/proc_creation_win_papercut_print_management_exploitation_pc_app.kql) | update to existing rule | high |
-| [Potential PaperCut NG/MF Tapestry Page Webshell Plant - Linux](pr-6444/rules-emerging-threats/2026/Exploits/CVE-2026-81578/file_event_lnx_exploit_cve_2026_81578_papercut_tapestry_webshell_plant.kql) | new rule | medium |
-| [Suspicious PaperCut Class File Drop in Server Lib - Linux](pr-6444/rules-emerging-threats/2026/Exploits/CVE-2026-81578/file_event_lnx_exploit_cve_2026_82078_susp_class_drop.kql) | new rule | medium |
-| [Potential PaperCut NG/MF Tapestry Page Webshell Plant](pr-6444/rules-emerging-threats/2026/Exploits/CVE-2026-81578/file_event_win_exploit_cve_2026_81578_papercut_tapestry_webshell_plant.kql) | new rule | medium |
-| [Suspicious PaperCut Class File Drop in Server Lib - Windows](pr-6444/rules-emerging-threats/2026/Exploits/CVE-2026-81578/file_event_win_exploit_cve_2026_82078_susp_class_drop.kql) | new rule | medium |
-| [Suspicious Child Process Spawned by PaperCut Application Server](pr-6444/rules-emerging-threats/2026/Exploits/CVE-2026-81578/proc_creation_lnx_exploit_cve_2026_81578_papercut_susp_child_process.kql) | new rule | high |
-
-## [#6443](https://github.com/SigmaHQ/sigma/pull/6443) Detection vstest susp location
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potential Proxy Execution Via VSTest From Suspicious Location](pr-6443/rules/windows/process_creation/proc_creation_win_vstest_susp_location.kql) | new rule | medium |
 

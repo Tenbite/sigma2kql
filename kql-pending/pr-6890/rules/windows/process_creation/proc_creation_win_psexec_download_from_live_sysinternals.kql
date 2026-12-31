@@ -1,0 +1,31 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6890 new: The Gentlemen Ransomware - 7 rules for affiliate tooling and pre-encryption activity
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6890
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential PsExec Download From Live Sysinternals Via Command Line
+// Sigma ID: 35916b02-e20f-43df-add5-364c585be785
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-09 | Modified: -
+// ATT&CK: command-and-control, T1105
+// Description: Detects a command line that fetches PsExec from Microsoft's public "live.sysinternals.com"
+//   share, by URL or through the share's WebDAV path. The command line must also use a download or
+//   copy utility, cmdlet or .NET method, such as Invoke-WebRequest, Invoke-RestMethod, curl, wget,
+//   certutil, bitsadmin, Start-BitsTransfer, DownloadFile, copy or robocopy. Ransomware such as The
+//   Gentlemen's locker pulls PsExec from this trusted Microsoft host when it is absent on the
+//   compromised machine, immediately before using it to spread to other hosts. Administrators
+//   normally deploy PsExec through software distribution rather than ad-hoc downloads on servers.
+// False positives:
+//   - Administrators fetching PsExec interactively from the Sysinternals live share; correlate with the account and the follow-up PsExec usage
+// References:
+//   - https://securelist.com/the-gentlemen-raas/120447/
+//   - https://github.com/ByteRay-Labs/Query-Hub/blob/a453fcb09118894840a4e00b0db0f9807ba8441d/queries/the_gentlemen_raas_custom_backdoors_and_evolving_tactics.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/e1472ebe9d7e27f18519839c4968d9e77940e9d4/rules/windows/process_creation/proc_creation_win_psexec_download_from_live_sysinternals.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (ProcessCommandLine contains "live.sysinternals.com/PsExec" or ProcessCommandLine contains "live.sysinternals.com/tools/PsExec" or ProcessCommandLine contains "live.sysinternals.com\\PsExec" or ProcessCommandLine contains "live.sysinternals.com\\tools\\PsExec") and (ProcessCommandLine contains "bitsadmin" or ProcessCommandLine contains "certutil" or ProcessCommandLine contains "copy " or ProcessCommandLine contains "Copy-Item" or ProcessCommandLine contains "curl " or ProcessCommandLine contains "DownloadFile" or ProcessCommandLine contains "DownloadString" or ProcessCommandLine contains "Invoke-RestMethod" or ProcessCommandLine contains "Invoke-WebRequest" or ProcessCommandLine contains "iwr " or ProcessCommandLine contains "robocopy" or ProcessCommandLine contains "Start-BitsTransfer" or ProcessCommandLine contains "wget ")

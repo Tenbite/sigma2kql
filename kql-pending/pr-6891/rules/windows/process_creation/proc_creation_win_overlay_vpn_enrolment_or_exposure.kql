@@ -1,0 +1,39 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6891 new: Tunnelling Tools - 13 rules for reverse tunnels, relay networks and overlay VPN clients
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6891
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Overlay VPN Enrolment Or Service Exposure Via Command Line
+// Sigma ID: d4ad8c6f-06ad-4945-b3f2-dffb48cdb744
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-09 | Modified: -
+// ATT&CK: command-and-control, initial-access, persistence, T1133, T1219, T1572
+// Description: Detects the command line clients of overlay VPN / mesh networking products being used to enrol
+//   the host into a network or to expose it. This covers Tailscale with a pre-authentication key, a
+//   custom login server or the "serve"/"funnel" subcommands. It also covers NetBird "up" or "login"
+//   with a setup key or a custom management URL, and ZeroTier "join". Intruders (Scattered
+//   Spider/Octo Tempest, Handala, ransomware affiliates) install these legitimate clients and join
+//   the host to a network they control. This gives them a persistent, NAT-traversing route into the
+//   environment that looks like ordinary VPN traffic. An unattended enrolment with a key on the
+//   command line, outside the organisation's own deployment tooling, is the notable event.
+// False positives:
+//   - Software deployment or device management scripts enrolling hosts in an overlay VPN the organisation uses
+//   - Administrators or developers publishing a service with Tailscale Serve or Funnel
+// References:
+//   - https://github.com/LOTTunnels/LOTTunnels.github.io/blob/d6fc42602ff543595b49b6f735f1e353be66bc35/_lottunnels/Binaries/tailscale.md
+//   - https://github.com/LOTTunnels/LOTTunnels.github.io/blob/d6fc42602ff543595b49b6f735f1e353be66bc35/_lottunnels/Binaries/netbird.md
+//   - https://github.com/LOTTunnels/LOTTunnels.github.io/blob/d6fc42602ff543595b49b6f735f1e353be66bc35/_lottunnels/Binaries/zerotier.md
+//   - https://tailscale.com/kb/1080/cli
+//   - https://docs.netbird.io/how-to/cli
+//   - https://research.checkpoint.com/2026/handala-hack-unveiling-groups-modus-operandi/
+//   - https://www.microsoft.com/en-us/security/blog/2023/10/25/octo-tempest-crosses-boundaries-to-facilitate-extortion-encryption-and-destruction/
+//   - https://www.hexnode.com/blogs/tailscale-openssh-persistence-after-c2-outage/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/783db25f49f82c8ec444242fbb2b5293b6a80cff/rules/windows/process_creation/proc_creation_win_overlay_vpn_enrolment_or_exposure.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "\\tailscale.exe" and (ProcessCommandLine contains "--auth-key" or ProcessCommandLine contains "--authkey" or ProcessCommandLine contains "--login-server" or ProcessCommandLine contains " funnel " or ProcessCommandLine contains " serve ")) or (FolderPath endswith "\\netbird.exe" and (ProcessCommandLine contains " up" or ProcessCommandLine contains " login") and (ProcessCommandLine contains "--setup-key" or ProcessCommandLine contains " -k " or ProcessCommandLine contains "--management-url" or ProcessCommandLine contains " -m ")) or (((FolderPath endswith "\\zerotier-cli.exe" or FolderPath endswith "\\zerotier-one_x64.exe" or FolderPath endswith "\\zerotier-one_x86.exe" or FolderPath endswith "\\zerotier-one.exe") or ProcessCommandLine contains "zerotier-cli") and ProcessCommandLine contains " join ")

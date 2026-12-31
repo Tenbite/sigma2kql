@@ -17,7 +17,7 @@
 // References:
 //   - https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/
 //   - https://www.threatlocker.com/resources/blog/nemesiis-cve-2026-142748-how-to-identify-exploitation.html
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/7cfe73f78fae1f7bd04aacf7793e144b3cf106f5/rules/windows/image_load/image_load_win_iis_worker_wshom.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/5bc62cf0b49b31d8f150eab16b1c7fc523b9e94f/rules/windows/image_load/image_load_win_iis_worker_wshom.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)

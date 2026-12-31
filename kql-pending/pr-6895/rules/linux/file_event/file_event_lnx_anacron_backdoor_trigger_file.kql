@@ -1,0 +1,33 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6895 Add Linux anacron backdoor detections (CVE-2026-159651)
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6895
+// Pull request author: shahzaibjanjua25
+// Change: new rule
+// Title: Anacron Backdoor Trigger File Creation - CVE-2026-159651
+// Sigma ID: b2cd1a6b-0b37-465e-8bb5-3c4d8dbc12d2
+// Status: experimental | Level: high
+// Author: Shah Zaib Sajid
+// Date: 2026-12-31 | Modified: -
+// ATT&CK: privilege-escalation, T1068
+// Description: Detects creation of a file matching the trigger-file pattern used by the CVE-2026-159651
+//   backdoor in the Debian anacron package, by a process other than anacron itself. While reading
+//   its job table, a backdoored anacron looks for /tmp/anacron- followed by seven characters derived
+//   from the system time, exactly 4096 bytes in size, and executes its contents as root if they hash
+//   to a hardcoded SHA-256 digest. The file is planted by the triggering user, not by anacron, so
+//   the writing process is the discriminator: anacron creates similarly named temporary files during
+//   normal mail handling, which is precisely the camouflage the backdoor relies on.
+// False positives:
+//   - Packaging, build and test environments that exercise anacron and create fixture files under the same prefix. Scope builder and test asset groups separately.
+//   - Backup, antivirus or indexing agents that copy or quarantine an existing file in /tmp and recreate it under the same name. Identify the agent by its Image path and extend the filter.
+//   - Administrators preserving the trigger file for forensic analysis, which the published guidance explicitly recommends on affected hosts.
+// References:
+//   - https://nvd.nist.gov/vuln/detail/CVE-2026-159651
+//   - https://www.openwall.com/lists/oss-security/2026/12/24/1
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/deb7c138c59d47221f996db9d2271a5068b5c573/rules/linux/file_event/file_event_lnx_anacron_backdoor_trigger_file.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceFileEvents
+| where FolderPath startswith "/tmp/anacron-" and (not(InitiatingProcessFolderPath endswith "/anacron"))

@@ -1,0 +1,26 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6892 New Rules: ESXi VM Termination via Esxcli/Vim-Cmd & Reverse Proxy Tunneling via Chisel/Plink
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6892
+// Pull request author: HeyImCA
+// Change: new rule
+// Title: Forced Virtual Machine Termination via Esxcli or Vim-Cmd
+// Sigma ID: 9a4e72b1-5c83-4d19-8f04-2b7c91e305a8
+// Status: test | Level: high
+// Author: C
+// Date: 2026-12-30 | Modified: -
+// ATT&CK: impact, T1489
+// Description: Detects forced termination of running virtual machines via esxcli or vim-cmd on Linux and VMware
+//   ESXi hosts, a common pre-encryption step used by ransomware operators to unlock virtual disk
+//   files.
+// False positives:
+//   - Authorized hypervisor administrators force-stopping unresponsive virtual machines
+// References:
+//   - https://github.com/HeyImCA/threat-hunting
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/5bcdd8f35097fe7915eebdbbb8c63dee38016502/rules/linux/process_creation/proc_creation_lnx_esxi_vm_termination.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "/esxcli" and (ProcessCommandLine contains "vm" and ProcessCommandLine contains "process" and ProcessCommandLine contains "kill")) or (FolderPath endswith "/vim-cmd" and (ProcessCommandLine contains "vmsvc/power.off" or ProcessCommandLine contains "vmsvc/power.shutdown"))

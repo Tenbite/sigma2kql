@@ -1,0 +1,31 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6750 Add ASP.NET machine key discovery and registry-access detections
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6750
+// Pull request author: 4ndr3w6
+// Change: new rule
+// Title: Potential ASP.NET Machine Key Discovery Via Config File Search
+// Sigma ID: e791ad37-745d-4b57-ad13-8dc51dba6f3a
+// Status: experimental | Level: medium
+// Author: Andrew Schwartz (@4ndr3w6), Huntress Labs
+// Date: 2026-12-18 | Modified: -
+// ATT&CK: credential-access, T1552.001
+// Description: Detects searching for ASP.NET machine-key material by its configuration attribute names
+//   (decryptionKey, machineKey, validationKey, etc). Attackers use this to pull the ViewState
+//   signing and encryption keys out of web.config, machine.config, or other configuration files. An
+//   attacker with the validationKey and decryptionKey can forge valid authentication cookies and log
+//   in as any user. Rotate the machineKey immediately if this fires.
+// False positives:
+//   - Legitimate searches for ASP.NET machine-key configuration by administrators or developers
+// References:
+//   - https://www.sophos.com/en-us/blog/nemesiis-exploitation-targets-asp-net-machine-keys
+//   - https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet
+//   - https://www.slcyber.io/research/nemesiis-writeup
+//   - https://www.elastic.co/security-labs/threat-command/nemesiis-post-exploitation-hunting-iis
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/1697fb189af592f763b2560f511bc14c564b8971/rules/windows/process_creation/proc_creation_win_aspnet_machine_key_config_file_search.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (((FolderPath endswith "\\findstr.exe" or FolderPath endswith "\\find.exe") or (ProcessVersionInfoOriginalFileName in~ ("findstr.exe", "find.exe"))) or ProcessCommandLine contains "Select-String") and (ProcessCommandLine contains "AutoGenKeys" or ProcessCommandLine contains "decryptionKey" or ProcessCommandLine contains "machineKey" or ProcessCommandLine contains "validationKey")

@@ -1,0 +1,33 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6890 new: The Gentlemen Ransomware - 7 rules for affiliate tooling and pre-encryption activity
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6890
+// Pull request author: elhoim
+// Change: new rule
+// Title: Suspicious Deletion Of Defender Support Or RDP Log Files Via Command Line
+// Sigma ID: 24fdf8c5-1afd-427a-9a1f-aee3b8539319
+// Status: experimental | Level: high
+// Author: elhoim
+// Date: 2026-11-09 | Modified: -
+// ATT&CK: stealth, T1070.004
+// Description: Detects a command line that deletes the Microsoft Defender support log folder
+//   (ProgramData\Microsoft\Windows Defender\Support) or the Remote Desktop log folders
+//   (System32\LogFiles\RDP*) with "del", "erase", "rd", "rmdir", "rm", "ri" or "Remove-Item". The
+//   Defender support folder holds the Defender operational logs (MPLog, MPDetection), which record
+//   detections and scans that an investigator relies on. The Gentlemen ransomware wipes these
+//   folders together with Prefetch and the Recycle Bin right before encryption to hinder forensic
+//   reconstruction.
+// False positives:
+//   - Administrators cleaning up Defender support logs or RDP log folders manually; disk clean-up scripts
+// References:
+//   - https://securelist.com/the-gentlemen-raas/120447/
+//   - https://github.com/ByteRay-Labs/Query-Hub/blob/a453fcb09118894840a4e00b0db0f9807ba8441d/queries/the_gentlemen_raas_custom_backdoors_and_evolving_tactics.yml
+//   - https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/unmasking-the-gentlemen-ransomware
+//   - https://www.acronis.com/en/tru/posts/the-gentlemen-a-closer-look-at-a-not-so-gentle-ransomware-as-a-service-operation/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/e1472ebe9d7e27f18519839c4968d9e77940e9d4/rules/windows/process_creation/proc_creation_win_susp_defender_support_rdp_log_deletion.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (ProcessCommandLine contains "\\Microsoft\\Windows Defender\\Support" or ProcessCommandLine contains "\\System32\\LogFiles\\RDP") and (ProcessCommandLine contains "del " or ProcessCommandLine contains "erase " or ProcessCommandLine contains "rd " or ProcessCommandLine contains "rmdir " or ProcessCommandLine contains "rm " or ProcessCommandLine contains "Remove-Item" or ProcessCommandLine contains " ri ")

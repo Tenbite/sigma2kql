@@ -1,0 +1,33 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6891 new: Tunnelling Tools - 13 rules for reverse tunnels, relay networks and overlay VPN clients
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6891
+// Pull request author: elhoim
+// Change: new rule
+// Title: HackTool - ReGeorg, Neo-reGeorg Or Suo5 Client Execution - Linux
+// Sigma ID: ae6f04cc-6492-426e-801e-15cdfe33e0d4
+// Status: experimental | Level: high
+// Author: elhoim
+// Date: 2026-11-13 | Modified: -
+// ATT&CK: command-and-control, T1090, T1572
+// Description: Detects the execution of the client side of the reGeorg, Neo-reGeorg and suo5 HTTP tunnelling
+//   tools on Linux. The client ("reGeorgSocksProxy.py -u", "neoreg.py -k <key> -u <url>", "suo5 -t
+//   <url>") opens a local SOCKS proxy and relays the traffic over HTTP to a tunnel web shell
+//   previously dropped on a compromised web server. "neoreg.py generate -k <key>" is also matched,
+//   as it builds the server-side web shells.
+// False positives:
+//   - Authorized use of the tools during a security assessment
+// References:
+//   - https://github.com/LOTTunnels/LOTTunnels.github.io/blob/d6fc42602ff543595b49b6f735f1e353be66bc35/_lottunnels/Binaries/neo-regeorg.md
+//   - https://github.com/LOTTunnels/LOTTunnels.github.io/blob/d6fc42602ff543595b49b6f735f1e353be66bc35/_lottunnels/Binaries/regeorg.md
+//   - https://github.com/LOTTunnels/LOTTunnels.github.io/blob/d6fc42602ff543595b49b6f735f1e353be66bc35/_lottunnels/Binaries/suo5.md
+//   - https://github.com/L-codes/Neo-reGeorg/blob/5357264a5bdd13d50eb9d845bc6e86556b533d0b/README-en.md
+//   - https://github.com/sensepost/reGeorg/blob/1ca54c2a6ab22ded150d04cff8fdb796990b1ced/README.md
+//   - https://github.com/zema1/suo5/blob/6904c18e276c2dc36250838d68135a5893c4f66b/README.md
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/783db25f49f82c8ec444242fbb2b5293b6a80cff/rules/linux/process_creation/proc_creation_lnx_hktl_regeorg_neoreg_suo5_client.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath contains "/python" and (((ProcessCommandLine contains "neoreg.py" and ProcessCommandLine contains " -k ") or (ProcessCommandLine contains "neoreg.py" and ProcessCommandLine contains " --key")) or ((ProcessCommandLine contains "reGeorgSocksProxy.py" and ProcessCommandLine contains " -u ") or (ProcessCommandLine contains "reGeorgSocksProxy.py" and ProcessCommandLine contains " --url")))) or (FolderPath contains "/suo5" and (ProcessCommandLine contains " -t http" or ProcessCommandLine contains " -t=http" or ProcessCommandLine contains " --target http" or ProcessCommandLine contains " --target=http"))

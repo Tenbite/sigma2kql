@@ -1,0 +1,31 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6890 new: The Gentlemen Ransomware - 7 rules for affiliate tooling and pre-encryption activity
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6890
+// Pull request author: elhoim
+// Change: new rule
+// Title: HackTool - SharpADWS Execution
+// Sigma ID: d005e7d1-39a3-42d9-8654-526a5dcaee22
+// Status: experimental | Level: high
+// Author: elhoim
+// Date: 2026-11-10 | Modified: -
+// ATT&CK: discovery, T1018, T1069.002, T1087.002
+// Description: Detects the execution of SharpADWS, an Active Directory reconnaissance and abuse tool that
+//   queries the domain through Active Directory Web Services (ADWS, TCP 9389) instead of LDAP, by
+//   its image name, original file name or its distinctive method names and options on the command
+//   line. Because the LDAP queries are wrapped in SOAP messages to the ADWS service, the usual LDAP-
+//   based monitoring on domain controllers does not see them. The tool was used by The Gentlemen
+//   ransomware affiliates for domain enumeration.
+// False positives:
+//   - Unlikely
+// References:
+//   - https://github.com/wh0amitz/SharpADWS/blob/d6763348f5709ba7e404e980c14df8752bb85994/README.md
+//   - https://securelist.com/the-gentlemen-raas/120447/
+//   - https://github.com/ByteRay-Labs/Query-Hub/blob/a453fcb09118894840a4e00b0db0f9807ba8441d/queries/the_gentlemen_raas_custom_backdoors_and_evolving_tactics.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/e1472ebe9d7e27f18519839c4968d9e77940e9d4/rules/windows/process_creation/proc_creation_win_hktl_sharpadws_execution.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "\\SharpADWS.exe" or ProcessVersionInfoOriginalFileName =~ "SharpADWS.exe" or ProcessCommandLine contains "SharpADWS") or (ProcessCommandLine contains " Certify -action " or ProcessCommandLine contains " DCSync -action " or ProcessCommandLine contains " DontReqPreAuth -action " or ProcessCommandLine contains " Kerberoastable -action " or ProcessCommandLine contains " RBCD -action " or ProcessCommandLine contains " Whisker -action ") or (ProcessCommandLine contains " acl -computer" or ProcessCommandLine contains " acl -domain" or ProcessCommandLine contains " acl -gpo" or ProcessCommandLine contains " acl -group" or ProcessCommandLine contains " acl -user") or ((ProcessCommandLine contains " acl -" or ProcessCommandLine contains " AddComputer -") and (ProcessCommandLine contains " -dn " or ProcessCommandLine contains " -trustee " or ProcessCommandLine contains " -right " or ProcessCommandLine contains " -rid " or ProcessCommandLine contains " -domaincontroller" or ProcessCommandLine contains " -target " or ProcessCommandLine contains " -delegate-to " or ProcessCommandLine contains " -delegate-from " or ProcessCommandLine contains " -computer-name " or ProcessCommandLine contains " -computer-pass " or ProcessCommandLine contains " -enrolleeSuppliesSubject" or ProcessCommandLine contains " -clientAuth" or ProcessCommandLine contains " -cert-pass " or ProcessCommandLine contains " -device-id "))
