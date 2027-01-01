@@ -1,0 +1,33 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Persistence Via Application URL Registry Value Pointing To Local File
+// Sigma ID: df55c9c5-3425-4b26-bfde-45b2af074f46
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1546
+// Description: Detects a registry value whose name designates a purchase, registration, update or download URL
+//   of an application ("BuyUrl", "OrderUrl", "PurchaseURL", "UpdateURL" and similar) and whose data
+//   is not a web address but a "file:" URL, a UNC path or a local path to an executable or script.
+//   Many desktop applications store such links in the registry at installation time and pass the
+//   value to ShellExecute when the user clicks the matching button or when the built-in updater
+//   runs. Replacing the web address by a local file turns the button or the update check into a
+//   launcher for the attacker's program, a dormant persistence that starts no process until the user
+//   or the updater triggers it.
+// False positives:
+//   - Applications that keep the path of a locally cached installer or of their own updater executable in a value named like a URL
+//   - Enterprise packaging that redirects an update URL to a file share
+// References:
+//   - https://www.hexacorn.com/blog/2026/01/03/beyond-good-ol-run-key-part-156/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/registry/registry_set/registry_set_app_url_value_local_file.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 1 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where (RegistryKey matches regex @"(?i)\\SOFTWARE.*$" and (RegistryKey endswith "\\AssistantDownloadURL" or RegistryKey endswith "\\BuyUrl" or RegistryKey endswith "\\CampaignDownloadUrl" or RegistryKey endswith "\\DownloadURL" or RegistryKey endswith "\\OrderUrl" or RegistryKey endswith "\\PurchaseURL" or RegistryKey endswith "\\RegisterURL" or RegistryKey endswith "\\RegistrationURL" or RegistryKey endswith "\\RenewURL" or RegistryKey endswith "\\UninstallURL" or RegistryKey endswith "\\UpdaterURL" or RegistryKey endswith "\\UpdateURL" or RegistryKey endswith "\\URLDownload" or RegistryKey endswith "\\VersionCheckURL" or RegistryKey endswith "\\WWWDownload")) and ((RegistryValueData startswith "file:" or RegistryValueData startswith "\\\\") or (RegistryValueData contains ":\\" and (RegistryValueData endswith ".bat" or RegistryValueData endswith ".cmd" or RegistryValueData endswith ".cpl" or RegistryValueData endswith ".exe" or RegistryValueData endswith ".hta" or RegistryValueData endswith ".js" or RegistryValueData endswith ".jse" or RegistryValueData endswith ".lnk" or RegistryValueData endswith ".msi" or RegistryValueData endswith ".pif" or RegistryValueData endswith ".ps1" or RegistryValueData endswith ".scr" or RegistryValueData endswith ".vbe" or RegistryValueData endswith ".vbs" or RegistryValueData endswith ".wsf"))) and (not((RegistryKey endswith "\\Microsoft\\Office\\ClickToRun\\Configuration\\UpdateUrl" and RegistryValueData startswith "\\\\")))

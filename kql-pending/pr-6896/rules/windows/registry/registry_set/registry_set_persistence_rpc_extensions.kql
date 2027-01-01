@@ -1,0 +1,30 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Persistence Via RPC Extensions Registry Key
+// Sigma ID: 8b471539-4995-41e2-af36-a71ba35c2022
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1546
+// Description: Detects the creation or modification of a value under the "Rpc\Extensions" registry key.
+//   Starting with Windows 7, the RPC runtime (rpcrt4.dll and RpcEpMap.dll) reads this key and loads
+//   the extension DLLs it names into the processes that use RPC. The default values are only written
+//   by the operating system, so a write by another process could be an attempt to get a DLL loaded
+//   by a large number of processes.
+// False positives:
+//   - Unknown
+// References:
+//   - https://www.hexacorn.com/blog/2015/09/12/beyond-good-ol-run-key-part-32/
+//   - http://redplait.blogspot.com/2011/04/rpc-extensions.html
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/registry/registry_set/registry_set_persistence_rpc_extensions.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 1 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where RegistryKey matches regex @"(?i)\\SOFTWARE\\Microsoft\\Rpc\\Extensions.*$" and (not((InitiatingProcessFolderPath =~ "C:\\Windows\\servicing\\TrustedInstaller.exe" or InitiatingProcessFolderPath =~ "C:\\Windows\\System32\\poqexec.exe" or (InitiatingProcessFolderPath startswith "C:\\Windows\\WinSxS\\" and InitiatingProcessFolderPath endswith "\\TiWorker.exe"))))

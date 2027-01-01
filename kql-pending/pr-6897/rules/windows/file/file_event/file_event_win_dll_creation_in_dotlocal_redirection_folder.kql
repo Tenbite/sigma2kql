@@ -1,0 +1,39 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6897 new: Hexacorn Persistence Techniques - File, Image Load And Process - 22 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6897
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential DLL Search Order Hijacking Via DotLocal Redirection Folder
+// Sigma ID: 47d8abb5-d76c-449b-bf2a-998a1dec37d9
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-10 | Modified: -
+// ATT&CK: execution, persistence, privilege-escalation, stealth, T1129, T1574.001
+// Description: Detects the creation of a DLL inside a "<application>.exe.local" folder next to an executable,
+//   or inside the "microsoft.system.package.metadata\application.local" folder of a packaged app.
+//   When such a folder exists, the Windows loader resolves the application's DLL loads from it first
+//   (DLL redirection, also called DotLocal), whatever path the application passes to LoadLibrary.
+//   For an application with a manifest, plain DotLocal redirection is only honoured when the
+//   DevOverrideEnable Image File Execution Options value is set. Side-by-side assembly folders
+//   inside the ".local" folder, as abused against auto-elevated binaries, still apply. Dropping a
+//   DLL there makes the application load attacker code on its next start without touching the
+//   binary, its registry keys or the DLL in System32. The technique is used for persistence,
+//   privilege escalation through auto-elevated binaries, and for side-loading into trusted
+//   processes. The related rule "Potential Privilege Escalation Attempt Via .Exe.Local Technique"
+//   covers comctl32.dll in the folders of five auto-elevating System32 binaries, so these events are
+//   excluded here; this rule covers any other executable and DLL name.
+// False positives:
+//   - Legacy applications shipped with a .local redirection folder to pin their own version of a shared DLL; installers of such applications create the folder once
+// References:
+//   - https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-redirection
+//   - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules/windows/execution_shared_modules_local_sxs_dll.toml
+//   - https://www.hexacorn.com/blog/2015/01/09/beyond-good-ol-run-key-part-23/
+//   - https://github.com/hfiref0x/UACME/blob/3f1885cab0e3a277db0cadc83d0a782bafa9e4cd/Source/Akagi/methods/hybrids.c#L280-L300
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/19d622cb6acf8e886c5cd44cd7636c57ccdf9b29/rules/windows/file/file_event/file_event_win_dll_creation_in_dotlocal_redirection_folder.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceFileEvents
+| where ((FolderPath contains ".exe.local\\" or FolderPath contains "\\microsoft.system.package.metadata\\application.local\\") and FolderPath endswith ".dll") and (not(((FolderPath startswith "C:\\Windows\\System32\\consent.exe.local\\" or FolderPath startswith "C:\\Windows\\System32\\logonUI.exe.local\\" or FolderPath startswith "C:\\Windows\\System32\\narrator.exe.local\\" or FolderPath startswith "C:\\Windows\\System32\\werFault.exe.local\\" or FolderPath startswith "C:\\Windows\\System32\\wermgr.exe.local\\") and FolderPath endswith "\\comctl32.dll")))

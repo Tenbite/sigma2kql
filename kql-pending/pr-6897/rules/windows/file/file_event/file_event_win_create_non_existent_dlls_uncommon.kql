@@ -1,0 +1,45 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6897 new: Hexacorn Persistence Techniques - File, Image Load And Process - 22 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6897
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Phantom DLL Hijacking Via Uncommon Non-Existent System DLL Creation
+// Sigma ID: fc56aa9d-c0b2-4c1e-95e2-e352b6a6c9bb
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: execution, persistence, privilege-escalation, stealth, T1574.001
+// Description: Detects the creation of a DLL whose name and location match a "phantom" library, a file that
+//   Windows components try to load from a system directory although it does not ship with a default
+//   installation of Windows 10, Windows 11 or the matching server releases. The names come from the
+//   Hexacorn "Beyond good ol' Run key" series: "XboxNetApiSvcExtHost.dll" (svchost),
+//   "LangDownloader.dll" (ctfmon), "edgegdi.dll" (gdi32 in many processes), "UsoSelfhost.dll"
+//   (MoUsoCoreWorker), "windowscoredeviceinfo.dll" (taskhostw, usoclient), "SysWOW64\rpcss.dll",
+//   "spreview.exewdscore.dll", "phoneinfo.dll" (urlmon, wersvc) outside of System32, "msfte.dll" and
+//   "msTracer.dll" (SearchIndexer, SearchProtocolHost), "suspend.dll" in the Internet Explorer
+//   folder, "rover.dll" (userinit), "WinAppXRT.dll" (.NET runtime), "DismCore.dll" in System32 and
+//   the debugger extensions "uext.dll", "ntsdexts.dll", "ext.dll" and "exts.dll" that WerFault looks
+//   for. Dropping a DLL at one of these paths needs administrative rights and gives code execution
+//   inside a signed Microsoft process at boot, logon or on a common event, which is used for
+//   persistence and privilege escalation. This rule extends the existing rule "Creation Of Non-
+//   Existent System DLL" with names that it does not list.
+// False positives:
+//   - A future Windows build or optional feature that starts shipping one of the listed libraries outside of the servicing stack
+//   - Debugging Tools for Windows copied by hand into a system directory
+// References:
+//   - https://www.hexacorn.com/blog/2024/12/20/beyond-good-ol-run-key-part-146/
+//   - https://www.hexacorn.com/blog/2024/12/20/beyond-good-ol-run-key-part-145/
+//   - https://www.hexacorn.com/blog/2020/09/18/beyond-good-ol-run-key-part-128/
+//   - https://www.hexacorn.com/blog/2019/10/23/beyond-good-ol-run-key-part-120/
+//   - https://www.hexacorn.com/blog/2016/06/02/beyond-good-ol-run-key-part-40/
+//   - https://www.hexacorn.com/blog/2015/02/23/beyond-good-ol-run-key-part-28/
+//   - https://www.hexacorn.com/blog/2014/07/08/beyond-good-ol-run-key-part-14/
+//   - https://www.hexacorn.com/blog/2014/05/21/beyond-good-ol-run-key-part-12/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/19d622cb6acf8e886c5cd44cd7636c57ccdf9b29/rules/windows/file/file_event/file_event_win_create_non_existent_dlls_uncommon.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceFileEvents
+| where ((FolderPath endswith ":\\Program Files (x86)\\Internet Explorer\\suspend.dll" or FolderPath endswith ":\\Program Files\\Internet Explorer\\suspend.dll" or FolderPath endswith ":\\Windows\\System\\phoneinfo.dll" or FolderPath endswith ":\\Windows\\System32\\DismCore.dll" or FolderPath endswith ":\\Windows\\System32\\edgegdi.dll" or FolderPath endswith ":\\Windows\\System32\\LangDownloader.dll" or FolderPath endswith ":\\Windows\\System32\\msfte.dll" or FolderPath endswith ":\\Windows\\System32\\msTracer.dll" or FolderPath endswith ":\\Windows\\System32\\rover.dll" or FolderPath endswith ":\\Windows\\System32\\spreview.exewdscore.dll" or FolderPath endswith ":\\Windows\\System32\\UsoSelfhost.dll" or FolderPath endswith ":\\Windows\\System32\\wbem\\phoneinfo.dll" or FolderPath endswith ":\\Windows\\System32\\WinAppXRT.dll" or FolderPath endswith ":\\Windows\\System32\\windowscoredeviceinfo.dll" or FolderPath endswith ":\\Windows\\System32\\XboxNetApiSvcExtHost.dll" or FolderPath endswith ":\\Windows\\SysWOW64\\phoneinfo.dll" or FolderPath endswith ":\\Windows\\SysWOW64\\rpcss.dll" or FolderPath endswith ":\\Windows\\SysWOW64\\wbem\\phoneinfo.dll") or ((FolderPath contains ":\\Windows\\System32\\" or FolderPath contains ":\\Windows\\SysWOW64\\") and (FolderPath endswith "\\pri\\ext.dll" or FolderPath endswith "\\pri\\exts.dll" or FolderPath endswith "\\pri\\ntsdexts.dll" or FolderPath endswith "\\pri\\uext.dll" or FolderPath endswith "\\System32\\ext.dll" or FolderPath endswith "\\System32\\exts.dll" or FolderPath endswith "\\System32\\ntsdexts.dll" or FolderPath endswith "\\System32\\uext.dll" or FolderPath endswith "\\SysWOW64\\ext.dll" or FolderPath endswith "\\SysWOW64\\exts.dll" or FolderPath endswith "\\SysWOW64\\ntsdexts.dll" or FolderPath endswith "\\SysWOW64\\uext.dll" or FolderPath endswith "\\winext\\arcade\\ext.dll" or FolderPath endswith "\\winext\\arcade\\exts.dll" or FolderPath endswith "\\winext\\arcade\\ntsdexts.dll" or FolderPath endswith "\\winext\\arcade\\uext.dll" or FolderPath endswith "\\winext\\ext.dll" or FolderPath endswith "\\winext\\exts.dll" or FolderPath endswith "\\winext\\ntsdexts.dll" or FolderPath endswith "\\winext\\uext.dll" or FolderPath endswith "\\WINXP\\ext.dll" or FolderPath endswith "\\WINXP\\exts.dll" or FolderPath endswith "\\WINXP\\ntsdexts.dll" or FolderPath endswith "\\WINXP\\uext.dll"))) and (not((InitiatingProcessFolderPath endswith ":\\Windows\\servicing\\TrustedInstaller.exe" or (InitiatingProcessFolderPath contains ":\\Windows\\WinSxS\\" and InitiatingProcessFolderPath endswith "\\TiWorker.exe"))))

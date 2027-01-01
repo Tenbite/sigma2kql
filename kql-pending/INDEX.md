@@ -3,7 +3,92 @@
 > [!CAUTION]
 > These rules come from **open pull requests that SigmaHQ has not reviewed or merged**. They may change, be rejected, or be wrong. Machine-converted and untested. Use for early hunting only.
 
-Rebuilt 2026-12-31 14:50 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+Rebuilt 2027-01-01 15:12 UTC from 300 open pull requests. When a pull request is merged or closed, its pending rules are removed automatically on the next run.
+
+## [#6903](https://github.com/SigmaHQ/sigma/pull/6903) new: Linux detections for AI coding agent permission bypass, exposed LLM servers, and MCP config modification
+
+| Rule | Change | Level |
+|---|---|---|
+| [AI Coding Agent Executed With Permission Bypass Flag](pr-6903/rules/linux/process_creation/proc_creation_lnx_ai_coding_agent_bypass_permissions.kql) | new rule | medium |
+| [Local LLM Inference Server Bound To All Network Interfaces](pr-6903/rules/linux/process_creation/proc_creation_lnx_local_llm_server_exposed_bind.kql) | new rule | medium |
+
+## [#6897](https://github.com/SigmaHQ/sigma/pull/6897) new: Hexacorn Persistence Techniques - File, Image Load And Process - 22 rules
+
+| Rule | Change | Level |
+|---|---|---|
+| [Potential Persistence Via Adobe Plug-In Or Startup Script File Creation](pr-6897/rules/windows/file/file_event/file_event_win_adobe_plugin_startup_script_creation.kql) | new rule | medium |
+| [Potential Phantom DLL Hijacking Via Uncommon Non-Existent System DLL Creation](pr-6897/rules/windows/file/file_event/file_event_win_create_non_existent_dlls_uncommon.kql) | new rule | medium |
+| [Potential DLL Search Order Hijacking Via DotLocal Redirection Folder](pr-6897/rules/windows/file/file_event/file_event_win_dll_creation_in_dotlocal_redirection_folder.kql) | new rule | medium |
+| [Potential DLL Redirection Via DotLocal File Creation](pr-6897/rules/windows/file/file_event/file_event_win_dotlocal_redirection_file_creation.kql) | new rule | medium |
+| [Potential Persistence Via Local Group Policy Script - File Creation](pr-6897/rules/windows/file/file_event/file_event_win_local_gpo_script_file_creation.kql) | new rule | medium |
+| [Potential Persistence Via Word Normal Template Written By Uncommon Process](pr-6897/rules/windows/file/file_event/file_event_win_office_normal_template_uncommon_process.kql) | new rule | medium |
+| [Suspicious DLL Sideloading Payload File Creation - ShadowPad Loader Pairs](pr-6897/rules/windows/file/file_event/file_event_win_shadowpad_sideload_payload_dat_file.kql) | new rule | high |
+| [Potential Persistence Via The Bat! Plugin Configuration File Creation](pr-6897/rules/windows/file/file_event/file_event_win_thebat_tbplugin_ini_modification.kql) | new rule | medium |
+| [Potential Path Interception Via Unquoted Program Files Path - File Creation](pr-6897/rules/windows/file/file_event/file_event_win_unquoted_path_interception_file_creation.kql) | new rule | medium |
+| [Potential HP Or Symantec DLL Sideloading - Hpqhvsei And RasTls](pr-6897/rules/windows/image_load/image_load_side_load_hp_symantec_shadowpad_pairs.kql) | new rule | medium |
+| [Potential Rich Edit DLL Sideloading](pr-6897/rules/windows/image_load/image_load_side_load_riched20.kql) | new rule | medium |
+| [Potential Persistence Via OBS Studio Script Child Process](pr-6897/rules/windows/process_creation/proc_creation_win_obs_studio_susp_child_process.kql) | new rule | medium |
+| [Potential Proxy Execution Via Rundll32 Advpack UserInstStubWrapper](pr-6897/rules/windows/process_creation/proc_creation_win_rundll32_advpack_userinststubwrapper.kql) | new rule | medium |
+
+## [#6896](https://github.com/SigmaHQ/sigma/pull/6896) new: Hexacorn Persistence Techniques - Registry - 71 rules
+
+| Rule | Change | Level |
+|---|---|---|
+| [Potential Inno Setup Uninstaller Hijack Via Unins000 File Creation](pr-6896/rules/windows/file/file_event/file_event_win_inno_setup_uninstaller_overwrite_susp_process.kql) | new rule | medium |
+| [Potential Persistence Via File Creation In Local Logon Script Directory](pr-6896/rules/windows/file/file_event/file_event_win_logon_script_repl_import_scripts.kql) | new rule | medium |
+| [Potential Persistence Via Word WWLIBcxm DLL - File Creation](pr-6896/rules/windows/file/file_event/file_event_win_office_wwlibcxm_dll_creation.kql) | new rule | medium |
+| [Potential Persistence Via ServerCoreShellLaunch.BAT Modification](pr-6896/rules/windows/file/file_event/file_event_win_servercoreshelllaunch_bat_modification.kql) | new rule | medium |
+| [Potential Persistence Via ThinApp Plug-in DLL - File Creation](pr-6896/rules/windows/file/file_event/file_event_win_thinapp_plugin_dll_creation.kql) | new rule | medium |
+| [Potential Persistence Via VMware Tools Default Power Script Modification](pr-6896/rules/windows/file/file_event/file_event_win_vmware_tools_power_script_modification.kql) | new rule | medium |
+| [Uncommon Child Process Of Change.EXE, Query.EXE Or Reset.EXE](pr-6896/rules/windows/process_creation/proc_creation_win_change_query_reset_uncommon_child_process.kql) | new rule | medium |
+| [Potential Persistence Via Net User Logon Script Path](pr-6896/rules/windows/process_creation/proc_creation_win_net_user_scriptpath_logon_script.kql) | new rule | medium |
+| [Potential Local Session Manager Debugger Hijack Via Ntsd](pr-6896/rules/windows/process_creation/proc_creation_win_ntsd_lsm_debugger_launch.kql) | new rule | medium |
+| [Potential DLL Loading Via Rundll32 Fwpolicyiomgr LoadGPExtensionDll](pr-6896/rules/windows/process_creation/proc_creation_win_rundll32_fwpolicyiomgr_loadgpextensiondll.kql) | new rule | medium |
+| [Potential RunOnce Persistence Via SPReview.EXE Execution](pr-6896/rules/windows/process_creation/proc_creation_win_spreview_wuexecuted.kql) | new rule | medium |
+| [Potential Persistence Via Rover Or OASys Test Hook Registry Keys](pr-6896/rules/windows/registry/registry_event/registry_event_persistence_rover_oaclient_test_hooks.kql) | new rule | medium |
+| [Potential Persistence Via AeDebugProtected ProtectedDebugger Registry Value](pr-6896/rules/windows/registry/registry_set/registry_set_aedebugprotected_protecteddebugger.kql) | new rule | medium |
+| [Potential Persistence Via Application URL Registry Value Pointing To Local File](pr-6896/rules/windows/registry/registry_set/registry_set_app_url_value_local_file.kql) | new rule | medium |
+| [Potential Java Runtime Hijack Via JavaHome Registry Value](pr-6896/rules/windows/registry/registry_set/registry_set_java_javahome_susp_location.kql) | new rule | medium |
+| [Potential Persistence Via MUI CallbackDlls Registry Key](pr-6896/rules/windows/registry/registry_set/registry_set_mui_callbackdlls_dllpath.kql) | new rule | medium |
+| [Potential Persistence Via Office Startup Folder Redirection](pr-6896/rules/windows/registry/registry_set/registry_set_office_startup_folder_redirection.kql) | new rule | medium |
+| [Potential Persistence Via Word CxmDll Registry Value](pr-6896/rules/windows/registry/registry_set/registry_set_office_word_cxmdll_enabled.kql) | new rule | medium |
+| [Potential Persistence Via Application DLL Path Registry Value](pr-6896/rules/windows/registry/registry_set/registry_set_persistence_app_dll_path_values.kql) | new rule | medium |
+| [Potential Persistence Via BidInterface Loader Path Registry Value](pr-6896/rules/windows/registry/registry_set/registry_set_persistence_bidinterface_loader_path.kql) | new rule | medium |
+| [Potential Persistence Via Code Loading Environment Variable](pr-6896/rules/windows/registry/registry_set/registry_set_persistence_code_loading_env_variables.kql) | new rule | medium |
+| [Potential Persistence Via Cryptography ExpoOffload DLL Registration](pr-6896/rules/windows/registry/registry_set/registry_set_persistence_cryptography_expooffload.kql) | new rule | medium |
+| [Potential Persistence Via Text Services Framework Input Processor Registration](pr-6896/rules/windows/registry/registry_set/registry_set_persistence_ctf_tip_registration_uncommon_process.kql) | new rule | medium |
+| [Potential Persistence Via Dbghelp Auxiliary DLL Registry Values](pr-6896/rules/windows/registry/registry_set/registry_set_persistence_dbghelp_auxiliary_dlls.kql) | new rule | medium |
+| [Potential Persistence Via Default HTML Editor Registry Keys](pr-6896/rules/windows/registry/registry_set/registry_set_persistence_default_html_editor.kql) | new rule | medium |
+| [Potential Persistence Via Explorer AppKey ShellExecute Value](pr-6896/rules/windows/registry/registry_set/registry_set_persistence_explorer_appkey_shellexecute.kql) | new rule | medium |
+| [Potential Explorer Open New Window Handler Modification](pr-6896/rules/windows/registry/registry_set/registry_set_persistence_explorer_opennewwindow_handler.kql) | new rule | medium |
+| [Potential Persistence Via Explorer Folder Shell Verb Modification](pr-6896/rules/windows/registry/registry_set/registry_set_persistence_explorer_shell_verb_susp_command.kql) | new rule | medium |
+| [Potential Persistence Via Handwriting Recognizer DLL Registration](pr-6896/rules/windows/registry/registry_set/registry_set_persistence_handwriting_recognizer_dll.kql) | new rule | medium |
+| [Potential Persistence Via IdentityStore Authentication Package Plug-in](pr-6896/rules/windows/registry/registry_set/registry_set_persistence_identitystore_ap_plugin.kql) | new rule | medium |
+| [Potential Persistence Via Windows Installer RunOnceEntries Registry Key](pr-6896/rules/windows/registry/registry_set/registry_set_persistence_installer_runonceentries.kql) | new rule | medium |
+| [Potential Persistence Via Java Agent In Java Options Environment Variable](pr-6896/rules/windows/registry/registry_set/registry_set_persistence_java_options_agent_env_variable.kql) | new rule | medium |
+| [Potential Persistence Via Legacy CPL Map Registry Key](pr-6896/rules/windows/registry/registry_set/registry_set_persistence_legacy_cpl_map.kql) | new rule | medium |
+| [Potential Persistence Via UserInitLogonScript Environment Variable](pr-6896/rules/windows/registry/registry_set/registry_set_persistence_logon_scripts_userinitlogonscript.kql) | new rule | medium |
+| [Potential Persistence Via Local Session Manager Debugger Values](pr-6896/rules/windows/registry/registry_set/registry_set_persistence_lsm_debugger_values.kql) | new rule | medium |
+| [Potential Persistence Via RPC Extensions Registry Key](pr-6896/rules/windows/registry/registry_set/registry_set_persistence_rpc_extensions.kql) | new rule | medium |
+| [Potential COM Hijacking Of Script Debugger Components](pr-6896/rules/windows/registry/registry_set/registry_set_persistence_script_debugger_com_hijack.kql) | new rule | medium |
+| [Potential Persistence Via Shell Launcher Registry Configuration](pr-6896/rules/windows/registry/registry_set/registry_set_persistence_shell_launcher_shell.kql) | new rule | medium |
+| [Potential Persistence Via SPReviewEnabler Registry Value](pr-6896/rules/windows/registry/registry_set/registry_set_persistence_spreview_enabler.kql) | new rule | medium |
+| [Potential Persistence Via ThinApp Update Environment Variables](pr-6896/rules/windows/registry/registry_set/registry_set_persistence_thinapp_update_env_vars.kql) | new rule | medium |
+| [Potential Persistence Via Uninstall String Hijack](pr-6896/rules/windows/registry/registry_set/registry_set_persistence_uninstall_string_hijack.kql) | new rule | medium |
+| [Potential Persistence Via VBA Monitors Or VBE Add-In Registry Keys](pr-6896/rules/windows/registry/registry_set/registry_set_persistence_vba_monitors_vbe_addins.kql) | new rule | medium |
+| [Potential Persistence Via Windows Internal DLL Load Hook Registry Values](pr-6896/rules/windows/registry/registry_set/registry_set_persistence_windows_internal_dll_load_hooks.kql) | new rule | medium |
+| [Potential Persistence Via Windows Update ServiceStartup Registry Key](pr-6896/rules/windows/registry/registry_set/registry_set_persistence_windows_update_servicestartup.kql) | new rule | medium |
+| [Potential Persistence Via PolicyManager DLL Path Registry Values](pr-6896/rules/windows/registry/registry_set/registry_set_policymanager_dll_path_values.kql) | new rule | medium |
+| [Potential Persistence Via PushRouter TestDllPath2 Registry Value](pr-6896/rules/windows/registry/registry_set/registry_set_pushrouter_testdllpath2.kql) | new rule | medium |
+| [Potential Autoruns Evasion Via Environment Variable As Run Key Program](pr-6896/rules/windows/registry/registry_set/registry_set_run_key_bare_environment_variable.kql) | new rule | medium |
+| [Potential Persistence Via Suspicious Service Failure Command](pr-6896/rules/windows/registry/registry_set/registry_set_service_failure_command_susp.kql) | new rule | medium |
+| [Potential DLL Sideloading Preparation Via PreferExternalManifest](pr-6896/rules/windows/registry/registry_set/registry_set_sidebyside_preferexternalmanifest_enabled.kql) | new rule | medium |
+| [Potential Persistence Via Terminal Server Utilities Registry Command Table](pr-6896/rules/windows/registry/registry_set/registry_set_terminal_server_utilities_command_table.kql) | new rule | medium |
+| [Potential Persistence Via VMware Tools Usermode ShimPath Registry Value](pr-6896/rules/windows/registry/registry_set/registry_set_vmware_tools_usermode_shimpath.kql) | new rule | medium |
+| [Potential Windows Update Test Mode Abuse Via Registry](pr-6896/rules/windows/registry/registry_set/registry_set_windows_update_test_key.kql) | new rule | medium |
+| [Potential Persistence Via Wireless Docking Provider DLL Registration](pr-6896/rules/windows/registry/registry_set/registry_set_wireless_docking_provider_dll.kql) | new rule | medium |
+| [Suspicious WOW64 Per-Process CPU Emulation DLL Registration](pr-6896/rules/windows/registry/registry_set/registry_set_wow64_per_process_dll_redirection.kql) | new rule | high |
+| [Potential Persistence Via WSMAN NitsInjector Registry Value](pr-6896/rules/windows/registry/registry_set/registry_set_wsman_nitsinjector.kql) | new rule | medium |
 
 ## [#6895](https://github.com/SigmaHQ/sigma/pull/6895) Add Linux anacron backdoor detections (CVE-2026-159651)
 
@@ -30,6 +115,7 @@ Rebuilt 2026-12-31 14:50 UTC from 300 open pull requests. When a pull request is
 |---|---|---|
 | [Forced Virtual Machine Termination via Esxcli or Vim-Cmd](pr-6892/rules/linux/process_creation/proc_creation_lnx_esxi_vm_termination.kql) | new rule | high |
 | [Reverse Proxy Tunneling via Chisel or Plink](pr-6892/rules/linux/process_creation/proc_creation_win_proxy_tunneling_chisel_plink.kql) | new rule | high |
+| [WmiApSrv Service Registry Key Tampering](pr-6892/rules/windows/registry/registry_event/registry_event_win_wmiapsrv_service_hijack.kql) | new rule | high |
 
 ## [#6891](https://github.com/SigmaHQ/sigma/pull/6891) new: Tunnelling Tools - 13 rules for reverse tunnels, relay networks and overlay VPN clients
 
@@ -2325,23 +2411,4 @@ Rebuilt 2026-12-31 14:50 UTC from 300 open pull requests. When a pull request is
 | Rule | Change | Level |
 |---|---|---|
 | [Potential Veeam PostgreSQL Credential Table Query Via Psql.EXE](pr-6464/rules/windows/process_creation/proc_creation_win_psql_veeam_credential_query.kql) | new rule | medium |
-
-## [#6459](https://github.com/SigmaHQ/sigma/pull/6459) new: COM TypeLib hijack via scriptlet moniker + script runtime loaded by Explorer
-
-| Rule | Change | Level |
-|---|---|---|
-| [Windows Script Host Or Scriptlet Runtime Loaded By Explorer](pr-6459/rules/windows/image_load/image_load_explorer_script_runtime_load.kql) | new rule | high |
-| [COM TypeLib Hijack Via Scriptlet Or Remote Moniker](pr-6459/rules/windows/registry/registry_set/registry_set_persistence_typelib_script_moniker.kql) | new rule | high |
-
-## [#6456](https://github.com/SigmaHQ/sigma/pull/6456) new: Potential Launch Agent/Daemon Masquerading As Apple
-
-| Rule | Change | Level |
-|---|---|---|
-| [Potential Launch Agent/Daemon Masquerading As Apple](pr-6456/rules/macos/file_event/file_event_macos_launch_item_masquerading_as_apple.kql) | new rule | medium |
-
-## [#6452](https://github.com/SigmaHQ/sigma/pull/6452) Add Azazel ransom note creation rule for Linux
-
-| Rule | Change | Level |
-|---|---|---|
-| [Azazel Ransom Note Creation - Linux](pr-6452/rules-emerging-threats/2026/TA/Azazel/file_event_lnx_azazel_ransom_note.kql) | new rule | high |
 

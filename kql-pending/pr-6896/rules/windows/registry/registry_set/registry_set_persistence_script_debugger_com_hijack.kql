@@ -1,0 +1,32 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential COM Hijacking Of Script Debugger Components
+// Sigma ID: 5c6e5e27-ce95-425d-b937-07cb30241b5f
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1546.015
+// Description: Detects the registration of the Windows Script Debugger class
+//   ({834128A2-51F4-11D0-8F20-00805F2CD064}) or of the Process Debug Manager class
+//   ({78A51822-51F4-11D0-8F20-00805F2CD064}) with a server located outside of the Program Files
+//   directories, other than the system "pdm.dll". The Process Debug Manager is instantiated by the
+//   script engines when script debugging is enabled, and the script debugger is started when a
+//   script error is debugged. An attacker can point these classes to its own binary in order to get
+//   it loaded by the processes that host a script engine.
+// False positives:
+//   - Development tools installed outside of the Program Files directories that register their own Process Debug Manager
+//   - Debuggers that register a LocalServer32 command line with arguments, or the legacy Machine Debug Manager (mdm.exe) outside of the Program Files directories
+// References:
+//   - https://www.hexacorn.com/blog/2013/09/19/beyond-good-ol-run-key-part-4/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/registry/registry_set/registry_set_persistence_script_debugger_com_hijack.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 2 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where ((RegistryKey matches regex @"(?i)\\CLSID\\\{78A51822-51F4-11D0-8F20-00805F2CD064\}\\InprocServer32.*$" or RegistryKey matches regex @"(?i)\\CLSID\\\{834128A2-51F4-11D0-8F20-00805F2CD064\}\\LocalServer32.*$") and RegistryKey endswith "\\(Default)") and (not((((RegistryValueData startswith "\"C:\\Program Files (x86)\\" or RegistryValueData startswith "\"C:\\Program Files\\" or RegistryValueData startswith "%%CommonProgramFiles%%\\" or RegistryValueData startswith "%%CommonProgramFiles(x86)%%\\" or RegistryValueData startswith "%%ProgramFiles%%\\" or RegistryValueData startswith "%%ProgramFiles(x86)%%\\" or RegistryValueData startswith "%CommonProgramFiles%\\" or RegistryValueData startswith "%CommonProgramFiles(x86)%\\" or RegistryValueData startswith "%ProgramFiles%\\" or RegistryValueData startswith "%ProgramFiles(x86)%\\" or RegistryValueData startswith "C:\\Program Files (x86)\\" or RegistryValueData startswith "C:\\Program Files\\") and (RegistryValueData endswith ".dll" or RegistryValueData endswith ".dll\"" or RegistryValueData endswith ".exe" or RegistryValueData endswith ".exe\"")) or (RegistryValueData in~ ("\"C:\\Windows\\System32\\pdm.dll\"", "\"C:\\Windows\\SysWOW64\\pdm.dll\"", "%%SystemRoot%%\\System32\\pdm.dll", "%%SystemRoot%%\\SysWOW64\\pdm.dll", "%SystemRoot%\\System32\\pdm.dll", "%SystemRoot%\\SysWOW64\\pdm.dll", "C:\\Windows\\System32\\pdm.dll", "C:\\Windows\\SysWOW64\\pdm.dll")))))

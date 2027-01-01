@@ -1,0 +1,29 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Explorer Open New Window Handler Modification
+// Sigma ID: b9bd606f-92e6-4cdb-aa07-de643e09eea1
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1546.015
+// Description: Detects the modification of the "opennewwindow" shell verb command of the CLSID
+//   {52205fd8-5dfb-447d-801a-d0b52f2e83e1}. Explorer invokes this verb each time a new Explorer
+//   window is opened, for example with the Win+E shortcut or when explorer.exe is started. An
+//   attacker can override the command in the user classes hive, without administrative rights, in
+//   order to get a program executed each time an Explorer window is opened.
+// False positives:
+//   - Third-party file managers that set themselves as the default file manager for the Win+E shortcut through this per-user key, such as Files or Sigma File Manager
+// References:
+//   - https://www.hexacorn.com/blog/2017/12/08/beyond-good-ol-run-key-part-68/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/registry/registry_set/registry_set_persistence_explorer_opennewwindow_handler.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 1 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where RegistryKey matches regex @"(?i)\\CLSID\\\{52205fd8-5dfb-447d-801a-d0b52f2e83e1\}\\shell\\opennewwindow\\command.*$" and (not((InitiatingProcessFolderPath =~ "C:\\Windows\\System32\\poqexec.exe" or (InitiatingProcessFolderPath startswith "C:\\Windows\\WinSxS\\" and InitiatingProcessFolderPath endswith "\\TiWorker.exe"))))

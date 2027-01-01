@@ -1,0 +1,34 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6897 new: Hexacorn Persistence Techniques - File, Image Load And Process - 22 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6897
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Path Interception Via Unquoted Program Files Path - File Creation
+// Sigma ID: 2413ad16-c7c2-4b3f-aa62-597fffc32e14
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: execution, persistence, privilege-escalation, stealth, T1574.009
+// Description: Detects the creation of an executable or a DLL whose name is a truncated form of the Program
+//   Files path, such as "C:\Program.dll", "C:\Program Files.exe" or a single word EXE or DLL
+//   directly below the Program Files directory. When a command line holds an unquoted path that
+//   contains spaces, Windows tries each space delimited prefix as a program name, and rundll32.exe
+//   does the same for the DLL path, so that a file planted with such a name is executed instead of
+//   the intended one. The creation of "C:\program.exe" is covered by the rule "Creation Exe for
+//   Service with Unquoted Path".
+// False positives:
+//   - Badly packaged software that drops an executable or a DLL directly in the root of the Program Files directory
+// References:
+//   - https://www.hexacorn.com/blog/2016/03/26/beyond-good-ol-run-key-part-37/
+//   - https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessw
+//   - https://blackpointcyber.com/blog/unlocking-the-mystery-of-unquoted-service-paths-another-opportunity-for-privilege-escalation/
+//   - https://ired.team/offensive-security/privilege-escalation/unquoted-service-paths
+//   - https://devblogs.microsoft.com/oldnewthing/20240723-00/?p=110032
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/19d622cb6acf8e886c5cd44cd7636c57ccdf9b29/rules/windows/file/file_event/file_event_win_unquoted_path_interception_file_creation.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceFileEvents
+| where (FolderPath endswith ":\\Program Files.dll" or FolderPath endswith ":\\Program Files.exe" or FolderPath endswith ":\\Program.com" or FolderPath endswith ":\\Program.dll") or FolderPath matches regex "(?i)^[a-z]:\\\\Program Files( \\(x86\\))?\\\\[^\\\\ ]+\\.(exe|dll)$"

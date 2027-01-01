@@ -1,0 +1,36 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Persistence Via Dbghelp Auxiliary DLL Registry Values
+// Sigma ID: 3929cb54-9c6d-4b9c-a902-ed91e8489620
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: execution, persistence, privilege-escalation, stealth, T1574
+// Description: Detects the registration of a library under the "KnownManagedDebuggingDlls" or
+//   "MiniDumpAuxiliaryDlls" keys by a process other than Windows Installer or the Windows servicing
+//   stack, and a Sysinternals "DbgHelpPath" setting that points to a user writable or remote
+//   location. "dbghelp.dll" enumerates the two HKLM keys and loads the listed libraries with
+//   LoadLibrary when a debugger or a minidump writer, for example Windows Error Reporting or a tool
+//   calling MiniDumpWriteDump, handles a process. Only the .NET runtimes register their data access
+//   components ("mscordacwks.dll", "mscordaccore.dll") there, through their installers. Sysinternals
+//   tools such as VMMap, Process Explorer and Process Monitor load the "dbghelp.dll" named by their
+//   "DbgHelpPath" value at startup. An attacker can add an entry to have a DLL loaded into
+//   diagnostic and administration tools, often running elevated.
+// False positives:
+//   - .NET runtime or SDK installations that do not use Windows Installer, for example a script based installation that registers "mscordaccore.dll"
+//   - Analysts who point a Sysinternals tool to a "dbghelp.dll" of the Debugging Tools for Windows unpacked in their profile
+// References:
+//   - https://www.hexacorn.com/blog/2019/08/26/beyond-good-ol-run-key-part-113/
+//   - https://www.hexacorn.com/blog/2014/12/04/beyond-good-ol-run-key-part-19/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/registry/registry_set/registry_set_persistence_dbghelp_auxiliary_dlls.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 3 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where ((RegistryKey matches regex @"(?i)\\Microsoft\\Windows NT\\CurrentVersion\\KnownManagedDebuggingDlls.*$" or RegistryKey matches regex @"(?i)\\Microsoft\\Windows NT\\CurrentVersion\\MiniDumpAuxiliaryDlls.*$") and (not(((InitiatingProcessFolderPath in~ ("C:\\Windows\\System32\\msiexec.exe", "C:\\Windows\\SysWOW64\\msiexec.exe")) or InitiatingProcessFolderPath =~ "C:\\Windows\\servicing\\TrustedInstaller.exe" or (InitiatingProcessFolderPath startswith "C:\\Windows\\WinSxS\\" and InitiatingProcessFolderPath endswith "\\TiWorker.exe"))))) or ((RegistryKey matches regex @"(?i)\\Software\\Sysinternals.*$" and RegistryKey contains "\\DbgHelpPath") and ((RegistryValueData contains ":\\PerfLogs\\" or RegistryValueData contains ":\\ProgramData\\" or RegistryValueData contains ":\\Temp\\" or RegistryValueData contains ":\\Users\\" or RegistryValueData contains ":\\Windows\\Tasks\\" or RegistryValueData contains ":\\Windows\\Temp\\") or RegistryValueData startswith "\\\\"))

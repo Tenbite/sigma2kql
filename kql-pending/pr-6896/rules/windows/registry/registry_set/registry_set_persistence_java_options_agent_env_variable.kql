@@ -1,0 +1,34 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Persistence Via Java Agent In Java Options Environment Variable
+// Sigma ID: 82cbfac5-fc67-4981-8209-651f63702b1c
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1546
+// Description: Detects the creation of a persistent Java options environment variable that loads a native or
+//   Java agent or changes the boot class path. The variables covered are "JAVA_TOOL_OPTIONS",
+//   "_JAVA_OPTIONS", "JDK_JAVA_OPTIONS", "IBM_JAVA_OPTIONS" and "OPENJ9_JAVA_OPTIONS". The Java
+//   virtual machine reads these variables at start-up, so that the agent named with "-agentpath",
+//   "-agentlib" or "-javaagent" is loaded into every Java process of the user or of the system. An
+//   attacker can use this in order to get a DLL or a JAR file executed each time a Java application
+//   starts.
+// False positives:
+//   - Application performance monitoring, observability and security agents for Java that are attached through a system wide Java options variable
+//   - Developers that enable a debugging or profiling agent for all their Java processes
+// References:
+//   - https://www.hexacorn.com/blog/2017/09/27/beyond-good-ol-run-key-part-65/
+//   - https://docs.oracle.com/javase/8/docs/technotes/guides/troubleshoot/envvars002.html
+//   - https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html
+//   - https://eclipse.dev/openj9/docs/env_var/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/registry/registry_set/registry_set_persistence_java_options_agent_env_variable.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceRegistryEvents
+| where (RegistryKey endswith "\\Environment\\_JAVA_OPTIONS" or RegistryKey endswith "\\Environment\\IBM_JAVA_OPTIONS" or RegistryKey endswith "\\Environment\\JAVA_TOOL_OPTIONS" or RegistryKey endswith "\\Environment\\JDK_JAVA_OPTIONS" or RegistryKey endswith "\\Environment\\OPENJ9_JAVA_OPTIONS") and (RegistryValueData contains "-agentlib:" or RegistryValueData contains "-agentpath:" or RegistryValueData contains "-javaagent:" or RegistryValueData contains "-Xbootclasspath")

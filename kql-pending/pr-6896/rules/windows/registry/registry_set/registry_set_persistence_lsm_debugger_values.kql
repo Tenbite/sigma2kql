@@ -1,0 +1,29 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Persistence Via Local Session Manager Debugger Values
+// Sigma ID: c7ca36b0-a82f-4f76-abe6-5e30f00553a8
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1546
+// Description: Detects the creation of the "DebugTS", "LSMBreakOnStart" or "Debugger" values under the
+//   "Control\Terminal Server" registry key. When the Local Session Manager service starts with
+//   "DebugTS" or "LSMBreakOnStart" set to 2, it launches the debugger "ntsd" as SYSTEM and attaches
+//   it to itself. As the debugger is started without a full path, an attacker can enable this
+//   debugging option and place a file named "ntsd.exe" in a directory of the search path in order to
+//   get it executed as SYSTEM at each boot.
+// False positives:
+//   - Debugging of the Remote Desktop Services components by a developer or by the vendor support
+// References:
+//   - https://www.hexacorn.com/blog/2017/04/02/beyond-good-ol-run-key-part-61/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/registry/registry_set/registry_set_persistence_lsm_debugger_values.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceRegistryEvents
+| where RegistryKey endswith "\\Control\\Terminal Server\\Debugger" or RegistryKey endswith "\\Control\\Terminal Server\\DebugTS" or RegistryKey endswith "\\Control\\Terminal Server\\LSMBreakOnStart"

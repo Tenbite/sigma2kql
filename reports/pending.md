@@ -1,18 +1,33 @@
 # Pending rules run
 
-- Run: 2026-12-31 14:50 UTC
-- Open pull requests checked: 300 (drafts skipped: 5)
+- Run: 2027-01-01 15:12 UTC
+- Open pull requests checked: 300 (drafts skipped: 6)
 - Pull requests with converted rules: 143
 
 | Result | Rule files |
 |---|---|
-| Converted and valid | 1625 |
+| Converted and valid | 1692 |
 | Failed validation | 10 |
-| Failed conversion | 1099 |
-| Skipped (filters) | 289 |
+| Failed conversion | 1112 |
+| Skipped (filters) | 315 |
 
 ## Not converted
 
+- #6902 `rules/network/cisco/aaa/cisco_cli_modify_config.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6901 `rules/network/zeek/zeek_default_cobalt_strike_certificate.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6898 `rules-threat-hunting/windows/powershell/powershell_script/posh_ps_symmetric_encryption_decryption_routine.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6898 `rules/windows/powershell/powershell_script/posh_ps_base64_mz_header.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6898 `rules/windows/powershell/powershell_script/posh_ps_discovery_win32_api_functions.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6898 `rules/windows/powershell/powershell_script/posh_ps_hacktool_author_artifacts.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6898 `rules/windows/powershell/powershell_script/posh_ps_office_application_com_automation_macro_execution.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6898 `rules/windows/powershell/powershell_script/posh_ps_outlook_rule_creation_via_com.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6898 `rules/windows/powershell/powershell_script/posh_ps_pastebin_api_upload.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6898 `rules/windows/powershell/powershell_script/posh_ps_susp_amsi_bypass_strings.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6898 `rules/windows/powershell/powershell_script/posh_ps_susp_kerberos_ticket_retrieval_lsa_api.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6898 `rules/windows/powershell/powershell_script/posh_ps_susp_rpc_runtime_hooking_ndrclientcall.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6898 `rules/windows/powershell/powershell_script/posh_ps_webcam_video_capture_capabilities.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6898 `rules/windows/powershell/powershell_script/posh_ps_word_normal_template_vba_injection.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
+- #6897 `rules/windows/image_load/image_load_side_load_non_existent_dlls_uncommon.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: Signed
 - #6891 `rules/windows/dns_query/dns_query_win_gsocket_qsocket_relay_network.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6891 `rules/windows/dns_query/dns_query_win_reverse_tunnel_service_domain_non_browser.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6888 `rules/linux/auditd/execve/lnx_auditd_change_file_time_attr.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
@@ -66,7 +81,7 @@
 - #6877 `rules-emerging-threats/2023/TA/FIN7/posh_ps_apt_fin7_powertrash_execution.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6877 `rules-emerging-threats/2024/Exploits/CVE-2024-1709/win_security_exploit_cve_2024_1709_user_database_modification_screenconnect.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: AccessMask
 - #6877 `rules-emerging-threats/2024/Exploits/CVE-2024-3400/paloalto_globalprotect_exploit_cve_2024_3400_command_injection.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6877 `rules-emerging-threats/2024/Malware/Raspberry-Robin/image_load_malware_raspberry_robin_side_load_aclui_oleview.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: Signed
+- #6877 `rules-emerging-threats/2024/Malware/Raspberry-Robin/image_load_malware_raspberry_robin_side_load_aclui_oleview.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: Signed. Invalid SigmaDetectionItem field name encountered: Signed
 - #6877 `rules-emerging-threats/2024/Malware/kapeka/win_security_malware_kapeka_backdoor_scheduled_task_creation.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6877 `rules-emerging-threats/2025/Exploits/CVE-2025-31324/proc_creation_lnx_sap_netweaver_susp_child_process.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: CurrentDirectory
 - #6877 `rules-emerging-threats/2025/Exploits/CVE-2025-31324/proc_creation_win_sap_netweaver_susp_child_process.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: CurrentDirectory. Invalid SigmaDetectionItem field name encountered: CurrentDirectory
@@ -416,9 +431,9 @@
 - #6877 `rules/windows/driver_load/driver_load_win_windivert.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6877 `rules/windows/file/file_access/file_access_win_susp_credential_manager_access.yml`: SigmaTransformationError: MDE does not record file reads; file_access rules would match writes instead
 - #6877 `rules/windows/file/file_access/file_access_win_susp_crypto_currency_wallets.yml`: SigmaTransformationError: MDE does not record file reads; file_access rules would match writes instead
-- #6877 `rules/windows/image_load/image_load_dll_unsigned_node_load.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: Signed. Invalid SigmaDetectionItem field name encountered: Signed
-- #6877 `rules/windows/image_load/image_load_side_load_jli.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: Signed. Invalid SigmaDetectionItem field name encountered: Signed. Invalid SigmaDetectionItem field name encountered: Signed
-- #6877 `rules/windows/image_load/image_load_side_load_keyscrambler.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: Signature. Invalid SigmaDetectionItem field name encountered: Signed. Invalid SigmaDetectionItem field name encountered: Signed. Invalid SigmaDetectionItem field name encountered: Signed
+- #6877 `rules/windows/image_load/image_load_dll_unsigned_node_load.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: Signed. Invalid SigmaDetectionItem field name encountered: Signed. Invalid SigmaDetectionItem field name encountered: Signed
+- #6877 `rules/windows/image_load/image_load_side_load_jli.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: Signed. Invalid SigmaDetectionItem field name encountered: Signed. Invalid SigmaDetectionItem field name encountered: Signed. Invalid SigmaDetectionItem field name encountered: Signed
+- #6877 `rules/windows/image_load/image_load_side_load_keyscrambler.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: Signature. Invalid SigmaDetectionItem field name encountered: Signed. Invalid SigmaDetectionItem field name encountered: Signed. Invalid SigmaDetectionItem field name encountered: Signed. Invalid SigmaDetectionItem field na
 - #6877 `rules/windows/image_load/image_load_side_load_mfdetours_unsigned.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: SignatureStatus. Invalid SigmaDetectionItem field name encountered: Signature. Invalid SigmaDetectionItem field name encountered: Signed. Invalid SigmaDetectionItem field name encountered: Signed. Invalid SigmaDetectionItem
 - #6877 `rules/windows/image_load/image_load_side_load_non_existent_dlls.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: Signed. Invalid SigmaDetectionItem field name encountered: SignatureStatus. Invalid SigmaDetectionItem field name encountered: Signature. Invalid SigmaDetectionItem field name encountered: Signed. Invalid SigmaDetectionItem
 - #6877 `rules/windows/image_load/image_load_side_load_python.yml`: SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: Signed. Invalid SigmaDetectionItem field name encountered: Signed. Invalid SigmaDetectionItem field name encountered: SignatureStatus. Invalid SigmaDetectionItem field name encountered: Signature. Invalid SigmaDetectionItem
@@ -1120,5 +1135,3 @@
 - #6471 `rules/windows/sysmon/sysmon_file_executable_detected.yml`: ValueError: Empty query: nothing in the detection maps to the target
 - #6471 `rules/windows/wmi_event/sysmon_wmi_event_subscription.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
 - #6466 `rules/windows/powershell/powershell_script/posh_ps_sensitive_file_discovery.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6463 `rules/windows/powershell/powershell_script/posh_ps_invoke_command_remote.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:
-- #6463 `rules/windows/powershell/powershell_script/posh_ps_remote_session_creation.yml`: SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:

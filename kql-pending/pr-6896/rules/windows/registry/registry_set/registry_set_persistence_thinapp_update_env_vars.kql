@@ -1,0 +1,29 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Persistence Via ThinApp Update Environment Variables
+// Sigma ID: 8314b854-8eaa-4f46-adf9-722c1c65fbf5
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1546
+// Description: Detects the creation of a persistent environment variable whose name starts with "TS_UPDATE_",
+//   such as "TS_UPDATE_CMDLINE" or "TS_UPDATE_0", in the user or in the system environment registry
+//   key. The runtime of applications packaged with VMware ThinApp (formerly Thinstall) reads these
+//   variables at start-up and, when "TS_UPDATE_0" is set, runs the command line stored in
+//   "TS_UPDATE_CMDLINE" instead of the packaged application. A persistent copy of these variables in
+//   the registry gets a program executed each time a ThinApp packaged application is started.
+// False positives:
+//   - Unknown
+// References:
+//   - https://www.hexacorn.com/blog/2016/07/08/beyond-good-ol-run-key-part-41/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/registry/registry_set/registry_set_persistence_thinapp_update_env_vars.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceRegistryEvents
+| where RegistryKey contains "\\Environment\\TS_UPDATE_"

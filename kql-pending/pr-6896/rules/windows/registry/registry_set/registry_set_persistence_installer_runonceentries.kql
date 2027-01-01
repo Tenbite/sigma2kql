@@ -1,0 +1,32 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Persistence Via Windows Installer RunOnceEntries Registry Key
+// Sigma ID: c4a86c16-2649-455c-8de9-2ab8be9dc3fb
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1547.001
+// Description: Detects a value written under the "CurrentVersion\Installer\RunOnceEntries" registry key by a
+//   process other than "msiexec.exe". Windows Installer stores in this key the command line it has
+//   to resume after a reboot in the middle of an installation. After the restart "msiexec.exe" is
+//   started with "/@ <identifier>" and loads its real arguments from the matching value. An attacker
+//   can plant a value there so that a Windows Installer command of their choice, for example the
+//   installation of a package, is run by "msiexec.exe" when the pending entry is processed. Only the
+//   Windows Installer service is expected to write to this key.
+// False positives:
+//   - Unknown
+// References:
+//   - https://www.hexacorn.com/blog/2019/05/29/beyond-good-ol-run-key-part-105/
+//   - https://github.com/wine-mirror/wine/blob/6265f77003e2d501a83e8a1780b5e78ad55b230f/programs/msiexec/msiexec.c#L695-L705
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/registry/registry_set/registry_set_persistence_installer_runonceentries.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 1 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where RegistryKey matches regex @"(?i)\\Microsoft\\Windows\\CurrentVersion\\Installer\\RunOnceEntries.*$" and (not((RegistryValueData =~ "(Empty)" or (InitiatingProcessFolderPath in~ ("C:\\Windows\\System32\\msiexec.exe", "C:\\Windows\\SysWOW64\\msiexec.exe")))))

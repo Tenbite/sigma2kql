@@ -1,0 +1,44 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Persistence Via Windows Internal DLL Load Hook Registry Values
+// Sigma ID: 7970e526-62d6-4b18-be33-906da1e0648e
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: execution, persistence, privilege-escalation, stealth, T1574
+// Description: Detects the creation or modification of registry values that make a Windows component load an
+//   arbitrary library. These values are either undocumented test hooks or rarely changed settings.
+//   Covered values are "TestAggregatorDll" and "TestUndockedAggregatorDll" under
+//   "Diagnostics\DiagTrack\TestHooks" (loaded at system start) and "AdmParseLibrary" under "Group
+//   Policy\Test" (loaded when administrative templates are parsed). Also covered are
+//   "GPExtensionDLL" of the Windows Firewall service "mpssvc" (loaded by "fwpolicyiomgr.dll") and
+//   "PeerdistDllName" of the BranchCache client when it is not "peerdist.dll". The "Internet
+//   Settings\LUI" error dialog handlers of "wininet.dll" are covered when they differ from the
+//   default "wininetlui.dll" entry. A library registered under "MSDTC\XADLL" is covered when it sits
+//   in a user writable or remote location. The test hook values do not exist on a default
+//   installation. All of them result in a DLL being loaded into a signed Microsoft process, mostly
+//   with SYSTEM rights.
+// False positives:
+//   - Database client software that registers an XA library for the Distributed Transaction Coordinator from a non standard directory
+// References:
+//   - https://www.hexacorn.com/blog/2022/01/22/beyond-good-ol-run-key-part-137/
+//   - https://www.hexacorn.com/blog/2022/01/23/beyond-good-ol-run-key-part-138/
+//   - https://www.hexacorn.com/blog/2025/07/05/beyond-good-ol-run-key-part-147/
+//   - https://www.hexacorn.com/blog/2025/07/05/beyond-good-ol-run-key-part-148/
+//   - https://www.hexacorn.com/blog/2025/07/11/beyond-good-ol-run-key-part-149/
+//   - https://www.hexacorn.com/blog/2025/12/31/beyond-good-ol-run-key-part-149-update/
+//   - https://www.hexacorn.com/blog/2025/10/25/beyond-good-ol-run-key-part-153/
+//   - https://www.hexacorn.com/blog/2025/12/31/beyond-good-ol-run-key-part-152/
+//   - https://learn.microsoft.com/en-us/troubleshoot/windows/win32/xa-transaction-require-registry-entry
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/registry/registry_set/registry_set_persistence_windows_internal_dll_load_hooks.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 2 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where ((RegistryKey endswith "\\Services\\mpssvc\\Parameters\\GPExtensionDLL" or RegistryKey endswith "\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\TestHooks\\TestAggregatorDll" or RegistryKey endswith "\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\TestHooks\\TestUndockedAggregatorDll" or RegistryKey endswith "\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\\Test\\AdmParseLibrary") or (RegistryKey endswith "\\Microsoft\\Windows NT\\CurrentVersion\\PeerDist\\Extension\\PeerdistDllName" and (not(RegistryValueData =~ "peerdist.dll"))) or (RegistryKey matches regex @"(?i)\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\LUI.*$" and (not((RegistryValueData in~ ("%%SystemRoot%%\\system32\\wininetlui.dll!InternetErrorDlgEx", "%SystemRoot%\\system32\\wininetlui.dll!InternetErrorDlgEx", "C:\\Windows\\system32\\wininetlui.dll!InternetErrorDlgEx"))))) or (RegistryKey matches regex @"(?i)\\SOFTWARE\\Microsoft\\MSDTC\\XADLL.*$" and ((RegistryValueData contains ":\\PerfLogs\\" or RegistryValueData contains ":\\ProgramData\\" or RegistryValueData contains ":\\Temp\\" or RegistryValueData contains ":\\Users\\" or RegistryValueData contains ":\\Windows\\Tasks\\" or RegistryValueData contains ":\\Windows\\Temp\\") or RegistryValueData startswith "\\\\"))) and (not((isnull(RegistryValueData) or RegistryValueData =~ "" or RegistryValueData =~ "(Empty)")))

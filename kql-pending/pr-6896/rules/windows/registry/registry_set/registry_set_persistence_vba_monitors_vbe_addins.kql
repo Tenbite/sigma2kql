@@ -1,0 +1,35 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Persistence Via VBA Monitors Or VBE Add-In Registry Keys
+// Sigma ID: 2de28e1a-1cee-4d50-b8b4-3bba839905a3
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: persistence, T1137
+// Description: Detects the registration of a Visual Basic event monitor under "SOFTWARE\Microsoft\VBA\Monitors"
+//   (native and WOW6432Node views) or of an add-in of the Visual Basic Editor under
+//   "Software\Microsoft\VBA\VBE\6.0\Addins" (and "Addins64"). The "Monitors" key is a debugging hook
+//   that does not exist on a default installation: the Visual Basic 6 runtime ("MSVBVM60.DLL") and
+//   the VBA engine of Microsoft Office ("VBE6.dll", "VBE7.dll") enumerate its subkeys and create the
+//   COM object named by the "CLSID" value when "EnableEventMonitor" is set, which loads the
+//   referenced DLL into every Visual Basic application and into Office when macros run. A VBE add-in
+//   with a "LoadBehavior" other than zero is a COM library that the VBA editor loads at startup.
+//   Both locations can be used to persist inside signed Microsoft processes.
+// False positives:
+//   - Installation of developer add-ins for the VBA editor such as Rubberduck or MZ-Tools by an installer that is not based on Windows Installer
+// References:
+//   - https://www.hexacorn.com/blog/2014/01/10/beyond-good-ol-run-key-part-6-2/
+//   - https://www.hexacorn.com/blog/2016/10/21/beyond-good-ol-run-key-part-48/
+//   - https://github.com/dragokas/hijackthis/blob/aeb66f011ea11bc72b1e37752e5faa5f4b2a3614/src/modMain_2.bas#L1346-L1401
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/registry/registry_set/registry_set_persistence_vba_monitors_vbe_addins.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 2 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where ((RegistryKey matches regex @"(?i)\\SOFTWARE\\Microsoft\\VBA\\Monitors.*$" or RegistryKey matches regex @"(?i)\\SOFTWARE\\WOW6432Node\\Microsoft\\VBA\\Monitors.*$") or (RegistryKey contains "\\Software\\Microsoft\\VBA\\VBE\\6.0\\Addins" and RegistryKey endswith "\\LoadBehavior")) and (not(((RegistryKey contains "\\Software\\Microsoft\\VBA\\VBE\\6.0\\Addins" and RegistryValueData =~ "DWORD (0x00000000)") or (RegistryKey contains "\\Software\\Microsoft\\VBA\\VBE\\6.0\\Addins" and (InitiatingProcessFolderPath in~ ("C:\\Windows\\System32\\msiexec.exe", "C:\\Windows\\SysWOW64\\msiexec.exe"))) or (RegistryKey contains "\\Software\\Microsoft\\VBA\\VBE\\6.0\\Addins" and (InitiatingProcessFolderPath startswith "C:\\Program Files (x86)\\Microsoft Office\\" or InitiatingProcessFolderPath startswith "C:\\Program Files\\Microsoft Office\\") and (InitiatingProcessFolderPath endswith "\\EXCEL.EXE" or InitiatingProcessFolderPath endswith "\\MSACCESS.EXE" or InitiatingProcessFolderPath endswith "\\OUTLOOK.EXE" or InitiatingProcessFolderPath endswith "\\POWERPNT.EXE" or InitiatingProcessFolderPath endswith "\\VISIO.EXE" or InitiatingProcessFolderPath endswith "\\WINPROJ.EXE" or InitiatingProcessFolderPath endswith "\\WINWORD.EXE")))))

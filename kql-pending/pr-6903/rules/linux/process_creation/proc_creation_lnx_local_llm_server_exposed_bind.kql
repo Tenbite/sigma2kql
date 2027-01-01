@@ -1,0 +1,31 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6903 new: Linux detections for AI coding agent permission bypass, exposed LLM servers, and MCP config modification
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6903
+// Pull request author: remmapai
+// Change: new rule
+// Title: Local LLM Inference Server Bound To All Network Interfaces
+// Sigma ID: 78897e92-a379-4c41-9984-05758b92fac4
+// Status: experimental | Level: medium
+// Author: RemMap
+// Date: 2027-01-01 | Modified: -
+// ATT&CK: initial-access, exfiltration, T1190
+// Description: Detects local LLM inference and proxy servers (vLLM, llama.cpp server, LiteLLM, Text Generation
+//   Inference, or containerized Ollama) started with command-line flags binding the API listener to
+//   all network interfaces (0.0.0.0 or ::). Many local LLM runtimes do not enforce authentication by
+//   default; exposing their API endpoints beyond localhost can permit unauthorized inference, model
+//   exfiltration, SSRF, or remote abuse.
+// False positives:
+//   - Dedicated inference servers intentionally exposed on an internal or segmented network behind a reverse proxy or firewall.
+// References:
+//   - https://docs.ollama.com/faq
+//   - https://docs.vllm.ai/en/latest/serving/openai_compatible_server.html
+//   - https://docs.litellm.ai/docs/proxy/deploy
+//   - https://github.com/remmapai/remmap
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/62af25da9f0f426202a46eb38885bb8bb87760df/rules/linux/process_creation/proc_creation_lnx_local_llm_server_exposed_bind.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (((FolderPath endswith "/llama-server" or FolderPath endswith "/vllm" or FolderPath endswith "/litellm" or FolderPath endswith "/text-generation-launcher" or FolderPath endswith "/lmdeploy") or ((FolderPath endswith "/python" or FolderPath endswith "/python3") and (ProcessCommandLine contains "vllm.entrypoints" or ProcessCommandLine contains "llama_cpp.server" or ProcessCommandLine contains "litellm" or ProcessCommandLine contains "mlx_lm.server"))) and (ProcessCommandLine contains "--host 0.0.0.0" or ProcessCommandLine contains "--host=0.0.0.0" or ProcessCommandLine contains "--host ::" or ProcessCommandLine contains "--host=::" or ProcessCommandLine contains "-H 0.0.0.0" or ProcessCommandLine contains "--hostname 0.0.0.0" or ProcessCommandLine contains "--hostname=0.0.0.0")) or ((FolderPath endswith "/docker" or FolderPath endswith "/podman") and (ProcessCommandLine contains "ollama" and ProcessCommandLine contains "OLLAMA_HOST=0.0.0.0"))

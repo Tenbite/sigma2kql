@@ -1,0 +1,33 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6903 new: Linux detections for AI coding agent permission bypass, exposed LLM servers, and MCP config modification
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6903
+// Pull request author: remmapai
+// Change: new rule
+// Title: AI Coding Agent Executed With Permission Bypass Flag
+// Sigma ID: 1862337e-522d-4a07-a2ef-778296cc1a76
+// Status: experimental | Level: medium
+// Author: RemMap
+// Date: 2027-01-01 | Modified: -
+// ATT&CK: execution, T1059
+// Description: Detects execution of AI coding agent command-line tools (Claude Code, Codex CLI, Gemini CLI,
+//   GitHub Copilot CLI) with flags that disable interactive tool-approval prompts or execution
+//   sandboxing. While these flags may be used in isolated CI pipelines or ephemeral containers,
+//   invoking an autonomous coding agent without permission prompts on a developer workstation or
+//   production host allows prompt injection or untrusted repository instructions to execute
+//   arbitrary commands without user confirmation.
+// False positives:
+//   - Automated CI/CD workflows running AI coding agents inside ephemeral, sandboxed containers.
+//   - Developers intentionally bypassing approval prompts in isolated test environments.
+// References:
+//   - https://docs.anthropic.com/en/docs/claude-code/security
+//   - https://github.com/openai/codex
+//   - https://github.com/google-gemini/gemini-cli
+//   - https://github.com/remmapai/remmap
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/62af25da9f0f426202a46eb38885bb8bb87760df/rules/linux/process_creation/proc_creation_lnx_ai_coding_agent_bypass_permissions.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "/claude" and ProcessCommandLine contains "--dangerously-skip-permissions") or (FolderPath endswith "/codex" and (ProcessCommandLine contains "--dangerously-bypass-approvals-and-sandbox" or ProcessCommandLine contains "--yolo")) or (FolderPath endswith "/gemini" and (ProcessCommandLine contains "--yolo" or ProcessCommandLine contains "--approval-mode=yolo" or ProcessCommandLine contains "--approval-mode yolo")) or (FolderPath endswith "/copilot" and ProcessCommandLine contains "--allow-all-tools") or ((FolderPath endswith "/node" or FolderPath endswith "/npx") and (ProcessCommandLine contains "--dangerously-skip-permissions" or ProcessCommandLine contains "--dangerously-bypass-approvals-and-sandbox" or ProcessCommandLine contains "--approval-mode=yolo" or ProcessCommandLine contains "--allow-all-tools"))

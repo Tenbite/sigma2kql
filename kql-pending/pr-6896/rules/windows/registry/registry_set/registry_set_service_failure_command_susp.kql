@@ -1,0 +1,36 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Persistence Via Suspicious Service Failure Command
+// Sigma ID: f2b81b2a-b55d-420e-af2b-0353c85df447
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1543.003
+// Description: Detects a service recovery program ("FailureCommand" value of a service key) that uses a command
+//   shell, a script host, a proxy execution binary, a URL, or a program in a user writable directory
+//   or on a UNC path (also when written with an environment variable such as "%TEMP%"). The Service
+//   Control Manager runs this command, by default as SYSTEM, when the service fails and its failure
+//   actions include "run a program". The action can be delayed, and a service can be made to fail on
+//   purpose, which separates the configuration from the execution. Unlike command line based
+//   detections of "sc.exe failure" or "reg.exe add", this rule also covers changes made through the
+//   ChangeServiceConfig2 API, which are written by "services.exe".
+// False positives:
+//   - Software agents that register a batch or PowerShell recovery script for their own service
+// References:
+//   - https://www.hexacorn.com/blog/2020/10/19/beyond-good-ol-run-key-part-130/
+//   - https://learn.microsoft.com/en-us/windows/win32/api/winsvc/ns-winsvc-service_failure_actionsw
+//   - https://pentestlab.blog/2020/01/22/persistence-modify-existing-service/
+//   - https://ipurple.team/2026/07/06/windows-service/
+//   - https://www.zerosalarium.com/2026/02/Defense-Evasion-The-service-run-failed-successfully.html
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/registry/registry_set/registry_set_service_failure_command_susp.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 1 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where (RegistryKey matches regex @"(?i)\\Services.*$" and RegistryKey endswith "\\FailureCommand") and ((RegistryValueData contains "%APPDATA%" or RegistryValueData contains "%LOCALAPPDATA%" or RegistryValueData contains "%ProgramData%" or RegistryValueData contains "%PUBLIC%" or RegistryValueData contains "%TEMP%" or RegistryValueData contains "%TMP%" or RegistryValueData contains "%USERPROFILE%" or RegistryValueData contains ":\\PerfLogs\\" or RegistryValueData contains ":\\ProgramData\\" or RegistryValueData contains ":\\Temp\\" or RegistryValueData contains ":\\Users\\" or RegistryValueData contains ":\\Windows\\Tasks\\" or RegistryValueData contains ":\\Windows\\Temp\\" or RegistryValueData contains "bitsadmin" or RegistryValueData contains "certutil" or RegistryValueData contains "cmd /c" or RegistryValueData contains "cmd.exe" or RegistryValueData contains "cscript" or RegistryValueData contains "http://" or RegistryValueData contains "https://" or RegistryValueData contains "mshta" or RegistryValueData contains "powershell" or RegistryValueData contains "pwsh" or RegistryValueData contains "regsvr32" or RegistryValueData contains "rundll32" or RegistryValueData contains "wscript") or (RegistryValueData startswith "\\\\" or RegistryValueData startswith "\"\\\\"))

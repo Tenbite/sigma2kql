@@ -1,0 +1,33 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Persistence Via Rover Or OASys Test Hook Registry Keys
+// Sigma ID: d1c201af-5c10-4bff-b31b-1a67f5a7c247
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1546
+// Description: Detects the creation of, or a write below, two registry keys that act as on/off switches for
+//   internal Microsoft test hooks. The presence of the class key
+//   "{16d12736-7a9e-4765-bec6-f301d679caaa}" under "CLSID" makes "userinit.exe" load
+//   "%SystemRoot%\System32\rover.dll" and call its "RunMonitor" export at every logon. The presence
+//   of the key "SOFTWARE\Microsoft\OASys\OAClient" makes the legacy error reporting client
+//   "dwwin.exe" load "%SystemRoot%\System32\btlog.dll" when an application crashes (documented on
+//   Windows XP). Neither key exists on a production system and no value is needed, the key alone
+//   enables the hook. Together with a DLL dropped under the expected name they give a persistence
+//   that autostart inventories do not list.
+// False positives:
+//   - Unlikely
+// References:
+//   - https://www.hexacorn.com/blog/2014/05/21/beyond-good-ol-run-key-part-12/
+//   - https://www.hexacorn.com/blog/2014/02/09/beyond-good-ol-run-key-part-7/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/registry/registry_event/registry_event_persistence_rover_oaclient_test_hooks.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceRegistryEvents
+| where RegistryKey contains "\\CLSID\\{16d12736-7a9e-4765-bec6-f301d679caaa}" or RegistryKey contains "\\SOFTWARE\\Microsoft\\OASys\\OAClient"

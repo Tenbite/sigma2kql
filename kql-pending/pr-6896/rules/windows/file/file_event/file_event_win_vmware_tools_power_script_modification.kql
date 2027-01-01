@@ -1,0 +1,31 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Persistence Via VMware Tools Default Power Script Modification
+// Sigma ID: 50016e24-d0b8-42cd-91a3-4c00d1c223a8
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1037
+// Description: Detects the creation or replacement of one of the default VMware Tools power operation scripts
+//   ("poweron-vm-default.bat", "poweroff-vm-default.bat", "suspend-vm-default.bat" and "resume-vm-
+//   default.bat") by a process other than Windows Installer. The VMware Tools service "vmtoolsd.exe"
+//   runs these batch files as SYSTEM when the virtual machine is powered on, shut down, suspended or
+//   resumed. The files are installed by the VMware Tools package and are not meant to be edited,
+//   custom scripts are configured separately. Commands added to them give a SYSTEM level persistence
+//   on virtual desktops and servers.
+// False positives:
+//   - Administrators who edit the default scripts instead of registering a custom script with "VMwareToolboxCmd.exe script"
+// References:
+//   - https://www.hexacorn.com/blog/2017/01/14/beyond-good-ol-run-key-part-53/
+//   - https://bohops.com/2021/10/08/analyzing-and-detecting-a-vmtools-persistence-technique/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/file/file_event/file_event_win_vmware_tools_power_script_modification.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceFileEvents
+| where (FolderPath endswith "\\VMware\\VMware Tools\\poweroff-vm-default.bat" or FolderPath endswith "\\VMware\\VMware Tools\\poweron-vm-default.bat" or FolderPath endswith "\\VMware\\VMware Tools\\resume-vm-default.bat" or FolderPath endswith "\\VMware\\VMware Tools\\suspend-vm-default.bat") and (not((InitiatingProcessFolderPath in~ ("C:\\Windows\\System32\\msiexec.exe", "C:\\Windows\\SysWOW64\\msiexec.exe"))))

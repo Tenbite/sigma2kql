@@ -1,0 +1,30 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Persistence Via Cryptography ExpoOffload DLL Registration
+// Sigma ID: 02137566-7a10-4958-a13a-53a8f0f65a03
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1547
+// Description: Detects the creation or modification of the "ExpoOffload" value under the "Cryptography\Offload"
+//   registry key. The Microsoft cryptographic providers "rsaenh.dll" and "dssenh.dll" read this
+//   value and load the DLL it points to in order to offload modular exponentiation to a hardware
+//   accelerator. As these providers are used by most processes, an attacker can set the value in
+//   order to get a DLL loaded in many processes, where it can also access the private keys that are
+//   handled.
+// False positives:
+//   - Installation of the driver package of a legacy hardware cryptographic accelerator
+// References:
+//   - https://www.hexacorn.com/blog/2017/01/27/beyond-good-ol-run-key-part-57/
+//   - https://cocomelonc.github.io/malware/2022/10/21/malware-pers-16.html
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/registry/registry_set/registry_set_persistence_cryptography_expooffload.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceRegistryEvents
+| where RegistryKey endswith "\\Microsoft\\Cryptography\\Offload\\ExpoOffload"

@@ -1,0 +1,31 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Persistence Via BidInterface Loader Path Registry Value
+// Sigma ID: e0e4527b-a5cb-4986-93c9-de8c42e2e6ca
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: execution, persistence, privilege-escalation, stealth, T1574
+// Description: Detects the creation of the ":Path" value under the "Microsoft\BidInterface\Loader" registry key
+//   with data other than the Microsoft diagnostic libraries. The value belongs to the Built-in
+//   Diagnostics (BID) tracing interface of the Microsoft data access components. Libraries such as
+//   "msado15.dll", "oledb32.dll", "sqloledb.dll" and the ADO.NET providers read it at load time and
+//   load the named DLL into the process, calling its "DllBidEntryPoint" export. The value does not
+//   exist by default and is only set to "AdoNetDiag.dll" or "msdadiag.dll" when data access tracing
+//   is enabled. Any other library is loaded into every application that uses a database connection.
+// False positives:
+//   - Database developers who enable data access tracing with a diagnostic library stored in another location
+// References:
+//   - https://www.hexacorn.com/blog/2019/07/13/beyond-good-ol-run-key-part-111/
+//   - https://www.hexacorn.com/blog/2020/10/17/beyond-good-ol-run-key-part-129/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/registry/registry_set/registry_set_persistence_bidinterface_loader_path.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceRegistryEvents
+| where RegistryKey endswith "\\Microsoft\\BidInterface\\Loader\\:Path" and (not(((isnull(RegistryValueData) or RegistryValueData =~ "" or RegistryValueData =~ "(Empty)") or RegistryValueData =~ "MSDADIAG.DLL" or (RegistryValueData in~ ("C:\\Windows\\Microsoft.NET\\Framework\\v2.0.50727\\AdoNetDiag.dll", "C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319\\AdoNetDiag.dll", "C:\\Windows\\Microsoft.NET\\Framework64\\v2.0.50727\\AdoNetDiag.dll", "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\AdoNetDiag.dll")))))

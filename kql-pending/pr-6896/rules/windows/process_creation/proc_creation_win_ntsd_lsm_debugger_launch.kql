@@ -1,0 +1,29 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Local Session Manager Debugger Hijack Via Ntsd
+// Sigma ID: 80e090ef-8730-4ab7-9150-821b4e11e70f
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1546
+// Description: Detects the execution of a process named "ntsd.exe" or "ntsd.com" by svchost.exe (Windows 10 and
+//   later) or lsm.exe (Windows 7) with the command line that the Local Session Manager service uses
+//   to attach a debugger to itself ("-d -G -x -p"). The service only does so when the "DebugTS" or
+//   "LSMBreakOnStart" debugging values are set, and it starts the debugger as SYSTEM without a full
+//   path or extension. The debugger is not part of a default Windows installation, so this could be
+//   a planted "ntsd.exe" or "ntsd.com" that is used for persistence.
+// False positives:
+//   - Debugging of the Local Session Manager service with the genuine debugger from the Debugging Tools for Windows
+// References:
+//   - https://www.hexacorn.com/blog/2017/04/02/beyond-good-ol-run-key-part-61/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/process_creation/proc_creation_win_ntsd_lsm_debugger_launch.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (InitiatingProcessFolderPath endswith "\\lsm.exe" or InitiatingProcessFolderPath endswith "\\svchost.exe") and (FolderPath endswith "\\ntsd.com" or FolderPath endswith "\\ntsd.exe") and (ProcessCommandLine contains " -d " and ProcessCommandLine contains " -G " and ProcessCommandLine contains " -x " and ProcessCommandLine contains " -p ")

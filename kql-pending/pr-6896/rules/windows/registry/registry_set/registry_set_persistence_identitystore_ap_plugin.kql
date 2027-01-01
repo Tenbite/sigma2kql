@@ -1,0 +1,31 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Persistence Via IdentityStore Authentication Package Plug-in
+// Sigma ID: a3b3ea18-d480-428d-8738-d794ae4a6d75
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1547.002
+// Description: Detects the registration or modification of a cloud authentication package plug-in under the
+//   "IdentityStore\Providers" registry key. At start-up, lsass.exe enumerates the provider subkeys
+//   of that key and loads the DLL named in the "ApPluginDLLPath" value of each provider that is
+//   enabled through its "LoadParameters\Enabled" value. The key is owned by TrustedInstaller and the
+//   default providers are only written by the operating system, so a write by another process could
+//   be an attempt to get a DLL loaded by lsass.exe.
+// False positives:
+//   - Feature updates or cloud authentication component updates that write the provider values from a process other than the servicing stack
+// References:
+//   - https://www.hexacorn.com/blog/2016/09/29/beyond-good-ol-run-key-part-47/
+//   - https://github.com/vletoux/CloudApPlugin/blob/d7938a7bb32e8f9b7515991bc166d964d6cded2e/README.md
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/registry/registry_set/registry_set_persistence_identitystore_ap_plugin.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 1 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where (RegistryKey matches regex @"(?i)\\SOFTWARE\\Microsoft\\IdentityStore\\Providers.*$" and (RegistryKey endswith "\\ApPluginDLLPath" or RegistryKey endswith "\\DLLPath" or RegistryKey endswith "\\LoadParameters\\Enabled")) and (not((InitiatingProcessFolderPath =~ "C:\\Windows\\System32\\poqexec.exe" or (InitiatingProcessFolderPath startswith "C:\\Windows\\WinSxS\\" and InitiatingProcessFolderPath endswith "\\TiWorker.exe"))))

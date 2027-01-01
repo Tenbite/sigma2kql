@@ -1,0 +1,33 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Java Runtime Hijack Via JavaHome Registry Value
+// Sigma ID: 5fe5ac28-d14d-414c-bd3f-170df2531645
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: execution, persistence, privilege-escalation, stealth, T1574
+// Description: Detects a "JavaHome" value of a registered Java runtime or development kit (Oracle "JavaSoft" or
+//   IBM keys) that is set to a user writable or remote directory. Executables wrapped with launch4j,
+//   the Java Control Panel applet and other Java launchers read this value to find the runtime and
+//   start "<JavaHome>\bin\javaw.exe", "<JavaHome>\jre\bin\javaw.exe" or "<JavaHome>\bin\javacpl.exe"
+//   from it. They do not use the "JAVA_HOME" environment variable. An attacker who can write to HKLM
+//   can point the value to a directory that holds a malicious "javaw.exe", which is then started by
+//   every legitimate Java based application of the host. Java installers register runtimes below
+//   "Program Files".
+// False positives:
+//   - Java distributions unpacked into a user profile or "ProgramData" and registered by hand or by a third party updater running with administrative rights
+// References:
+//   - https://www.hexacorn.com/blog/2021/03/05/beyond-good-ol-run-key-part-133/
+//   - https://www.hexacorn.com/blog/2019/08/16/beyond-good-ol-run-key-part-112/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/registry/registry_set/registry_set_java_javahome_susp_location.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 7 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where ((RegistryKey matches regex @"(?i)\\IBM\\Java Development Kit.*$" or RegistryKey matches regex @"(?i)\\IBM\\Java Runtime Environment.*$" or RegistryKey matches regex @"(?i)\\IBM\\Java2 Runtime Environment.*$" or RegistryKey matches regex @"(?i)\\JavaSoft\\Java Development Kit.*$" or RegistryKey matches regex @"(?i)\\JavaSoft\\Java Runtime Environment.*$" or RegistryKey matches regex @"(?i)\\JavaSoft\\JDK.*$" or RegistryKey matches regex @"(?i)\\JavaSoft\\JRE.*$") and RegistryKey endswith "\\JavaHome") and ((RegistryValueData contains ":\\PerfLogs\\" or RegistryValueData contains ":\\ProgramData\\" or RegistryValueData contains ":\\Temp\\" or RegistryValueData contains ":\\Users\\" or RegistryValueData contains ":\\Windows\\Tasks\\" or RegistryValueData contains ":\\Windows\\Temp\\" or RegistryValueData contains "%APPDATA%" or RegistryValueData contains "%LOCALAPPDATA%" or RegistryValueData contains "%PUBLIC%" or RegistryValueData contains "%TEMP%" or RegistryValueData contains "%TMP%" or RegistryValueData contains "%USERPROFILE%") or RegistryValueData startswith "\\\\")

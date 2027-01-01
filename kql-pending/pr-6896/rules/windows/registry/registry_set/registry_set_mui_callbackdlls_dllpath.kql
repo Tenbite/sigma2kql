@@ -1,0 +1,31 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Persistence Via MUI CallbackDlls Registry Key
+// Sigma ID: c3630e41-8ea1-462f-b663-230af5421b0d
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1546
+// Description: Detects a "DllPath" value written under the "Control\MUI\CallbackDlls" registry key by a process
+//   other than the Windows servicing stack. The kernel32 function NotifyUILanguageChange enumerates
+//   the subkeys of this key and loads the library named by each "DllPath" value when the user
+//   interface language or the system locale changes. The libraries have to be signed. The entries
+//   are created by Windows components at installation and do not change afterwards. An attacker can
+//   add an entry, or redirect an existing one, to have a signed but vulnerable or abusable DLL
+//   loaded on that event.
+// False positives:
+//   - Unknown
+// References:
+//   - https://www.hexacorn.com/blog/2018/10/12/beyond-good-ol-run-key-part-93/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/registry/registry_set/registry_set_mui_callbackdlls_dllpath.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 1 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where (RegistryKey matches regex @"(?i)\\Control\\MUI\\CallbackDlls.*$" and RegistryKey endswith "\\DllPath") and (not((RegistryValueData =~ "(Empty)" or InitiatingProcessFolderPath =~ "C:\\Windows\\System32\\poqexec.exe" or InitiatingProcessFolderPath =~ "C:\\Windows\\servicing\\TrustedInstaller.exe" or (InitiatingProcessFolderPath startswith "C:\\Windows\\WinSxS\\" and InitiatingProcessFolderPath endswith "\\TiWorker.exe"))))

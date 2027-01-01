@@ -1,0 +1,30 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential DLL Sideloading Preparation Via PreferExternalManifest
+// Sigma ID: de921673-d547-41bd-84f3-a8ff875af841
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: execution, persistence, privilege-escalation, stealth, T1574.001
+// Description: Detects the activation of the "PreferExternalManifest" side-by-side setting in the registry.
+//   When the value is set to a non zero value, Windows uses a ".manifest" file located next to an
+//   executable in preference to the manifest embedded in the executable. An attacker can enable it
+//   and drop an external manifest next to a legitimate executable in order to redirect its
+//   dependencies to a malicious DLL.
+// False positives:
+//   - Administrators and users that enable external manifests to fix the display scaling of legacy applications on high DPI screens
+// References:
+//   - https://www.hexacorn.com/blog/2017/12/29/beyond-good-ol-run-key-part-69/
+//   - https://learn.microsoft.com/en-us/answers/questions/2317378/scaling-adobe-apps-on-surface-pro-4
+//   - https://eclipse.dev/eclipse/swt/faq.html
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/registry/registry_set/registry_set_sidebyside_preferexternalmanifest_enabled.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceRegistryEvents
+| where RegistryKey endswith "\\Microsoft\\Windows\\CurrentVersion\\SideBySide\\PreferExternalManifest" and (not(RegistryValueData =~ "DWORD (0x00000000)"))

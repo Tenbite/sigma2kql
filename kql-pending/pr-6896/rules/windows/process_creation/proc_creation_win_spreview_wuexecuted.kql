@@ -1,0 +1,28 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential RunOnce Persistence Via SPReview.EXE Execution
+// Sigma ID: 3d82a36e-32af-4288-862e-f2c7c108145c
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: persistence, privilege-escalation, stealth, T1218, T1547.001
+// Description: Detects the execution of the service pack review tool "spreview.exe" with the "/WuExecuted" or
+//   "/WusaExecuted" argument. With one of these arguments the tool reads the "SPReviewEnabler" value
+//   of "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\Pending" and writes its content to the
+//   "RunOnce\SPReview" value of the current user. Outside of a service pack installation this is a
+//   way to create a RunOnce entry through a signed Microsoft binary.
+// False positives:
+//   - Installation of a service pack on Windows 7 or Windows Server 2008 R2
+// References:
+//   - https://www.hexacorn.com/blog/2019/10/24/beyond-good-ol-run-key-part-121/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/process_creation/proc_creation_win_spreview_wuexecuted.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "\\spreview.exe" or ProcessVersionInfoOriginalFileName =~ "spreview.exe") and (ProcessCommandLine contains "WuExecuted" or ProcessCommandLine contains "WusaExecuted")

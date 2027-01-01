@@ -1,0 +1,31 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6897 new: Hexacorn Persistence Techniques - File, Image Load And Process - 22 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6897
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Rich Edit DLL Sideloading
+// Sigma ID: 2192a1ed-56dc-423d-b958-4592459df7e9
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: execution, persistence, privilege-escalation, stealth, T1574.001
+// Description: Detects the load of the Rich Edit control libraries "riched20.dll" or "riched32.dll" from a
+//   location other than the Windows system directories and the Program Files directories. Many
+//   signed portable tools load a Rich Edit library by name at start-up or when a dialog is
+//   displayed, so that a DLL planted next to the tool is loaded instead of the system copy. The
+//   third Rich Edit library "msftedit.dll" is covered by the rule "Potential System DLL Sideloading
+//   From Non System Locations".
+// False positives:
+//   - Portable or per-user installed applications that ship their own copy of the Rich Edit library
+//   - Software installed on a non-system drive
+// References:
+//   - https://www.hexacorn.com/blog/2016/03/01/beyond-good-ol-run-key-part-35/
+//   - https://learn.microsoft.com/en-us/windows/win32/controls/about-rich-edit-controls
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/19d622cb6acf8e886c5cd44cd7636c57ccdf9b29/rules/windows/image_load/image_load_side_load_riched20.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceImageLoadEvents
+| where (FolderPath endswith "\\riched20.dll" or FolderPath endswith "\\riched32.dll") and (not((FolderPath startswith "C:\\Program Files (x86)\\" or FolderPath startswith "C:\\Program Files\\" or FolderPath startswith "C:\\Windows\\System32\\" or FolderPath startswith "C:\\Windows\\SysWOW64\\" or FolderPath startswith "C:\\Windows\\WinSxS\\")))

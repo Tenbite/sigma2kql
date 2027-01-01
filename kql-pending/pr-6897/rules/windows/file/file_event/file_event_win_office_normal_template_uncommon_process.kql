@@ -1,0 +1,34 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6897 new: Hexacorn Persistence Techniques - File, Image Load And Process - 22 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6897
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Persistence Via Word Normal Template Written By Uncommon Process
+// Sigma ID: a9f63518-3e49-4032-8578-9a32c56ae320
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: persistence, T1137.001
+// Description: Detects the creation of the global template of Word "Normal.dotm" or of Outlook
+//   "NormalEmail.dotm" in the user templates directory, or of "Normal.dotm" in the Office16
+//   installation folder that Word searches first, by a process other than Word or Outlook. The
+//   macros stored in the global template are loaded each time Word starts and run without the usual
+//   macro warning. An attacker can replace the template with a prepared file in order to obtain
+//   persistence. The personal macro workbook of Excel in the XLSTART folder is covered by the rule
+//   "Uncommon File Created In Office Startup Folder".
+// False positives:
+//   - Restoration of a user profile from a backup, profile migration or synchronization tools
+//   - Deployment of a corporate template by a script or a software distribution tool
+// References:
+//   - https://www.hexacorn.com/blog/2017/04/19/beyond-good-ol-run-key-part-62/
+//   - https://github.com/redcanaryco/atomic-red-team/blob/3c62c9701d1009b991ad0224606c762fa02ba513/atomics/T1137.001/T1137.001.md
+//   - https://enigma0x3.net/2014/01/23/maintaining-access-with-normal-dotm/
+//   - https://danielcortez.substack.com/p/word-default-template-persistence
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/19d622cb6acf8e886c5cd44cd7636c57ccdf9b29/rules/windows/file/file_event/file_event_win_office_normal_template_uncommon_process.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceFileEvents
+| where (FolderPath endswith "\\AppData\\Roaming\\Microsoft\\Templates\\Normal.dotm" or FolderPath endswith "\\AppData\\Roaming\\Microsoft\\Templates\\NormalEmail.dotm" or FolderPath endswith "\\Microsoft Office\\root\\Office16\\Normal.dotm") and (not(((InitiatingProcessFolderPath startswith "C:\\Program Files (x86)\\Microsoft Office\\" or InitiatingProcessFolderPath startswith "C:\\Program Files\\Microsoft Office\\" or InitiatingProcessFolderPath startswith "C:\\Program Files\\WindowsApps\\Microsoft.Office") and (InitiatingProcessFolderPath endswith "\\OUTLOOK.EXE" or InitiatingProcessFolderPath endswith "\\WINWORD.EXE"))))

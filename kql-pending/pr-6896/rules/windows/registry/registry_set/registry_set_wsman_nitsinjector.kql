@@ -1,0 +1,32 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Persistence Via WSMAN NitsInjector Registry Value
+// Sigma ID: 91fa5849-10da-4472-bec9-5a0362948f58
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: execution, persistence, privilege-escalation, stealth, T1574
+// Description: Detects the creation of the "NitsInjector" value under the "CurrentVersion\WSMAN" registry key.
+//   The value is a fault injection test hook of the Windows management stack. "DscCore.dll", used by
+//   the Desired State Configuration providers, reads it and loads the library it names. It does not
+//   exist on a default installation, so its creation can indicate an attempt to have a DLL loaded
+//   into the processes that host Desired State Configuration, typically the WMI provider host
+//   running as SYSTEM. The hook was found by static analysis and the load has not been publicly
+//   demonstrated, so the value itself is the signal, whether or not Desired State Configuration runs
+//   afterwards.
+// False positives:
+//   - Unlikely
+// References:
+//   - https://www.hexacorn.com/blog/2018/10/09/beyond-good-ol-run-key-part-90/
+//   - https://learn.microsoft.com/en-us/powershell/dsc/troubleshooting/troubleshooting?view=dsc-1.1
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/registry/registry_set/registry_set_wsman_nitsinjector.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceRegistryEvents
+| where RegistryKey endswith "\\Microsoft\\Windows\\CurrentVersion\\WSMAN\\NitsInjector" and (not((isnull(RegistryValueData) or RegistryValueData =~ "" or RegistryValueData =~ "(Empty)")))

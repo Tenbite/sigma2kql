@@ -1,0 +1,32 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Persistence Via PolicyManager DLL Path Registry Values
+// Sigma ID: 50d9d30b-41ae-4436-96bb-b5aa1d31f232
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: execution, persistence, privilege-escalation, stealth, T1574
+// Description: Detects the "PreCheckDLLPath" or "transportDllPath" values under the
+//   "SOFTWARE\Microsoft\PolicyManager" registry key being set to a library outside of the Windows
+//   system directory. The Policy Manager ("policymanager.dll"), which applies MDM and configuration
+//   service provider policies, reads these optional values from its policy definitions, and the
+//   libraries they name are referenced when the policy area is evaluated. The default definitions
+//   only reference libraries in "System32". The loading of a library through these values has not
+//   been demonstrated publicly. An attacker with administrative rights could add or change such a
+//   value in an attempt to have a DLL loaded by the processes that host the Policy Manager.
+// False positives:
+//   - Third party device management components that register a policy area with a library in their own installation directory
+// References:
+//   - https://www.hexacorn.com/blog/2019/01/05/beyond-good-ol-run-key-part-100/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/registry/registry_set/registry_set_policymanager_dll_path_values.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 1 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where (RegistryKey matches regex @"(?i)\\SOFTWARE\\Microsoft\\PolicyManager.*$" and (RegistryKey endswith "\\PreCheckDLLPath" or RegistryKey endswith "\\transportDllPath")) and (not((RegistryValueData =~ "(Empty)" or (RegistryValueData startswith "%%SystemRoot%%\\system32\\" or RegistryValueData startswith "%%windir%%\\system32\\" or RegistryValueData startswith "%SystemRoot%\\SysWOW64\\" or RegistryValueData startswith "%SystemRoot%\\system32\\" or RegistryValueData startswith "%windir%\\system32\\" or RegistryValueData startswith "C:\\Windows\\SysWOW64\\" or RegistryValueData startswith "C:\\Windows\\System32\\") or InitiatingProcessFolderPath =~ "C:\\Windows\\servicing\\TrustedInstaller.exe" or (InitiatingProcessFolderPath startswith "C:\\Windows\\WinSxS\\" and InitiatingProcessFolderPath endswith "\\TiWorker.exe") or InitiatingProcessFolderPath =~ "C:\\Windows\\System32\\poqexec.exe")))

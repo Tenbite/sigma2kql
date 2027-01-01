@@ -1,0 +1,31 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Persistence Via Handwriting Recognizer DLL Registration
+// Sigma ID: 0eea0806-57ca-4359-9d6c-3dd8088397e4
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1546
+// Description: Detects the registration of a handwriting recognizer whose DLL is located outside of the Program
+//   Files directories and is not a DLL stored directly in System32 or SysWOW64. The recognizers
+//   listed under the "TPG\System Recognizers" and "TPG\Recognizers" registry keys are loaded by the
+//   touch keyboard and handwriting panel (TabTip.exe) and by the applications that use ink
+//   recognition. An attacker can register or replace a recognizer in order to get a DLL loaded each
+//   time the handwriting panel starts.
+// False positives:
+//   - Third-party handwriting recognition software that is installed outside of the Program Files directories
+// References:
+//   - https://www.hexacorn.com/blog/2017/10/21/beyond-good-ol-run-key-part-67/
+//   - https://learn.microsoft.com/en-us/windows/win32/tablet/registering-your-recognizer-dll
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/registry/registry_set/registry_set_persistence_handwriting_recognizer_dll.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 2 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where ((RegistryKey matches regex @"(?i)\\Microsoft\\TPG\\Recognizers.*$" or RegistryKey matches regex @"(?i)\\Microsoft\\TPG\\System Recognizers.*$") and RegistryKey endswith "\\Recognizer dll") and ((RegistryValueData contains "\\..\\" or RegistryValueData contains "\\../" or RegistryValueData contains "/..\\" or RegistryValueData contains "/../") or (not(((RegistryValueData startswith "%CommonProgramFiles%\\" or RegistryValueData startswith "%CommonProgramFiles(x86)%\\" or RegistryValueData startswith "%ProgramFiles%\\" or RegistryValueData startswith "%ProgramFiles(x86)%\\" or RegistryValueData startswith "C:\\Program Files (x86)\\" or RegistryValueData startswith "C:\\Program Files\\") or RegistryValueData matches regex "(?i)^\"?(?:C:\\\\Windows|%%?SystemRoot%%?|%%?windir%%?)\\\\(?:System32|SysWOW64)\\\\[^\\\\/\"]+\\.dll\"?$"))))

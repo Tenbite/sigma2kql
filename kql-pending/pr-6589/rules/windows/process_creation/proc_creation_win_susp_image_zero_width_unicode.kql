@@ -7,7 +7,7 @@
 // Sigma ID: 21825281-f6d7-4996-99ee-39796a282dec
 // Status: experimental | Level: medium
 // Author: elhoim
-// Date: 2026-10-01 | Modified: -
+// Date: 2027-01-01 | Modified: -
 // ATT&CK: stealth, T1027.018, T1036
 // Description: Detects the execution of a process whose image path contains an invisible zero-width Unicode
 //   character (U+200B, U+200C, U+200D, U+2060 or U+FEFF). Adversaries insert such characters into
@@ -21,7 +21,7 @@
 //   - https://github.com/redcanaryco/atomic-red-team/blob/388942adbd9641f4dfdcf079d7efe9a75ec0ac43/atomics/T1027.018/T1027.018.md
 //   - https://web.archive.org/web/20251021100919/https://www.koi.ai/blog/glassworm-first-self-propagating-worm-using-invisible-code-hits-openvsx-marketplace
 //   - https://web.archive.org/web/20260717080454/https://www.koi.ai/blog/glassworm-goes-mac-fresh-infrastructure-new-tricks
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/5166ccf15c293672288ec9ee01c43090e35a1764/rules/windows/process_creation/proc_creation_win_susp_image_zero_width_unicode.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/4ee25ae7365a22f7c54d5e4621f53c804473a3ef/rules/windows/process_creation/proc_creation_win_susp_image_zero_width_unicode.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)

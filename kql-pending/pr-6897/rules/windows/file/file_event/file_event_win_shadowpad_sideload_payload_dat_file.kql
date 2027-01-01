@@ -1,0 +1,33 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6897 new: Hexacorn Persistence Techniques - File, Image Load And Process - 22 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6897
+// Pull request author: elhoim
+// Change: new rule
+// Title: Suspicious DLL Sideloading Payload File Creation - ShadowPad Loader Pairs
+// Sigma ID: 27b5dd40-d9ef-488d-8b36-70ff88a2c90f
+// Status: experimental | Level: high
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: execution, stealth, T1574.001
+// Description: Detects the creation of a file named after the encrypted payload that accompanies known
+//   ShadowPad sideloading sets. The names are "secur32.dll.dat" (host "consent.exe"), "log.dll.dat"
+//   (host "BDReinit.exe" of Bitdefender), "iviewers.dll.dat" (host "Oleview.exe") and "RasTls.dat"
+//   (host "RasTls.exe" of Symantec). In these sets a legitimate signed executable loads a malicious
+//   DLL from its own directory, which then decrypts and runs the payload stored in the ".dat" file
+//   next to it. The three files are dropped together in a writable folder. The double extension
+//   ".dll.dat" names are not used by the legitimate products, and "RasTls.dat" is excluded inside
+//   the Symantec installation folders.
+// False positives:
+//   - Unknown
+// References:
+//   - https://www.hexacorn.com/blog/2023/02/25/beyond-good-ol-run-key-part-141/
+//   - https://www.sophos.com/en-us/research/shadowpad-malware-analysis
+//   - https://st.drweb.com/static/new-www/news/2020/october/Study_of_the_ShadowPad_APT_backdoor_and_its_relation_to_PlugX_en.pdf
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/19d622cb6acf8e886c5cd44cd7636c57ccdf9b29/rules/windows/file/file_event/file_event_win_shadowpad_sideload_payload_dat_file.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceFileEvents
+| where (FolderPath endswith "\\iviewers.dll.dat" or FolderPath endswith "\\log.dll.dat" or FolderPath endswith "\\RasTls.dat" or FolderPath endswith "\\secur32.dll.dat") and (not((FolderPath endswith "\\RasTls.dat" and (FolderPath startswith "C:\\Program Files (x86)\\Symantec\\" or FolderPath startswith "C:\\Program Files\\Symantec\\" or FolderPath startswith "C:\\ProgramData\\Symantec\\"))))

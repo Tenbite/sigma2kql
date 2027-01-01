@@ -1,0 +1,33 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Persistence Via Text Services Framework Input Processor Registration
+// Sigma ID: 34299d21-ed6f-4207-8c42-6a210223f921
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1546
+// Description: Detects the registration of a Text Services Framework (TSF) text input processor under the
+//   "CTF\TIP" registry key by a registration utility, a script host or a command interpreter. A
+//   registered text service is an in-process COM server that is loaded into every process of the
+//   user that uses text input, at the next logon and without any entry in the usual autostart
+//   locations. An attacker can register a text service DLL, for example with regsvr32.exe, in order
+//   to get it loaded by most graphical processes. The "CTF\LangBarAddin" key is covered by the rule
+//   "Common Autorun Keys Modification".
+// False positives:
+//   - Installation of a third-party input method editor or keyboard software that registers its text service with regsvr32.exe
+// References:
+//   - https://www.hexacorn.com/blog/2013/01/19/beyond-good-ol-run-key-part-3/
+//   - https://www.praetorian.com/blog/leveraging-microsoft-text-services-framework-tsf-for-red-team-operations/
+//   - https://learn.microsoft.com/en-us/windows/win32/tsf/text-service-registration
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/registry/registry_set/registry_set_persistence_ctf_tip_registration_uncommon_process.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 1 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where RegistryKey matches regex @"(?i)\\SOFTWARE\\Microsoft\\CTF\\TIP.*$" and (InitiatingProcessFolderPath endswith "\\cmd.exe" or InitiatingProcessFolderPath endswith "\\cscript.exe" or InitiatingProcessFolderPath endswith "\\mshta.exe" or InitiatingProcessFolderPath endswith "\\powershell.exe" or InitiatingProcessFolderPath endswith "\\pwsh.exe" or InitiatingProcessFolderPath endswith "\\reg.exe" or InitiatingProcessFolderPath endswith "\\regedit.exe" or InitiatingProcessFolderPath endswith "\\regsvr32.exe" or InitiatingProcessFolderPath endswith "\\rundll32.exe" or InitiatingProcessFolderPath endswith "\\wscript.exe")

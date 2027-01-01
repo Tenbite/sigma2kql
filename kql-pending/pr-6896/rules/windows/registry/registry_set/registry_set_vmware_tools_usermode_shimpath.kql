@@ -1,0 +1,30 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Persistence Via VMware Tools Usermode ShimPath Registry Value
+// Sigma ID: 67bfbde5-12b8-4a5a-91ac-9631f4b7a51b
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: execution, persistence, privilege-escalation, stealth, T1574
+// Description: Detects the creation of the "AdapterShimPath" or "ShimPath" value under the "VMware, Inc.\VMware
+//   Tools\Usermode" registry key. The user mode part of the VMware SVGA 3D display driver
+//   ("vm3dum.dll" and its variants), which is loaded into every process that uses Direct3D inside a
+//   VMware guest, reads the "AdapterShimPath" value and loads the library it points to. The driver
+//   also reads "ShimPath", under conditions that are not documented. The values are not present on a
+//   default VMware Tools installation. Setting one of them injects an attacker's DLL into graphical
+//   processes such as browsers each time they start.
+// False positives:
+//   - VMware support or graphics driver developers who load a diagnostic shim
+// References:
+//   - https://www.hexacorn.com/blog/2018/03/26/beyond-good-ol-run-key-part-74/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/registry/registry_set/registry_set_vmware_tools_usermode_shimpath.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceRegistryEvents
+| where (RegistryKey endswith "\\VMware, Inc.\\VMware Tools\\Usermode\\AdapterShimPath" or RegistryKey endswith "\\VMware, Inc.\\VMware Tools\\Usermode\\ShimPath") and (not((isnull(RegistryValueData) or RegistryValueData =~ "" or RegistryValueData =~ "(Empty)")))

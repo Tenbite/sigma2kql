@@ -1,0 +1,33 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Persistence Via Office Startup Folder Redirection
+// Sigma ID: 6c67c49f-86c8-4a58-a516-6545c3068041
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: persistence, T1137
+// Description: Detects the modification of the registry values that relocate the startup folders of Microsoft
+//   Word and Excel: "STARTUP-PATH" of Word and the "Startup" and "Xlstart" folder names under
+//   "Common\General". Word and Excel load the templates, add-ins and workbooks stored in these
+//   folders at each start. An attacker can redirect a startup folder to a location that is not
+//   monitored in order to get an add-in or a macro enabled file loaded each time the application
+//   starts.
+// False positives:
+//   - Administrators that deploy the Office file locations through Group Policy
+//   - Localized Office versions that write a translated default folder name at first run
+// References:
+//   - https://www.hexacorn.com/blog/2016/11/24/beyond-good-ol-run-key-part-51/
+//   - https://web.archive.org/web/20220331180118/https://blogs.blackberry.com/en/2022/03/threat-thursday-malicious-macros
+//   - https://learn.microsoft.com/en-us/troubleshoot/microsoft-365-apps/excel/files-open-automatically
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/registry/registry_set/registry_set_office_startup_folder_redirection.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 1 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where (RegistryKey matches regex @"(?i)\\Microsoft\\Office.*$" and (RegistryKey endswith "\\Common\\General\\Startup" or RegistryKey endswith "\\Common\\General\\Xlstart" or RegistryKey endswith "\\Word\\Options\\STARTUP-PATH")) and (not(((RegistryValueData in~ ("STARTUP", "XLSTART")) or ((InitiatingProcessFolderPath startswith "C:\\Program Files\\Microsoft Office\\" or InitiatingProcessFolderPath startswith "C:\\Program Files (x86)\\Microsoft Office\\") and (InitiatingProcessFolderPath endswith "\\EXCEL.EXE" or InitiatingProcessFolderPath endswith "\\WINWORD.EXE")))))

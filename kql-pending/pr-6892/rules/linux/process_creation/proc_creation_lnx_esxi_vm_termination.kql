@@ -16,7 +16,7 @@
 //   - Authorized hypervisor administrators force-stopping unresponsive virtual machines
 // References:
 //   - https://github.com/HeyImCA/threat-hunting
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/5bcdd8f35097fe7915eebdbbb8c63dee38016502/rules/linux/process_creation/proc_creation_lnx_esxi_vm_termination.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/e2cba668a651252f29a324c95ca6b2fd7bd90cb9/rules/linux/process_creation/proc_creation_lnx_esxi_vm_termination.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)

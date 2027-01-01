@@ -1,0 +1,31 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Persistence Via Net User Logon Script Path
+// Sigma ID: 4f9d7eb8-b97d-48e9-a026-82091e0049c6
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1037.001
+// Description: Detects the execution of "net.exe" or "net1.exe" with the "user" command and the "/scriptpath"
+//   option, which assigns a logon script to a local or domain user account. The script is searched
+//   in the "Netlogon" share, by default "%SystemRoot%\System32\Repl\Import\Scripts" on a standalone
+//   host, and is started by "userinit.exe" at every logon of that account. An attacker with
+//   administrative rights can use this account property as a persistence mechanism that leaves no
+//   Run key or scheduled task.
+// False positives:
+//   - Administrators or provisioning scripts that assign logon scripts to accounts with "net user" instead of a group policy
+// References:
+//   - https://www.hexacorn.com/blog/2016/05/27/beyond-good-ol-run-key-part-38/
+//   - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/net-user
+//   - https://learn.microsoft.com/en-us/troubleshoot/windows-server/user-profiles-and-logon/assign-logon-script-profile-local-user
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/process_creation/proc_creation_win_net_user_scriptpath_logon_script.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (((FolderPath endswith "\\net.exe" or FolderPath endswith "\\net1.exe") or (ProcessVersionInfoOriginalFileName in~ ("net.exe", "net1.exe"))) and (ProcessCommandLine contains "user" and ProcessCommandLine contains "/scriptpath:")) and (not((ProcessCommandLine endswith "/scriptpath:" or ProcessCommandLine endswith "/scriptpath: " or ProcessCommandLine endswith "/scriptpath:\"\"" or ProcessCommandLine endswith "/scriptpath:\"\" ")))

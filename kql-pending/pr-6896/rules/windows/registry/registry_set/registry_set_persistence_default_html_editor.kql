@@ -1,0 +1,32 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6896 new: Hexacorn Persistence Techniques - Registry - 71 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6896
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Persistence Via Default HTML Editor Registry Keys
+// Sigma ID: bf90127e-739a-43e2-a045-ecdd592939df
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1546
+// Description: Detects a command registered as the HTML or MHTML editor of Internet Explorer and Microsoft
+//   Office ("Shared\HTML\Default Editor", "Shared\HTML\Old Default Editor", "Internet
+//   Explorer\Default HTML Editor" and "Default MHTML Editor") that does not point to a program in
+//   "Program Files" or to Notepad. The "shell\edit\command" value of these keys is the program
+//   started by the "Edit" and "View source" actions of Internet Explorer based components and by
+//   Office when an HTML document is edited. The keys are legacy settings used by Internet Explorer
+//   and Office to start an HTML editor. An attacker can redirect them to their own program, which is
+//   then started by the user through a trusted application.
+// False positives:
+//   - HTML editors installed outside of "Program Files" that register themselves as the default editor
+// References:
+//   - https://www.hexacorn.com/blog/2021/02/06/beyond-good-ol-run-key-part-131/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b43432c92e1d3411f267a01d6fc5dd06266433f2/rules/windows/registry/registry_set/registry_set_persistence_default_html_editor.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+// Note: 5 wildcard comparison(s) rewritten to 'matches regex' (KQL treats * in contains/endswith/== as a literal character)
+
+DeviceRegistryEvents
+| where ((RegistryKey matches regex @"(?i)\\Microsoft\\Internet Explorer\\Default HTML Editor.*$" or RegistryKey matches regex @"(?i)\\Microsoft\\Internet Explorer\\Default MHTML Editor.*$" or RegistryKey matches regex @"(?i)\\Microsoft\\Shared\\HTML\\Default Editor.*$" or RegistryKey matches regex @"(?i)\\Microsoft\\Shared\\HTML\\Old Default Editor.*$") and RegistryKey endswith "\\command\\(Default)") and (not(((isnull(RegistryValueData) or RegistryValueData =~ "" or RegistryValueData =~ "(Empty)") or (RegistryValueData startswith "\"%%ProgramFiles%%\\" or RegistryValueData startswith "\"%%ProgramFiles(x86)%%\\" or RegistryValueData startswith "\"%ProgramFiles%\\" or RegistryValueData startswith "\"%ProgramFiles(x86)%\\" or RegistryValueData startswith "\"C:\\Program Files (x86)\\" or RegistryValueData startswith "\"C:\\Program Files\\" or RegistryValueData startswith "%%ProgramFiles%%\\" or RegistryValueData startswith "%%ProgramFiles(x86)%%\\" or RegistryValueData startswith "%ProgramFiles%\\" or RegistryValueData startswith "%ProgramFiles(x86)%\\" or RegistryValueData startswith "C:\\Program Files (x86)\\" or RegistryValueData startswith "C:\\Program Files\\") or (RegistryValueData startswith "\"C:\\Windows\\notepad.exe" or RegistryValueData startswith "\"C:\\Windows\\System32\\notepad.exe" or RegistryValueData startswith "%SystemRoot%\\system32\\NOTEPAD.EXE" or RegistryValueData startswith "C:\\Windows\\notepad.exe" or RegistryValueData startswith "C:\\Windows\\System32\\notepad.exe")))) and (not((InitiatingProcessFolderPath startswith "C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\" and InitiatingProcessFolderPath endswith "\\OfficeClickToRun.exe" and RegistryKey matches regex @"(?i)^HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Office\\ClickToRun.*$")))

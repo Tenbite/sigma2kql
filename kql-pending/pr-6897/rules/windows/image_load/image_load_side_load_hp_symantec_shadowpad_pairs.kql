@@ -1,0 +1,32 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6897 new: Hexacorn Persistence Techniques - File, Image Load And Process - 22 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6897
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential HP Or Symantec DLL Sideloading - Hpqhvsei And RasTls
+// Sigma ID: c30ede32-670a-4356-aa04-3a760a241aec
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-12 | Modified: -
+// ATT&CK: execution, stealth, T1574.001
+// Description: Detects the loading of "hpqhvsei.dll" or "RasTls.dll" from a directory other than the
+//   installation folders of the Hewlett Packard and Symantec products they belong to. The signed
+//   executables "hpqhvind.exe" (HP) and "RasTls.exe" (Symantec) load these libraries from their own
+//   directory without verification. ShadowPad and PlugX operators copy the executable together with
+//   a malicious library, and usually an encrypted payload file, into a writable folder and start it
+//   for persistence. Other pairs of the same loader family ("AppLaunch.exe" with "mscoree.dll",
+//   "consent.exe" with "secur32.dll", "BDReinit.exe" with "log.dll", "Oleview.exe" with
+//   "iviewers.dll", "TosBtKbd.exe" with "tosbtkbd.dll") are covered by existing sideloading rules.
+// False positives:
+//   - HP imaging software or Symantec network access components installed in a non default directory
+// References:
+//   - https://www.hexacorn.com/blog/2023/02/25/beyond-good-ol-run-key-part-141/
+//   - https://www.welivesecurity.com/2020/01/31/winnti-group-targeting-universities-hong-kong/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/19d622cb6acf8e886c5cd44cd7636c57ccdf9b29/rules/windows/image_load/image_load_side_load_hp_symantec_shadowpad_pairs.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceImageLoadEvents
+| where (FolderPath endswith "\\hpqhvsei.dll" and (not((FolderPath startswith "C:\\Program Files (x86)\\Hewlett-Packard\\" or FolderPath startswith "C:\\Program Files (x86)\\HP\\" or FolderPath startswith "C:\\Program Files\\Hewlett-Packard\\" or FolderPath startswith "C:\\Program Files\\HP\\")))) or (FolderPath endswith "\\RasTls.dll" and (not((FolderPath startswith "C:\\Program Files (x86)\\Symantec\\" or FolderPath startswith "C:\\Program Files\\Symantec\\"))))
