@@ -1,0 +1,30 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6907 new: Windows LOLBin And Developer Tool Rules - 11 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6907
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Windows Subsystem For Linux Enabled Via DISM
+// Sigma ID: 3febcd60-253c-4066-a720-7638c3f21cf9
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-10 | Modified: -
+// ATT&CK: stealth, T1202
+// Description: Detects the Deployment Image Servicing and Management tool "dism.exe" being used to enable the
+//   Windows Subsystem for Linux or the Virtual Machine Platform optional features. Attackers enable
+//   WSL on a compromised host to run Linux tooling and ELF payloads outside the visibility of
+//   Windows-centric security controls. The sibling rules cover the "Enable-WindowsOptionalFeature"
+//   PowerShell cmdlet, this one covers the DISM command line documented for manual WSL installation.
+// False positives:
+//   - Administrators and developers enabling WSL on their workstation, and provisioning scripts that enable the feature during imaging
+//   - Software that depends on the Virtual Machine Platform feature (for example Docker Desktop with the WSL 2 backend or other virtualization tools) enabling it during installation
+// References:
+//   - https://learn.microsoft.com/en-us/windows/wsl/install-manual
+//   - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules/windows/defense_evasion_wsl_enabled_via_dism.toml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/ebaa86863a761a0928d15cfa525fef52bc110514/rules/windows/process_creation/proc_creation_win_dism_enable_wsl_feature.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "\\dism.exe" or ProcessVersionInfoOriginalFileName =~ "DISM.EXE") and ((ProcessCommandLine contains "/enable-feature" and ProcessCommandLine contains "/featurename:") and (ProcessCommandLine contains "Microsoft-Windows-Subsystem-Linux" or ProcessCommandLine contains "VirtualMachinePlatform"))

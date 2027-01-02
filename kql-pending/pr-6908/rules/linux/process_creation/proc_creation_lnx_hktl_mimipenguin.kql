@@ -1,0 +1,29 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6908 new: Linux Host Rules - 30 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6908
+// Pull request author: elhoim
+// Change: new rule
+// Title: HackTool - MimiPenguin Execution
+// Sigma ID: 1d06b5e3-0a42-4430-a506-5b43d8424ccd
+// Status: experimental | Level: high
+// Author: elhoim
+// Date: 2026-10-01 | Modified: -
+// ATT&CK: credential-access, T1003.007
+// Description: Detects the execution of MimiPenguin, a tool that dumps clear text login passwords from the
+//   memory of processes such as gdm-password, gnome-keyring-daemon, lightdm, vsftpd, sshd and
+//   apache2 by reading "/proc/<pid>/mem".
+// False positives:
+//   - Unlikely
+// References:
+//   - https://github.com/huntergregal/mimipenguin
+//   - https://github.com/redcanaryco/atomic-red-team/blob/388942adbd9641f4dfdcf079d7efe9a75ec0ac43/atomics/T1003.007/T1003.007.md
+//   - https://unit42.paloaltonetworks.com/black-t-cryptojacking-variant/
+//   - https://www.bleepingcomputer.com/news/security/crypto-mining-malware-adds-linux-password-stealing-capability/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/bee831e302c472e986c764edc3a1c26edd212f66/rules/linux/process_creation/proc_creation_lnx_hktl_mimipenguin.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "/mimipenguin" or FolderPath endswith "/mimipenguin_x32") or (((FolderPath endswith "/bash" or FolderPath endswith "/dash" or FolderPath endswith "/sh" or FolderPath endswith "/zsh" or FolderPath endswith "/python" or FolderPath endswith "/python2" or FolderPath endswith "/python3") or FolderPath matches regex "/python[23]\\.[0-9]+$") and (ProcessCommandLine contains "mimipenguin.py" or ProcessCommandLine contains "mimipenguin.sh"))

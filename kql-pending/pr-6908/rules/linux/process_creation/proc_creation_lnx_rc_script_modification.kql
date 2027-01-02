@@ -1,0 +1,31 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6908 new: Linux Host Rules - 30 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6908
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential RC Script Modification Via CLI - Linux
+// Sigma ID: f8985252-c66b-4e7d-838b-097fb8ad080d
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-10-01 | Modified: -
+// ATT&CK: persistence, privilege-escalation, T1037.004
+// Description: Detects command line utilities writing to, replacing or making executable the "rc.local" or
+//   "rc.common" boot scripts, which are executed with root privileges at system startup. Shell
+//   redirections such as "echo ... >> /etc/rc.local" do not spawn a dedicated process; these are
+//   covered when they are executed through a shell command line (e.g. "sh -c"). Adversaries modify
+//   RC scripts to establish persistence on Linux systems.
+// False positives:
+//   - Administrators or configuration management tools maintaining legacy boot scripts
+// References:
+//   - https://www.elastic.co/security-labs/threat-command/sequel-on-persistence-mechanisms
+//   - https://github.com/redcanaryco/atomic-red-team/blob/388942adbd9641f4dfdcf079d7efe9a75ec0ac43/atomics/T1037.004/T1037.004.md
+//   - https://github.com/Aegrah/PANIX/blob/98e2e502e08b30b6364f798ae77d3f015853260f/modules/setup_rc_local_backdoor.sh
+//   - https://intezer.com/blog/hiddenwasp-malware-targeting-linux-systems
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/bee831e302c472e986c764edc3a1c26edd212f66/rules/linux/process_creation/proc_creation_lnx_rc_script_modification.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (ProcessCommandLine contains "/etc/rc.common" or ProcessCommandLine contains "/etc/rc.d/rc.local" or ProcessCommandLine contains "/etc/rc.local") and (((FolderPath endswith "/cp" or FolderPath endswith "/gnucp" or FolderPath endswith "/gnumv" or FolderPath endswith "/install" or FolderPath endswith "/ln" or FolderPath endswith "/mv" or FolderPath endswith "/tee") and (ProcessCommandLine endswith "/etc/rc.common" or ProcessCommandLine endswith "/etc/rc.d/rc.local" or ProcessCommandLine endswith "/etc/rc.local")) or (FolderPath endswith "/sed" and (ProcessCommandLine matches regex " -[A-Za-z]*i" or ProcessCommandLine contains " --in-place")) or (FolderPath endswith "/dd" and ProcessCommandLine contains "of=/etc/rc.") or (FolderPath endswith "/chmod" and (ProcessCommandLine contains " 05" or ProcessCommandLine contains " 07" or ProcessCommandLine contains " 5" or ProcessCommandLine contains " 7" or ProcessCommandLine contains "+rwx" or ProcessCommandLine contains "+rx" or ProcessCommandLine contains "+x")) or ((FolderPath endswith "/bash" or FolderPath endswith "/dash" or FolderPath endswith "/sh" or FolderPath endswith "/zsh") and (ProcessCommandLine contains ">/etc/rc." or ProcessCommandLine contains "> /etc/rc.")))

@@ -23,7 +23,7 @@
 // References:
 //   - https://nvd.nist.gov/vuln/detail/CVE-2026-159651
 //   - https://www.openwall.com/lists/oss-security/2026/12/24/1
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/deb7c138c59d47221f996db9d2271a5068b5c573/rules/linux/file_event/file_event_lnx_anacron_backdoor_trigger_file.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/b539d8bac8a9fa2c1478f2dcc4609c44119f9c01/rules/linux/file_event/file_event_lnx_anacron_backdoor_trigger_file.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)

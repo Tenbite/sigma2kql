@@ -1,0 +1,33 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6908 new: Linux Host Rules - 30 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6908
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Persistence Via Linux PAM Configuration Or Module Modification
+// Sigma ID: 2c11115e-debc-4dea-b328-6e438e0216b9
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-10-15 | Modified: -
+// ATT&CK: credential-access, defense-impairment, persistence, T1556.003
+// Description: Detects the creation or modification of Pluggable Authentication Modules (PAM) configuration
+//   files under "/etc/pam.d/" or of PAM module shared objects ("pam_*.so") by a process other than a
+//   package manager or the distribution PAM configuration helpers. Adversaries may add a malicious
+//   PAM module or alter the PAM stack to capture credentials, accept a hard-coded password or
+//   execute code on every authentication.
+// False positives:
+//   - Configuration management tools (Ansible, Puppet, Chef, Salt) or administrators hardening the PAM stack
+//   - Third-party authentication agents (e.g. SSSD, Duo, Okta ASA) installing their own PAM module outside a package manager
+//   - Administrators backing up PAM files (e.g. "cp /etc/pam.d/sshd /etc/pam.d/sshd.bak")
+// References:
+//   - https://man7.org/linux/man-pages/man5/pam.d.5.html
+//   - https://github.com/segmentati0nf4ult/linux-pam-backdoor
+//   - https://www.group-ib.com/blog/pluggable-authentication-module/
+//   - https://x-c3ll.github.io/posts/PAM-backdoor-DNS/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/bee831e302c472e986c764edc3a1c26edd212f66/rules/linux/file_event/file_event_lnx_pam_config_modification.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceFileEvents
+| where (FolderPath startswith "/etc/pam.d/" or (FolderPath contains "/security/pam_" and FolderPath endswith ".so")) and (not((InitiatingProcessFolderPath matches regex "^/(usr/)?s?bin/(apk|apt|apt-get|dnf|dpkg|pacman|rpm|yum|zypper)$" or InitiatingProcessFolderPath matches regex "^/(usr/)?s?bin/(authconfig|authselect|pam-auth-update)$" or (InitiatingProcessFolderPath matches regex "^/usr/bin/perl[0-9.]*$" and FolderPath startswith "/etc/pam.d/common-" and FolderPath endswith ".pam-new")))) and (not((InitiatingProcessFolderPath matches regex "^/usr/bin/python[0-9.]*$" and FolderPath matches regex "^/etc/pam\\.d/\\.ansible_tmp[^/]+$")))

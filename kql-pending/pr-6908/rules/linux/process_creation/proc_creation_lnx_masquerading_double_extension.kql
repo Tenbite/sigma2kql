@@ -1,0 +1,27 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6908 new: Linux Host Rules - 30 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6908
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Execution Of File With Document Or Media Double Extension - Linux
+// Sigma ID: a743d2fc-4bfe-4ee5-9687-01939308a23b
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-10-01 | Modified: -
+// ATT&CK: stealth, T1036.007
+// Description: Detects the execution of a binary or script whose name uses a document, image or media extension
+//   followed by an executable or script extension, such as "report.pdf.sh" or "invoice.docx.elf".
+//   Adversaries use double extensions to trick users into running a malicious file that appears to
+//   be a harmless document.
+// False positives:
+//   - Analysts or sandboxes deliberately executing samples
+// References:
+//   - https://github.com/redcanaryco/atomic-red-team/blob/388942adbd9641f4dfdcf079d7efe9a75ec0ac43/atomics/T1036.007/T1036.007.md
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/bee831e302c472e986c764edc3a1c26edd212f66/rules/linux/process_creation/proc_creation_lnx_masquerading_double_extension.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where FolderPath matches regex "(?i)\\.(pdf|docx?|xlsx?|pptx?|odt|rtf|txt|csv|jpe?g|png|gif|bmp|mp3|mp4|avi|mkv)\\.(sh|bash|elf|bin|run|out|py|pl)$" or (FolderPath matches regex "/(ba|da|k|z)?sh$|/python[0-9.]*$|/perl[0-9.]*$" and ProcessCommandLine matches regex "(?i)\\.(pdf|docx?|xlsx?|pptx?|odt|rtf|txt|csv|jpe?g|png|gif|bmp|mp3|mp4|avi|mkv)\\.(sh|bash|elf|bin|run|out|py|pl)(\\s|$)")

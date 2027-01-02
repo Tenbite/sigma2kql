@@ -1,0 +1,34 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6907 new: Windows LOLBin And Developer Tool Rules - 11 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6907
+// Pull request author: elhoim
+// Change: new rule
+// Title: Suspicious Control Panel Process Arguments
+// Sigma ID: d741ddab-4aaa-4552-94bd-2ba75e02795b
+// Status: experimental | Level: high
+// Author: elhoim
+// Date: 2026-11-10 | Modified: -
+// ATT&CK: stealth, T1218.002
+// Description: Detects the Control Panel host (control.exe) launched with arguments that do not correspond to a
+//   Control Panel applet. This covers image file extensions, INF files, a ".cpl:" item followed by a
+//   path, directory traversal sequences, and files located in the user's AppData\Local or in
+//   Users\Public. control.exe passes its argument to shell32's Control_RunDLL export, which loads
+//   the referenced file as a DLL regardless of its extension. Loaders therefore drop a CPL payload
+//   with a harmless-looking extension and call control.exe on it to execute it under a Microsoft-
+//   signed parent.
+// False positives:
+//   - Vendor hardware or printer applets installed under the user profile and opened through control.exe
+// References:
+//   - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules/windows/defense_evasion_execution_control_panel_suspicious_args.toml
+//   - https://lolbas-project.github.io/lolbas/Binaries/Control/
+//   - https://www.microsoft.com/en-us/security/blog/2021/09/15/analyzing-attacks-that-exploit-the-mshtml-cve-2021-40444-vulnerability/
+//   - https://0patch.com/blog/micropatches-for-file-extension-url
+//   - https://github.com/klezVirus/CVE-2021-40444/blob/f0a08b11fb58ef2f1c789474800f3cd5136052ef/README.md
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/ebaa86863a761a0928d15cfa525fef52bc110514/rules/windows/process_creation/proc_creation_win_control_susp_arguments.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "\\control.exe" or ProcessVersionInfoOriginalFileName =~ "CONTROL.EXE") and (ProcessCommandLine contains "../../.." or ProcessCommandLine contains ".bmp" or ProcessCommandLine contains ".cpl:." or ProcessCommandLine contains ".cpl:/" or ProcessCommandLine contains ".cpl:\\" or ProcessCommandLine contains ".gif" or ProcessCommandLine contains ".inf" or ProcessCommandLine contains ".jpeg" or ProcessCommandLine contains ".jpg" or ProcessCommandLine contains ".png" or ProcessCommandLine contains ".tiff" or ProcessCommandLine contains "/AppData/Local/" or ProcessCommandLine contains ":\\Users\\Public\\" or ProcessCommandLine contains "\\AppData\\Local\\")

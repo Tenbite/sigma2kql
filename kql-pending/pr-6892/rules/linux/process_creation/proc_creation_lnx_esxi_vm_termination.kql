@@ -5,7 +5,7 @@
 // Change: new rule
 // Title: Forced Virtual Machine Termination via Esxcli or Vim-Cmd
 // Sigma ID: 9a4e72b1-5c83-4d19-8f04-2b7c91e305a8
-// Status: test | Level: high
+// Status: experimental | Level: high
 // Author: C
 // Date: 2026-12-30 | Modified: -
 // ATT&CK: impact, T1489
@@ -16,7 +16,7 @@
 //   - Authorized hypervisor administrators force-stopping unresponsive virtual machines
 // References:
 //   - https://github.com/HeyImCA/threat-hunting
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/e2cba668a651252f29a324c95ca6b2fd7bd90cb9/rules/linux/process_creation/proc_creation_lnx_esxi_vm_termination.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/c7a375f7882c00a490b9fca6898dfe3007e3ec5a/rules/linux/process_creation/proc_creation_lnx_esxi_vm_termination.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)

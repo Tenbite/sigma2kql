@@ -1,0 +1,34 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6907 new: Windows LOLBin And Developer Tool Rules - 11 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6907
+// Pull request author: elhoim
+// Change: new rule
+// Title: Suspicious Inline JavaScript Execution Via Deno
+// Sigma ID: 4acba9a4-d4a9-4392-85dc-728040aa7ff4
+// Status: experimental | Level: high
+// Author: elhoim
+// Date: 2026-11-09 | Modified: -
+// ATT&CK: execution, stealth, T1027.010, T1059.007
+// Description: Detects the Deno JavaScript/TypeScript runtime executing code passed inline on the command line:
+//   a "data:" URL, often base64-encoded, or a snippet containing "eval(", "atob(", "import(",
+//   "fromCharCode(" or "Deno.Command(". Deno is a signed, legitimate developer tool that threat
+//   actors bring along as a "bring your own runtime" loader: the LeakNet ransomware operator and
+//   ClickFix campaigns launch "deno.exe -A data:application/javascript;base64,..." from VBS or
+//   PowerShell to run a C2 loader entirely in memory. Modules fetched from an HTTP(S) URL are
+//   covered by a separate rule, and the file_event rule that watches Deno's remote module cache
+//   fires once a file is written.
+// False positives:
+//   - Developers evaluating one-liners with "deno eval" that use dynamic "import(" or "eval("
+// References:
+//   - https://reliaquest.com/threat-research/threat-report/casting-a-wider-net-clickfix-deno-and-leaknets-scaling-threat/
+//   - https://taggart-tech.com/evildeno/
+//   - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules/windows/execution_susp_javascript_via_deno.toml
+//   - https://docs.deno.com/runtime/fundamentals/modules/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/ebaa86863a761a0928d15cfa525fef52bc110514/rules/windows/process_creation/proc_creation_win_deno_susp_js_execution.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "\\deno.exe" or ProcessVersionInfoOriginalFileName =~ "deno.exe") and ((ProcessCommandLine contains "data:application/" or ProcessCommandLine contains "data:text/") or (ProcessCommandLine contains "atob(" or ProcessCommandLine contains "Deno.Command(" or ProcessCommandLine contains "eval(" or ProcessCommandLine contains "fromCharCode(" or ProcessCommandLine contains "import("))

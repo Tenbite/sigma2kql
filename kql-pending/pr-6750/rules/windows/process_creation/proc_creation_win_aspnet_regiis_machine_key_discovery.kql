@@ -21,7 +21,7 @@
 //   - https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet
 //   - https://www.slcyber.io/research/nemesiis-writeup
 //   - https://www.sophos.com/en-us/blog/nemesiis-exploitation-targets-asp-net-machine-keys
-// Sigma rule: https://github.com/SigmaHQ/sigma/blob/f6b934065e2cb730c70035fe20e51442b8fdbeca/rules/windows/process_creation/proc_creation_win_aspnet_regiis_machine_key_discovery.yml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/966a7ad9f7276accf69ba904e51bdd55a43fbd3e/rules/windows/process_creation/proc_creation_win_aspnet_regiis_machine_key_discovery.yml
 // License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
 // Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
 // Validation: passed (Kusto.Language, Defender schema)

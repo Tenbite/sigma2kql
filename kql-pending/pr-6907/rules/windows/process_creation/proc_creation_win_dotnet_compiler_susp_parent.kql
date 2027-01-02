@@ -1,0 +1,30 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6907 new: Windows LOLBin And Developer Tool Rules - 11 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6907
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential .NET Payload Compilation Via Script Host Or LOLBin
+// Sigma ID: 29ffadc0-9585-4895-80de-684dfc5ca252
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-09 | Modified: -
+// ATT&CK: execution, stealth, T1027.004, T1059.005, T1059.007, T1127
+// Description: Detects the C# or Visual Basic .NET command line compiler ("csc.exe", "vbc.exe") being started
+//   by a script host, the WMI command line client, a service host or an execution proxy (wscript,
+//   cscript, mshta, wmic, svchost, rundll32, cmstp, regsvr32). Malware delivered as script compiles
+//   its .NET payload on the victim host to evade file-based detection of pre-built binaries. The
+//   sibling rule covers csc.exe started by script hosts, Office and PowerShell, this rule adds
+//   vbc.exe for all parents and the LOLBin and service parents for both compilers.
+// False positives:
+//   - Scheduled tasks or services that start csc.exe or vbc.exe directly, such as build or deployment jobs
+//   - WMI event consumers compiling helper assemblies
+// References:
+//   - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules/windows/defense_evasion_dotnet_compiler_parent_process.toml
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/ebaa86863a761a0928d15cfa525fef52bc110514/rules/windows/process_creation/proc_creation_win_dotnet_compiler_susp_parent.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where ((FolderPath endswith "\\vbc.exe" or ProcessVersionInfoOriginalFileName =~ "vbc.exe") and (InitiatingProcessFolderPath endswith "\\cmstp.exe" or InitiatingProcessFolderPath endswith "\\cscript.exe" or InitiatingProcessFolderPath endswith "\\mshta.exe" or InitiatingProcessFolderPath endswith "\\regsvr32.exe" or InitiatingProcessFolderPath endswith "\\rundll32.exe" or InitiatingProcessFolderPath endswith "\\svchost.exe" or InitiatingProcessFolderPath endswith "\\wmic.exe" or InitiatingProcessFolderPath endswith "\\wscript.exe")) or ((FolderPath endswith "\\csc.exe" or ProcessVersionInfoOriginalFileName =~ "csc.exe") and (InitiatingProcessFolderPath endswith "\\cmstp.exe" or InitiatingProcessFolderPath endswith "\\regsvr32.exe" or InitiatingProcessFolderPath endswith "\\rundll32.exe" or InitiatingProcessFolderPath endswith "\\svchost.exe" or InitiatingProcessFolderPath endswith "\\wmic.exe"))

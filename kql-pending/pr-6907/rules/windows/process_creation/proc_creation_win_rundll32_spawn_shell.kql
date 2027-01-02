@@ -1,0 +1,37 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6907 new: Windows LOLBin And Developer Tool Rules - 11 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6907
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential DLL Payload Spawning Command Shell Via RunDLL32
+// Sigma ID: d6d0c920-f25f-4127-9fda-6819f9d63741
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-11-09 | Modified: -
+// ATT&CK: execution, stealth, T1059.003, T1218.011
+// Description: Detects "cmd.exe" being started as a child of "rundll32.exe", excluding the Windows "Run as
+//   different user" shell export and the Windows Installer managed custom action host DLLs.
+//   rundll32.exe loads a DLL and calls one of its exports; a DLL that immediately launches a command
+//   shell is the typical first stage of a malicious loader run via rundll32 (phishing attachments,
+//   LNK files, DLL side-loading), whereas legitimate DLL exports almost never spawn an interactive
+//   shell. PowerShell started by rundll32.exe is covered by the rule "Suspicious PowerShell Parent
+//   Process" (754ed792).
+// False positives:
+//   - Security 4688 events carry no ParentCommandLine, so the exclusions for "Run as different user" and for Windows Installer managed custom actions cannot apply there; expect those two cases to alert on 4688-only deployments
+//   - Software installers that run a shell from a custom action DLL via rundll32; add the DLL to the filter
+//   - INF-based installers and driver packages that run commands through "advpack.dll,LaunchINFSection", "advpack.dll,RunPreSetupCommands" or "setupapi.dll,InstallHinfSection"
+//   - Software and remote management tools that start cmd.exe through "shell32.dll,ShellExec_RunDLL"
+// References:
+//   - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rundll32
+//   - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules/windows/execution_command_shell_via_rundll32.toml
+//   - https://thedfirreport.com/2021/11/29/continuing-the-bazar-ransomware-story/
+//   - https://thedfirreport.com/2022/08/08/bumblebee-roasts-its-way-to-domain-admin/
+//   - https://thedfirreport.com/2021/05/12/conti-ransomware/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/ebaa86863a761a0928d15cfa525fef52bc110514/rules/windows/process_creation/proc_creation_win_rundll32_spawn_shell.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (InitiatingProcessFolderPath endswith "\\rundll32.exe" and (FolderPath endswith "\\cmd.exe" or ProcessVersionInfoOriginalFileName =~ "Cmd.Exe")) and (not((InitiatingProcessCommandLine matches regex "(?i)^(?:\"[^\"]*rundll32\\.exe\"|\\S*rundll32(?:\\.exe)?)\\s+\"?(?:C:\\\\Windows\\\\System32\\\\)?shell32\\.dll\"?,RunAsNewUser_RunDLL(?:\\s|$)" or InitiatingProcessCommandLine matches regex "(?i)^(?:\"[^\"]*rundll32\\.exe\"|\\S*rundll32(?:\\.exe)?)\\s+\"?C:\\\\Windows\\\\Installer\\\\MSI[0-9A-F]+\\.tmp\"?,zzzzInvokeManagedCustomActionOutOfProc(?:\\s|$)")))

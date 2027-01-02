@@ -1,0 +1,30 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6908 new: Linux Host Rules - 30 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6908
+// Pull request author: elhoim
+// Change: new rule
+// Title: Potential Container Creation Or Exec Via Runtime Socket Using Curl
+// Sigma ID: dcae0d64-1b0c-45fe-a1ed-91d416e323d8
+// Status: experimental | Level: medium
+// Author: elhoim
+// Date: 2026-10-15 | Modified: -
+// ATT&CK: privilege-escalation, T1611
+// Description: Detects "curl" sending data or exec/create requests directly to a container runtime socket
+//   (Docker, containerd or CRI-O). Plain queries without a data flag or a state-changing request
+//   method (DELETE, PATCH, POST or PUT), such as listing containers or reading the version, are not
+//   matched. Adversaries who have gained access to a container with a mounted runtime socket abuse
+//   it to start a privileged container and escape to the host.
+// False positives:
+//   - Deployment or orchestration scripts that create or exec containers through the Docker Engine API on its UNIX socket with curl
+// References:
+//   - https://github.com/stealthcopter/deepce
+//   - https://github.com/cdk-team/CDK
+//   - https://docs.docker.com/reference/api/engine/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/bee831e302c472e986c764edc3a1c26edd212f66/rules/linux/process_creation/proc_creation_lnx_curl_container_runtime_socket_abuse.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where FolderPath endswith "/curl" and ProcessCommandLine contains "--unix-socket" and (ProcessCommandLine contains "containerd.sock" or ProcessCommandLine contains "crio.sock" or ProcessCommandLine contains "docker.sock") and ((ProcessCommandLine contains "/build" or ProcessCommandLine contains "/containers/create" or ProcessCommandLine contains "/exec" or ProcessCommandLine contains "/images/create" or ProcessCommandLine contains "/start") or ProcessCommandLine matches regex "\\s(-[a-zA-WYZ]*[dFT]|-[a-zA-Z]*X ?(DELETE|PATCH|POST|PUT)|--(data|form|json|upload-file)|--request (DELETE|PATCH|POST|PUT))")

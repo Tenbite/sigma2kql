@@ -1,0 +1,31 @@
+// PENDING: from an OPEN SigmaHQ pull request. Not reviewed or merged by SigmaHQ yet.
+// Pull request: #6908 new: Linux Host Rules - 30 rules
+// Pull request URL: https://github.com/SigmaHQ/sigma/pull/6908
+// Pull request author: elhoim
+// Change: new rule
+// Title: Suspicious Data Upload To Paste Or File Sharing Site Via Curl Or Wget - Linux
+// Sigma ID: 6fc05f2b-0d85-47c3-ac09-7c1bc5b9a784
+// Status: experimental | Level: high
+// Author: elhoim
+// Date: 2026-10-01 | Modified: -
+// ATT&CK: command-and-control, exfiltration, T1102.002, T1567.003
+// Description: Detects "curl" or "wget" uploading data or a file to a paste or anonymous file sharing service.
+//   Adversaries use these services as a dead drop for command and control (posting command output
+//   and fetching new commands) and to exfiltrate data.
+// False positives:
+//   - Developers or administrators sharing logs or snippets via paste services
+// References:
+//   - https://paste.rs/web
+//   - https://0x0.st/
+//   - https://www.trendmicro.com/en_us/research/22/i/how-malicious-actors-abuse-native-linux-tools-in-their-attacks.html
+//   - https://github.com/redcanaryco/atomic-red-team/blob/388942adbd9641f4dfdcf079d7efe9a75ec0ac43/atomics/T1102.002/T1102.002.md
+//   - https://sysdig.com/blog/scarleteel-2-0/
+//   - https://reliaquest.com/blog/exfiltration-tools/
+// Sigma rule: https://github.com/SigmaHQ/sigma/blob/bee831e302c472e986c764edc3a1c26edd212f66/rules/linux/process_creation/proc_creation_lnx_curl_wget_upload_paste_sharing_site.yml
+// License: Detection Rule License (DRL) 1.1 - https://github.com/SigmaHQ/Detection-Rule-License
+// Converted by sigma2kql (target: microsoft_xdr, pySigma 1.5.1, pySigma-backend-kusto 1.0.1)
+// Validation: passed (Kusto.Language, Defender schema)
+// Machine-generated and not tested against real telemetry. Verify before use as a detection.
+
+DeviceProcessEvents
+| where (FolderPath endswith "/curl" or FolderPath endswith "/wget" or FolderPath endswith "/wget2") and (ProcessCommandLine contains "0x0.st" or ProcessCommandLine contains "bashupload.com" or ProcessCommandLine contains "chunk.io" or ProcessCommandLine contains "dpaste.com" or ProcessCommandLine contains "dpaste.org" or ProcessCommandLine contains "file.io" or ProcessCommandLine contains "filebin.net" or ProcessCommandLine contains "hastebin.com" or ProcessCommandLine contains "//ix.io" or ProcessCommandLine contains "paste.c-net.org" or ProcessCommandLine contains "paste.ee" or ProcessCommandLine contains "paste.rs" or ProcessCommandLine contains "pastebin.com" or ProcessCommandLine contains "sprunge.us" or ProcessCommandLine contains "//temp.sh" or ProcessCommandLine contains "transfer.sh" or ProcessCommandLine contains "ufile.io" or ProcessCommandLine contains "uploadfiles.io" or ProcessCommandLine contains "wetransfer.com" or ProcessCommandLine contains "x0.at") and ((ProcessCommandLine contains " --data" or ProcessCommandLine contains " --form" or ProcessCommandLine contains " --upload-file" or ProcessCommandLine contains " --post-data" or ProcessCommandLine contains " --post-file" or ProcessCommandLine contains " --body-data" or ProcessCommandLine contains " --body-file" or ProcessCommandLine contains " -X POST" or ProcessCommandLine contains " --request POST" or ProcessCommandLine contains " -X PUT" or ProcessCommandLine contains " --json") or (ProcessCommandLine matches regex "\\s-[FTd](\\s|@)" or ProcessCommandLine matches regex "\\s-sT\\s"))
